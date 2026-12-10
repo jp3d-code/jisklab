@@ -1,6 +1,6 @@
 # JiskLab · FABLAB Juliaca
 
-Portada de [jisklab.com](https://jisklab.com/) con el catálogo de talleres, el filtro por edad, los servicios de fabricación y los datos de contacto del laboratorio en Juliaca.
+Sitio web del laboratorio de fabricación digital y sus talleres en Juliaca, Perú. Las nueve páginas públicas, sus fotografías, fuentes y vídeos están en `sitio/` y se sirven como archivos estáticos.
 
 ## Vista previa
 
@@ -10,14 +10,30 @@ Desde la raíz del repositorio, ejecuta este comando con Python 3.9 o superior.
 python qa/vista_previa.py
 ```
 
-Abre [la portada local](http://127.0.0.1:8764/). Puedes elegir otro puerto con `--puerto 8765`.
+Abre [la vista previa local](http://127.0.0.1:8764/). Para elegir otro puerto, añade `--puerto 8765`.
 
-La portada, las imágenes y las fuentes se sirven desde `sitio/`. Las cinco fichas de talleres, la página de fabricación, los vídeos y el acceso de alumnos se abren desde el alojamiento existente y requieren conexión a internet.
+## Páginas
 
-## Edición y publicación
+| Sección | Archivo | Contenido |
+| --- | --- | --- |
+| Inicio | `sitio/index.html` | Catálogo de talleres filtrable por edad, vídeos y accesos a fabricación y contacto. |
+| Talleres | `robotica.html`, `impresion-3d.html`, `realidad-aumentada.html`, `realidad-virtual.html`, `drones.html`, en `sitio/` | Proyectos, temarios, edades, mensualidades, horarios y consultas por taller. |
+| Fabricación | `sitio/fabricacion.html` | Servicios, cotización por WhatsApp y comparación de filamentos. |
+| Contacto | `sitio/contacto.html` | WhatsApp, teléfonos, horarios, dirección y Google Maps. |
+| Alumnos | `sitio/alumnos.html` | Entrada al aula y ayuda para recuperar el acceso. La sesión y los materiales se gestionan en el [portal PHP](https://jisklab.com/alumnos/). |
 
-Edita `sitio/index.html` para actualizar el contenido. Las hojas de estilo, los scripts y las imágenes están en `sitio/assets/`. Si editas CSS o JavaScript, actualiza el parámetro `v` del enlace correspondiente en el HTML para que los navegadores descarguen la nueva versión.
+## Actualizaciones
 
-La publicación en GoDaddy se hace por separado. Sube los recursos modificados a sus rutas de `assets/` y luego el `index.html` a la carpeta del dominio. Guarda una copia de la portada vigente antes del reemplazo.
+Edita los HTML en `sitio/`. Si cambian los precios o las edades, actualiza tanto la ficha del taller como su tarjeta en la portada. Las hojas de estilo y los scripts viven en `sitio/assets/`.
 
-La tipografía Poppins se distribuye bajo la [SIL Open Font License](sitio/assets/fonts/OFL.txt).
+La cabecera y el pie de `index.html` son los originales para todas las páginas. Después de editar el menú o los recursos CSS y JS, ejecuta lo siguiente para sincronizar las páginas y renovar las versiones de caché.
+
+```sh
+python herramientas/actualizar_paginas.py
+```
+
+## Publicación en el alojamiento existente
+
+Guarda una copia de los archivos que reemplazarás. Sube primero los recursos de `sitio/assets/` y después los HTML a la raíz del dominio, conservando las rutas y los archivos que ya usa el alojamiento. La carpeta `/alumnos/` sigue siendo la aplicación PHP existente. Su formulario carga `assets/css/panel.css`, que conserva los estilos del aula e incorpora el diseño de acceso. Si esa hoja ha cambiado en producción, incorpora el bloque marcado «Acceso de alumnos» a la versión vigente.
+
+La ilustración del robot de la portada se generó para este diseño. Las imágenes de los talleres proceden de los afiches publicados por FABLAB Juliaca y los vídeos son los del sitio original. Poppins se distribuye con la [SIL Open Font License](sitio/assets/fonts/OFL.txt).

@@ -1,0 +1,469 @@
+/* ==========================================================================
+   Area privada (alumnos y admin). Se apoya en styles.css: aqui solo va
+   lo que la web publica no tiene.
+   ========================================================================== */
+
+.panel {
+  background: var(--gris);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--blanco);
+  border-bottom: var(--borde);
+}
+
+.panel__logo img {
+  height: 44px;
+  width: auto;
+}
+
+.panel__nav {
+  display: flex;
+  gap: 1.25rem;
+  margin-right: auto;
+}
+
+.panel__nav a {
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 3px solid transparent;
+}
+
+.panel__nav a:hover,
+.panel__nav a[aria-current='page'] {
+  border-bottom-color: var(--amarillo);
+}
+
+.panel__usuario {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.panel__usuario .boton {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.82rem;
+}
+
+.panel__principal {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+}
+
+.panel__pie {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+  border-top: 2px dashed #ddd;
+}
+
+.panel h1 {
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.panel h1 em {
+  font-style: italic;
+  background: linear-gradient(transparent 62%, var(--amarillo) 62%);
+}
+
+.panel__intro {
+  color: var(--gris-texto);
+  margin-bottom: 2.25rem;
+}
+
+/* ------------------------------------------------------------------ Login */
+
+.entrar {
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 8vw, 5rem) 1rem;
+}
+
+.entrar__caja {
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(1.75rem, 5vw, 2.5rem);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-honda);
+}
+
+.entrar__caja h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.entrar__caja > p {
+  color: var(--gris-texto);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+/* ---------------------------------------------------------- Formularios */
+
+.campo {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.campo label {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-size: 0.95rem;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 12px;
+}
+
+.campo textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 1px;
+}
+
+.campo__ayuda {
+  font-size: 0.78rem;
+  color: var(--gris-texto);
+}
+
+/* align-items: start es obligatorio aqui.
+   Sin el, la rejilla estira cada .campo hasta la altura de la fila, y como unos
+   campos llevan texto de ayuda debajo y otros no, el input del que NO lo lleva
+   crece para rellenar el hueco. Resultado: "Nombre completo" salia 13px mas bajo
+   y 15px mas alto que los demas. */
+.campos-fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* El input y el select renderizan con alturas distintas por defecto. */
+.campo input,
+.campo select {
+  line-height: 1.4;
+}
+
+/* El select trae su propia caja del navegador y sale 2px mas alto que el input,
+   por mucho que le fijes line-height. Quitandole la apariencia nativa se comporta
+   como una caja normal —misma altura exacta— y de paso la flecha la dibujamos
+   nosotros, en negro, en vez de la gris del sistema. */
+.campo select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 14px;
+}
+
+/* --------------------------------------------------------------- Avisos */
+
+.aviso {
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.5rem;
+  border: var(--borde);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.aviso--error {
+  background: #ffe0e0;
+}
+
+.aviso--exito {
+  background: #d8f5d8;
+}
+
+.aviso--info {
+  background: var(--amarillo);
+}
+
+/* --------------------------------------------------------------- Clases */
+
+.clases {
+  display: grid;
+  gap: 1rem;
+}
+
+.clase-fila {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 4px 4px 0 var(--negro);
+  text-decoration: none;
+  transition: transform var(--transicion);
+}
+
+a.clase-fila:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--sombra);
+}
+
+.clase-fila__numero {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--amarillo);
+  border: var(--borde);
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.clase-fila__titulo {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.clase-fila__meta {
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+}
+
+.clase-fila__flecha svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ------------------------------------------------------- Video de clase */
+
+.reproductor {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 2rem;
+  background: var(--negro);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.reproductor iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.materiales {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.material {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.material:hover {
+  background: var(--amarillo);
+}
+
+.material svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------- Tablas */
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  border-bottom: 2px solid #eee;
+}
+
+.tabla th {
+  background: var(--amarillo);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tabla tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabla__acciones {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tabla__acciones button,
+.tabla__acciones .boton {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  box-shadow: 2px 2px 0 var(--negro);
+}
+
+.tabla-envoltorio {
+  overflow-x: auto;
+  margin-bottom: 2.5rem;
+}
+
+.inactivo {
+  opacity: 0.5;
+}
+
+.etiqueta-rol {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  background: var(--negro);
+  color: var(--amarillo);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------- Tarjetas */
+
+.bloque {
+  padding: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 2.5rem;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.bloque h2 {
+  font-weight: 800;
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.vacio {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--gris-texto);
+  background: var(--blanco);
+  border: 3px dashed #ccc;
+  border-radius: var(--radio);
+}
+
+@media (max-width: 640px) {
+  .panel__cabecera {
+    gap: 0.75rem;
+  }
+
+  .panel__nav {
+    order: 3;
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .panel__usuario {
+    margin-left: auto;
+  }
+
+  .clase-fila {
+    grid-template-columns: auto 1fr;
+  }
+
+  .clase-fila__flecha {
+    display: none;
+  }
+}
+
+/* Acceso de alumnos · FABLAB Juliaca */
+body.panel:has(.entrar__caja) {
+  background: #f8f7f2;
+  color: #171915;
+  min-height: 100svh;
+  font-family: Poppins, system-ui, sans-serif;
+}
+.panel:has(.entrar__caja) .panel__cabecera { background: #fff; border-bottom: 1px solid #d5d6cb; box-shadow: none; }
+.panel:has(.entrar__caja) .panel__principal { width: 100%; max-width: 74rem; }
+.panel:has(.entrar__caja) .panel__pie { color: #495044; border-top: 1px solid #d5d6cb; }
+.panel .entrar { padding: clamp(1rem, 5vw, 4rem) 0; }
+.panel .entrar .entrar__caja {
+  box-sizing: border-box;
+  max-width: 31rem;
+  padding: clamp(1.45rem, 5vw, 3.1rem);
+  border: 1px solid #c6c8bb;
+  border-top: .5rem solid #ffc400;
+  border-radius: 1rem;
+  box-shadow: 0 .8rem 2.5rem #1d260e10;
+  background: #fff;
+}
+.panel .entrar .entrar__caja h1 {
+  font: 800 clamp(2.1rem, 5.2vw, 3.25rem)/1.03 Poppins, system-ui, sans-serif;
+  letter-spacing: -.04em;
+  text-transform: none;
+  color: #171915;
+  text-shadow: none;
+  margin-bottom: .85rem;
+}
+.panel .entrar .entrar__caja h1 em { font-style: normal; color: inherit; text-shadow: none; }
+.panel .entrar .entrar__caja > p { font-size: 1rem; line-height: 1.65; color: #495044; margin-bottom: 1.6rem; }
+.panel .entrar .campo { gap: .4rem; margin: 0 0 1.1rem; }
+.panel .entrar .campo label { color: #25291f; font-size: .95rem; font-weight: 600; }
+.panel .entrar .campo input { box-sizing: border-box; min-height: 48px; border: 1.5px solid #7c8275; border-radius: .6rem; padding: .65rem .85rem; color: #171915; font: 400 1rem/1.45 Poppins, system-ui, sans-serif; background: #fff; }
+.panel .entrar button[type="submit"] { min-height: 49px; margin-top: .35rem; padding: .72rem 1rem; border: 1px solid transparent; background: #ffc400; color: #171915; font: 600 1rem/1.45 Poppins, system-ui, sans-serif; text-transform: none; text-shadow: none; border-radius: .6rem; box-shadow: none; }
+.panel .entrar button[type="submit"]:hover { background: #ffd34a; transform: none; }
+.panel .entrar .campo input:focus, .panel .entrar button:focus-visible { outline: 3px solid #1760a1; outline-offset: 2px; }
+.panel .entrar .aviso--error { border: 1px solid #b75544; background: #fff1ec; color: #812e22; line-height: 1.5; }

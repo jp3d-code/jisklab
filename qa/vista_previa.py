@@ -1,4 +1,4 @@
-"""Vista previa local de la portada de FABLAB Juliaca."""
+"""Vista previa local del sitio de FABLAB Juliaca."""
 
 import argparse
 import mimetypes
@@ -11,33 +11,11 @@ from urllib.parse import urlsplit
 
 SITIO = Path(__file__).resolve().parents[1] / "sitio"
 ORIGEN = "https://jisklab.com"
-PUBLICADAS = {
-    "/robotica.html",
-    "/impresion-3d.html",
-    "/realidad-aumentada.html",
-    "/realidad-virtual.html",
-    "/drones.html",
-    "/fabricacion.html",
-    "/alumnos/",
-    "/assets/css/fuentes.css",
-    "/assets/css/styles.css",
-    "/assets/js/main.js",
-    "/assets/img/post-damos-forma-a-tus-ideas.png",
-    "/assets/img/post-servicios-fabricacion.png",
-    "/assets/logos/logo-completo-amarillo.png",
-    "/assets/logos/logo-completo-negro.png",
-    "/assets/logos/isotipo-amarillo.png",
-}
-PUBLICADAS.update(
-    f"/assets/video/fablab-{numero}.{extension}"
-    for numero in (1, 2, 3)
-    for extension in ("mp4", "jpg")
-)
-PUBLICADAS.update(
-    f"/assets/fonts/poppins-{peso}-{alfabeto}.woff2"
-    for peso in ("400", "600", "800", "800-italic")
-    for alfabeto in ("latin", "latin-ext")
-)
+PORTAL = {"/alumnos/", "/alumnos/login.php"}
+
+
+class ServidorLocal(ThreadingHTTPServer):
+    request_queue_size = 64
 
 
 class VistaPrevia(BaseHTTPRequestHandler):
@@ -76,10 +54,8 @@ class VistaPrevia(BaseHTTPRequestHandler):
                         shutil.copyfileobj(contenido, self.wfile)
                     except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
                         pass
-        elif ruta in PUBLICADAS:
+        elif ruta in PORTAL:
             destino = ORIGEN + ruta
-            if ruta.startswith("/assets/") and re.fullmatch(r"v=[a-fA-F0-9]{1,64}", solicitud.query):
-                destino += "?" + solicitud.query
             self.send_response(302)
             self.send_header("Location", destino)
             self.send_header("Referrer-Policy", "no-referrer")
@@ -94,6 +70,6 @@ if __name__ == "__main__":
     argumentos = argparse.ArgumentParser(description=__doc__)
     argumentos.add_argument("--puerto", type=int, default=8764, help="Puerto local (predeterminado: 8764)")
     puerto = argumentos.parse_args().puerto
-    with ThreadingHTTPServer(("127.0.0.1", puerto), VistaPrevia) as servidor:
+    with ServidorLocal(("127.0.0.1", puerto), VistaPrevia) as servidor:
         print(f"Vista previa: http://127.0.0.1:{servidor.server_port}/", flush=True)
         servidor.serve_forever()
