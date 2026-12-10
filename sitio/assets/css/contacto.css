@@ -1,22 +1,25 @@
-.jl-contactar { padding: 1.5rem var(--respiro) clamp(3rem,6vw,6rem); background: #f8f7f2; }
-.jl-contactar nav { font-size: .9rem; color: #51574c; }
+.jl-contactar { padding: 1.5rem var(--respiro) clamp(3rem,6vw,6rem); background-color: #a9d4ff; background-image: linear-gradient(115deg, #a9d4ff 22%, transparent 74%), radial-gradient(#466b8c60 1px, transparent 1px); background-size: auto, 14px 14px; color: var(--jl-ink, #171915); }
+.jl-contactar nav { font-size: .9rem; color: #273f52; }
 .jl-contactar nav span { padding: 0 .35rem; }
 .jl-contactar a:not(.jl-boton) { text-underline-offset: .23em; }
-.jl-contactar__intro { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem,7vw,6rem); align-items: center; padding: clamp(2.4rem,5vw,5rem) 0; }
-.jl-contactar h1 { margin: 0; font-size: clamp(3rem,6.2vw,6rem); letter-spacing: -.048em; line-height: 1; }
-.jl-contactar__intro > div:first-child p { max-width: 40ch; margin-top: 1.1rem; font-size: clamp(1.05rem,1.6vw,1.25rem); line-height: 1.65; color: #474d40; }
-.jl-contactar__mensaje { background: #ffc400; color: #171915; border-radius: .9rem; padding: clamp(1.4rem,3.5vw,3.1rem); }
+.jl-contactar__intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem,5vw,5rem); align-items: center; padding: clamp(2.4rem,5vw,5rem) 0; }
+.jl-contactar h1 { margin: 0; font: 400 clamp(1.7rem, 3.35vw, 3.5rem)/1.35 var(--jl-pixel, monospace); letter-spacing: -.06em; text-shadow: 3px 4px 0 #fffbed; }
+.jl-contactar__intro > div:first-child p { max-width: 40ch; margin-top: 1.1rem; font-size: clamp(1.05rem,1.6vw,1.25rem); line-height: 1.65; color: #21384b; }
+.jl-contactar__mensaje { background: var(--jl-sun, #fbd000); color: #171915; border: 2px solid #171915; border-radius: .65rem; box-shadow: 5px 5px 0 #171915; padding: clamp(1.4rem,3.5vw,3.1rem); }
 .jl-contactar h2 { font-size: clamp(1.5rem,2.4vw,2.1rem); line-height: 1.15; letter-spacing: -.035em; }
-.jl-contactar__mensaje .jl-boton { margin: 1.1rem 0 1.4rem; }
+.jl-contactar__mensaje .jl-boton { margin: 1.1rem 0 1.4rem; background: var(--jl-red, #b82e24); color: white; border: 2px solid #171915; border-radius: .35rem; box-shadow: 3px 4px 0 #171915, inset 0 2px #e16b54; }
+.jl-contactar__mensaje .jl-boton:hover { background: #982319; color: white; }
+.jl-contactar__mensaje .jl-boton:active { transform: translate(2px, 2px); box-shadow: 1px 2px 0 #171915; }
 .jl-contactar__mensaje p { font-size: .9rem; }
 .jl-contactar__telefonos { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-weight: 600; }
 .jl-contactar__telefonos a { display: inline-flex; align-items: center; min-height: 44px; }
-.jl-contactar__visita { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem,5vw,4.6rem); }
-.jl-contactar__visita section { border-top: 2px solid #2a2e26; padding: 1.35rem 0 0; }
+.jl-contactar__visita { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem,3vw,2.5rem); }
+.jl-contactar__visita section { border: 2px solid #171915; border-radius: .6rem; background: var(--jl-paper, #fffbed); padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: 4px 4px 0 #171915; }
 .jl-contactar__visita dl { margin: 1rem 0; max-width: 30rem; }
 .jl-contactar__visita dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding: .65rem 0; border-bottom: 1px solid #d5d7cc; }
 .jl-contactar__visita dd { margin: 0; font-weight: 600; }
 .jl-contactar__visita address { font-style: normal; margin: 1.05rem 0 .4rem; line-height: 1.65; }
 @media (max-width: 45rem) {
+  .jl-contactar h1 { font-size: clamp(1.55rem, 5.8vw, 2.5rem); }
   .jl-contactar__intro, .jl-contactar__visita { grid-template-columns: 1fr; }
 }

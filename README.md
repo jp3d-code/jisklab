@@ -16,7 +16,7 @@ Abre [la vista previa local](http://127.0.0.1:8764/). Para elegir otro puerto, a
 
 | Sección | Archivo | Contenido |
 | --- | --- | --- |
-| Inicio | `sitio/index.html` | Catálogo de talleres filtrable por edad, vídeos y accesos a fabricación y contacto. |
+| Inicio | `sitio/index.html` | Visor con fotos de los cinco talleres, catálogo filtrable por edad y comparador de dos talleres por proyecto, edad, duración y mensualidad. También incluye vídeos y accesos a fabricación y contacto. |
 | Talleres | `robotica.html`, `impresion-3d.html`, `realidad-aumentada.html`, `realidad-virtual.html`, `drones.html`, en `sitio/` | Proyectos, temarios, edades, mensualidades, horarios y consultas por taller. |
 | Fabricación | `sitio/fabricacion.html` | Servicios, cotización por WhatsApp y comparación de filamentos. |
 | Contacto | `sitio/contacto.html` | WhatsApp, teléfonos, horarios, dirección y Google Maps. |
@@ -36,4 +36,4 @@ python herramientas/actualizar_paginas.py
 
 Guarda una copia de los archivos que reemplazarás. Sube primero los recursos de `sitio/assets/` y después los HTML a la raíz del dominio, conservando las rutas y los archivos que ya usa el alojamiento. La carpeta `/alumnos/` sigue siendo la aplicación PHP existente. Su formulario carga `assets/css/panel.css`, que conserva los estilos del aula e incorpora el diseño de acceso. Si esa hoja ha cambiado en producción, incorpora el bloque marcado «Acceso de alumnos» a la versión vigente.
 
-La ilustración del robot de la portada se generó para este diseño. Las imágenes de los talleres proceden de los afiches publicados por FABLAB Juliaca y los vídeos son los del sitio original. Poppins se distribuye con la [SIL Open Font License](sitio/assets/fonts/OFL.txt).
+Las fotos y los vídeos proceden del sitio de FABLAB Juliaca y de sus afiches. La ficha de robótica incluye una ilustración generada para este diseño. Las fuentes se sirven desde el propio sitio, cada una con su licencia SIL Open Font License. [Poppins](sitio/assets/fonts/OFL.txt) · [Press Start 2P](sitio/assets/fonts/OFL-Press-Start-2P.txt)
