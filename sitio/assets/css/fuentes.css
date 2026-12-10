@@ -1,10 +1,10 @@
 :root {
   --jl-pixel: 'Press Start 2P', ui-monospace, monospace;
-  --jl-ink: #171915;
-  --jl-sun: #fbd000;
-  --jl-sky: #689ef5;
-  --jl-red: #b82e24;
-  --jl-paper: #fffbed;
+  --jl-ink: #19211e;
+  --jl-sun: #ffcf32;
+  --jl-paper: #f7f7f1;
+  --jl-line: #d9ded6;
+  --jl-muted: #49574f;
 }
 
 @font-face {

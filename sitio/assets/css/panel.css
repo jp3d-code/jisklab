@@ -431,41 +431,70 @@ a.clase-fila:hover {
 
 /* Acceso de alumnos · FABLAB Juliaca */
 body.panel:has(.entrar__caja) {
-  background-color: #a9d4ff;
-  background-image: radial-gradient(#4e719a70 1px, transparent 1px);
-  background-size: 16px 16px;
-  color: #171915;
   min-height: 100svh;
+  background: #f7f7f1;
+  color: #19211e;
   font-family: Poppins, system-ui, sans-serif;
 }
-.panel:has(.entrar__caja) .panel__cabecera { background: #fffbed; border-bottom: 2px solid #171915; box-shadow: none; }
-.panel:has(.entrar__caja) .panel__principal { width: 100%; max-width: 74rem; }
-.panel:has(.entrar__caja) .panel__pie { color: #213849; background: #fffbed; border-top: 2px solid #171915; }
-.panel .entrar { padding: clamp(1rem, 5vw, 4rem) 0; }
+.panel:has(.entrar__caja) .panel__cabecera {
+  padding: .9rem clamp(1.1rem, 5vw, 5rem);
+  border-bottom: 1px solid #d6dbd2;
+  background: #fff;
+  box-shadow: none;
+}
+.panel:has(.entrar__caja) .panel__principal { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 76.25rem; }
+.panel:has(.entrar__caja) .panel__pie { padding: 1.5rem; border-top: 1px solid #d6dbd2; background: #f7f7f1; color: #505b54; }
+.panel .entrar { grid-template-columns: minmax(0, 1fr); padding: clamp(.75rem, 3vw, 2.5rem) 0; }
 .panel .entrar .entrar__caja {
   box-sizing: border-box;
-  max-width: 31rem;
-  padding: clamp(1.45rem, 5vw, 3.1rem);
-  border: 2px solid #171915;
-  border-radius: .65rem;
-  box-shadow: 5px 5px 0 #171915, inset 0 .45rem #fbd000;
-  background: #fffbed;
+  max-width: 32rem;
+  padding: clamp(1.5rem, 4.6vw, 3.25rem);
+  border: 1px solid #d6dbd2;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 44px rgb(28 49 37 / 5%);
 }
 .panel .entrar .entrar__caja h1 {
-  font: 400 clamp(1.35rem, 4.4vw, 2.25rem)/1.4 var(--jl-pixel, monospace);
-  letter-spacing: -.04em;
+  margin-bottom: .9rem;
+  color: #19211e;
+  font: 800 clamp(2.15rem, 4.4vw, 3.1rem)/1.07 Poppins, system-ui, sans-serif;
+  letter-spacing: -.038em; word-spacing: .035em;
+  text-wrap: balance;
+  text-shadow: none;
   text-transform: none;
-  color: #171915;
-  text-shadow: 2px 2px #ffe08a;
-  margin-bottom: .85rem;
 }
-.panel .entrar .entrar__caja h1 em { font-style: normal; color: inherit; text-shadow: none; }
-.panel .entrar .entrar__caja > p { font-size: 1rem; line-height: 1.65; color: #495044; margin-bottom: 1.6rem; }
-.panel .entrar .campo { gap: .4rem; margin: 0 0 1.1rem; }
-.panel .entrar .campo label { color: #25291f; font-size: .95rem; font-weight: 600; }
-.panel .entrar .campo input { box-sizing: border-box; min-height: 48px; border: 2px solid #566273; border-radius: .35rem; padding: .65rem .85rem; color: #171915; font: 400 1rem/1.45 Poppins, system-ui, sans-serif; background: #fff; }
-.panel .entrar button[type="submit"] { min-height: 49px; margin-top: .35rem; padding: .72rem 1rem; border: 2px solid #171915; background: #ffc400; color: #171915; font: 600 1rem/1.45 Poppins, system-ui, sans-serif; text-transform: none; text-shadow: none; border-radius: .35rem; box-shadow: 3px 4px 0 #171915, inset 0 2px #ffe987; }
-.panel .entrar button[type="submit"]:hover { background: #ffd34a; transform: none; }
-.panel .entrar button[type="submit"]:active { transform: translate(2px, 2px); box-shadow: 1px 2px 0 #171915; }
-.panel .entrar .campo input:focus, .panel .entrar button:focus-visible { outline: 3px solid #1760a1; outline-offset: 2px; }
-.panel .entrar .aviso--error { border: 1px solid #b75544; background: #fff1ec; color: #812e22; line-height: 1.5; }
+.panel .entrar .entrar__caja h1 em { background: transparent; color: inherit; font-style: normal; }
+.panel .entrar .entrar__caja > p { margin-bottom: 1.8rem; color: #505b54; font-size: 1rem; line-height: 1.65; }
+.panel .entrar .campo { gap: .45rem; margin: 0 0 1.2rem; }
+.panel .entrar .campo label { color: #19211e; font-size: .94rem; font-weight: 600; }
+.panel .entrar .campo input {
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: .7rem .85rem;
+  border: 1px solid #879387;
+  border-radius: 10px;
+  color: #19211e;
+  font: 400 1rem/1.45 Poppins, system-ui, sans-serif;
+  background: #fff;
+}
+.panel .entrar button[type="submit"] {
+  min-height: 49px;
+  margin-top: .35rem;
+  padding: .75rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #ffcf32;
+  color: #19211e;
+  font: 600 1rem/1.45 Poppins, system-ui, sans-serif;
+  text-transform: none;
+  text-shadow: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+.panel .entrar button[type="submit"]:hover { background: #ffdd66; transform: none; box-shadow: none; }
+.panel:has(.entrar__caja) :focus-visible,
+.panel .entrar .campo input:focus { outline: 3px solid #126854; outline-offset: 3px; }
+.panel .entrar .aviso--error { border: 1px solid #c49487; border-radius: 10px; background: #fff3ed; color: #842f23; line-height: 1.5; }
+@media (forced-colors: active) {
+  .panel .entrar button[type="submit"] { border: 1px solid ButtonText; }
+}

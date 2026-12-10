@@ -1,25 +1,87 @@
-.jl-contactar { padding: 1.5rem var(--respiro) clamp(3rem,6vw,6rem); background-color: #a9d4ff; background-image: linear-gradient(115deg, #a9d4ff 22%, transparent 74%), radial-gradient(#466b8c60 1px, transparent 1px); background-size: auto, 14px 14px; color: var(--jl-ink, #171915); }
-.jl-contactar nav { font-size: .9rem; color: #273f52; }
-.jl-contactar nav span { padding: 0 .35rem; }
-.jl-contactar a:not(.jl-boton) { text-underline-offset: .23em; }
-.jl-contactar__intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem,5vw,5rem); align-items: center; padding: clamp(2.4rem,5vw,5rem) 0; }
-.jl-contactar h1 { margin: 0; font: 400 clamp(1.7rem, 3.35vw, 3.5rem)/1.35 var(--jl-pixel, monospace); letter-spacing: -.06em; text-shadow: 3px 4px 0 #fffbed; }
-.jl-contactar__intro > div:first-child p { max-width: 40ch; margin-top: 1.1rem; font-size: clamp(1.05rem,1.6vw,1.25rem); line-height: 1.65; color: #21384b; }
-.jl-contactar__mensaje { background: var(--jl-sun, #fbd000); color: #171915; border: 2px solid #171915; border-radius: .65rem; box-shadow: 5px 5px 0 #171915; padding: clamp(1.4rem,3.5vw,3.1rem); }
-.jl-contactar h2 { font-size: clamp(1.5rem,2.4vw,2.1rem); line-height: 1.15; letter-spacing: -.035em; }
-.jl-contactar__mensaje .jl-boton { margin: 1.1rem 0 1.4rem; background: var(--jl-red, #b82e24); color: white; border: 2px solid #171915; border-radius: .35rem; box-shadow: 3px 4px 0 #171915, inset 0 2px #e16b54; }
-.jl-contactar__mensaje .jl-boton:hover { background: #982319; color: white; }
-.jl-contactar__mensaje .jl-boton:active { transform: translate(2px, 2px); box-shadow: 1px 2px 0 #171915; }
-.jl-contactar__mensaje p { font-size: .9rem; }
-.jl-contactar__telefonos { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-weight: 600; }
+.jl-contactar {
+  padding: .55rem var(--respiro) clamp(3.5rem, 7vw, 6.5rem);
+  background: #f7f7f1;
+  color: #19211e;
+}
+.jl-contactar nav { color: #556058; font-size: .85rem; }
+.jl-contactar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.jl-contactar nav span { padding-inline: .36rem; color: #768077; }
+.jl-contactar a:not(.jl-boton) { text-underline-offset: .25em; }
+.jl-contactar a:not(.jl-boton):hover { text-decoration-thickness: 2px; }
+.jl-contactar :focus-visible { outline: 3px solid #126854; outline-offset: 3px; }
+.jl-contactar__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+  align-items: center;
+  gap: clamp(2.2rem, 7vw, 7rem);
+  padding-block: clamp(1.7rem, 3.4vw, 3.25rem) clamp(3rem, 6vw, 5.5rem);
+}
+.jl-contactar h1 {
+  margin: 0;
+  font: 800 clamp(3rem, 6.7vw, 6.5rem)/1 Poppins, system-ui, sans-serif;
+  letter-spacing: -.038em; word-spacing: .035em;
+}
+.jl-contactar__intro > div:first-child p {
+  max-width: 40ch;
+  margin-top: 1.25rem;
+  color: #505b54;
+  font-size: clamp(1rem, 1.45vw, 1.18rem);
+  line-height: 1.7;
+}
+.jl-contactar__mensaje {
+  --contacto-inset: clamp(1.35rem, 2.8vw, 2.5rem);
+  overflow: hidden;
+  padding: 0 var(--contacto-inset) calc(var(--contacto-inset) - .45rem);
+  border-radius: 22px;
+  background: #19211e;
+  color: #f7f7f1;
+}
+.jl-contactar__mensaje::before {
+  content: "";
+  display: block;
+  height: clamp(7.5rem, 13vw, 12rem);
+  margin: 0 calc(0px - var(--contacto-inset)) var(--contacto-inset);
+  background: #465248 url('../img/talleres/drones.webp') center 51% / cover no-repeat;
+}
+.jl-contactar h2 {
+  font: 600 clamp(1.6rem, 2.65vw, 2.35rem)/1.12 Poppins, system-ui, sans-serif;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.jl-contactar__mensaje .jl-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-block: 1.1rem 1.4rem;
+  padding: .72rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #ffcf32;
+  color: #19211e;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.jl-contactar__mensaje .jl-boton:hover { background: #ffdd66; }
+.jl-contactar__mensaje :focus-visible { outline-color: white; }
+.jl-contactar__mensaje p { margin: 0; color: #c2cdc4; font-size: .9rem; }
+.jl-contactar__telefonos { display: flex; flex-wrap: wrap; gap: 0 1.3rem; font-weight: 600; }
 .jl-contactar__telefonos a { display: inline-flex; align-items: center; min-height: 44px; }
-.jl-contactar__visita { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem,3vw,2.5rem); }
-.jl-contactar__visita section { border: 2px solid #171915; border-radius: .6rem; background: var(--jl-paper, #fffbed); padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: 4px 4px 0 #171915; }
-.jl-contactar__visita dl { margin: 1rem 0; max-width: 30rem; }
-.jl-contactar__visita dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding: .65rem 0; border-bottom: 1px solid #d5d7cc; }
+.jl-contactar__visita { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.jl-contactar__visita section { padding: clamp(1.4rem, 3.3vw, 3rem); border: 1px solid #d6dbd2; border-radius: 20px; background: #fff; }
+.jl-contactar__visita section:last-child { border-color: #e7ece3; background: #e7ece3; }
+.jl-contactar__visita dl { max-width: 32rem; margin-block: 1.15rem; }
+.jl-contactar__visita dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .85rem; padding-block: .67rem; border-bottom: 1px solid #d6dbd2; }
 .jl-contactar__visita dd { margin: 0; font-weight: 600; }
-.jl-contactar__visita address { font-style: normal; margin: 1.05rem 0 .4rem; line-height: 1.65; }
+.jl-contactar__visita p { color: #505b54; font-size: .95rem; line-height: 1.6; }
+.jl-contactar__visita address { margin-block: 1.4rem .75rem; font-style: normal; line-height: 1.7; }
+.jl-contactar__visita .jl-texto-enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; }
 @media (max-width: 45rem) {
-  .jl-contactar h1 { font-size: clamp(1.55rem, 5.8vw, 2.5rem); }
   .jl-contactar__intro, .jl-contactar__visita { grid-template-columns: 1fr; }
+  .jl-contactar h1 { font-size: clamp(3.2rem, 11vw, 4.8rem); }
+  .jl-contactar__mensaje::before { height: clamp(7.5rem, 31vw, 12rem); }
+}
+@media (forced-colors: active) {
+  .jl-contactar .jl-boton { border: 1px solid ButtonText; }
 }
