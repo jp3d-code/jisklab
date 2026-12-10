@@ -1,0 +1,19 @@
+# Archivos de trabajo y respaldos locales
+/respaldo/
+/qa/*
+!/qa/vista_previa.py
+/alojamiento.py
+/ensamblar.py
+/cabecera.html
+/catalogo.html
+/portada.html
+/secciones.html
+/*.zip
+
+# Configuración local y archivos generados
+.env
+.env.*
+__pycache__/
+node_modules/
+Thumbs.db
+.DS_Store

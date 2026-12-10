@@ -1,0 +1,229 @@
+.jl-catalogo {
+  padding: clamp(3rem, 6vw, 5.25rem) var(--respiro, 5vw);
+  color: #181813;
+  background: #faf9f5;
+  font-family: Poppins, system-ui, sans-serif;
+}
+
+.jl-catalogo__interior {
+  max-width: var(--ancho, 1200px);
+  margin-inline: auto;
+}
+
+.jl-catalogo__cabecera {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+.jl-catalogo h2 {
+  font: 700 clamp(2.25rem, 4.5vw, 4rem)/1.07 Poppins, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  word-spacing: .03em;
+  color: inherit;
+}
+
+.jl-catalogo__cabecera p {
+  margin: 0.7rem 0 0;
+  max-width: 44ch;
+  color: #50504a;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.jl-catalogo__filtro {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.jl-catalogo__filtro legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.jl-catalogo__opciones {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #c7c6bd;
+  border-radius: 10px;
+  background: white;
+}
+
+.jl-catalogo__opciones label { position: relative; }
+
+.jl-catalogo__opciones input,
+.jl-catalogo__lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jl-catalogo__opciones span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0.35rem clamp(0.5rem, 1.5vw, 1rem);
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jl-catalogo__opciones label:hover span { background: #f2f0e9; }
+.jl-catalogo__opciones input:checked + span { background: #ffc000; }
+.jl-catalogo__opciones input:focus-visible + span,
+.jl-curso__enlace:focus-visible {
+  outline: 3px solid #27271e;
+  outline-offset: 2px;
+}
+
+.jl-catalogo [hidden] { display: none; }
+
+.jl-catalogo__cursos {
+  overflow: clip;
+  border: 1px solid #cecfc5;
+  border-radius: 14px;
+  background: white;
+}
+
+.jl-curso {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: clamp(1rem, 2.25vw, 2rem);
+  align-items: center;
+  padding: clamp(1.15rem, 2.5vw, 1.85rem);
+  border-bottom: 1px solid #dedfd6;
+}
+
+.jl-curso:last-child,
+.jl-curso:not([hidden]):not(:has(~ .jl-curso:not([hidden]))) { border-bottom: 0; }
+
+.jl-curso__tema {
+  display: flex;
+  align-items: start;
+  gap: clamp(0.75rem, 1.4vw, 1.15rem);
+}
+
+.jl-curso__icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 11px;
+  color: #252219;
+  background: #fff1be;
+}
+
+.jl-curso__icono svg { width: 1.75rem; height: 1.75rem; }
+
+.jl-curso h3 {
+  margin: 0;
+  color: inherit;
+  font: 700 clamp(1.22rem, 1.7vw, 1.5rem)/1.22 Poppins, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.jl-curso__tema p {
+  margin: 0.35rem 0 0;
+  color: #50504a;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.jl-curso__datos {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  margin: 0;
+}
+
+.jl-curso__datos dt {
+  margin: 0 0 0.2rem;
+  color: #5a5a52;
+  font-size: 0.75rem;
+}
+
+.jl-curso__datos dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.jl-curso__frecuencia {
+  display: block;
+  margin-top: 0.12rem;
+  color: #50504a;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.jl-curso__enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #c7c6bd;
+  text-underline-offset: 0.27em;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.jl-curso__enlace span { font-size: 1.2rem; line-height: 1; }
+.jl-curso__enlace:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 55rem) {
+  .jl-catalogo__cursos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .jl-catalogo .jl-curso {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid #cecfc5;
+    border-radius: 12px;
+    background: white;
+  }
+  .jl-catalogo .jl-curso[hidden] { display: none; }
+  .jl-curso__datos {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px solid #e3e3da;
+  }
+  .jl-curso__enlace { align-self: start; margin-block: -0.3rem; }
+}
+
+@media (max-width: 40rem) {
+  .jl-catalogo__cursos { grid-template-columns: minmax(0, 1fr); }
+  .jl-curso__icono { width: 2.6rem; height: 2.6rem; }
+  .jl-curso__icono svg { width: 1.5rem; height: 1.5rem; }
+}
+
+@media (forced-colors: active) {
+  .jl-catalogo__opciones input:checked + span { outline: 2px solid Highlight; }
+}
