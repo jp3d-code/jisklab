@@ -22,16 +22,18 @@ def actualizar():
     cabecera = CABECERA.search(portada).group().replace(' aria-current="page"', '')
     pie = PIE.search(portada).group()
     for pagina in sorted(SITIO.glob("*.html")):
-        contenido = pagina.read_text(encoding="utf-8")
+        original = pagina.read_text(encoding="utf-8")
         enlace = f'href="{escape(pagina.name)}"'
         nav = cabecera.replace(enlace, enlace + ' aria-current="page"')
-        contenido, n_cabecera = CABECERA.subn(lambda _: nav, contenido, count=1)
+        contenido, n_cabecera = CABECERA.subn(lambda _: nav, original, count=1)
         contenido, n_pie = PIE.subn(lambda _: pie, contenido, count=1)
         if (n_cabecera, n_pie) != (1, 1):
             raise ValueError(f"Falta la cabecera o el pie en {pagina.name}")
         if 'src="assets/js/navegacion.js' not in contenido:
             contenido = contenido.replace("</body>", NAV_JS + "\n</body>")
         versionado = RECURSO.sub(versionar, contenido)
+        if versionado == original:
+            continue
         with pagina.open("w", encoding="utf-8", newline="\n") as salida:
             salida.write(versionado)
 
