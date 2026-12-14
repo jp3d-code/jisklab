@@ -19,7 +19,7 @@ Abre [la vista previa local](http://127.0.0.1:8764/). Para elegir otro puerto, a
 
 | Sección | Archivo | Contenido |
 | --- | --- | --- |
-| Inicio | `sitio/index.html` | Visor con fotos de los cinco talleres, catálogo filtrable por edad y comparador de dos talleres por proyecto, edad, duración y mensualidad. También incluye vídeos y accesos a fabricación y contacto. |
+| Inicio | `sitio/index.html` | Carrusel de talleres con flechas, deslizamiento táctil y filtro de edad. Permite comparar dos talleres por proyecto, edad, duración y mensualidad. También incluye vídeos y accesos a fabricación y contacto. |
 | Talleres | `robotica.html`, `impresion-3d.html`, `realidad-aumentada.html`, `realidad-virtual.html`, `drones.html`, en `sitio/` | Proyectos, temarios, edades, mensualidades, horarios y consultas por taller. |
 | Fabricación | `sitio/fabricacion.html` | Servicios, cotización por WhatsApp y comparación de filamentos. |
 | Contacto | `sitio/contacto.html` | Direcciones, mapas y consultas por WhatsApp para cada sede. Horarios de Juliaca y teléfonos de contacto. |

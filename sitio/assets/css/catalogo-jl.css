@@ -10,17 +10,9 @@
 }
 
 .jl-catalogo__interior {
+  position: relative;
   max-width: var(--ancho);
   margin-inline: auto;
-}
-
-.jl-catalogo__cabecera {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: .9rem 3rem;
-  padding-bottom: clamp(1.35rem, 2.2vw, 1.9rem);
-  border-bottom: 1px solid var(--catalogo-linea);
 }
 
 .jl-catalogo h2 {
@@ -30,17 +22,49 @@
   word-spacing: .025em;
 }
 
-.jl-catalogo__cabecera p {
-  max-width: 36ch;
-  margin: 0;
-  color: var(--catalogo-texto);
-  font-size: clamp(.96rem, 1.1vw, 1.06rem);
-  line-height: 1.65;
+.jl-catalogo__herramientas {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 0 1rem;
+  margin: clamp(1.3rem, 2.35vw, 2rem) 0 1.25rem;
 }
 
-.jl-catalogo__herramientas {
-  position: relative;
-  margin-block: clamp(1.35rem, 2vw, 1.9rem);
+.jl-catalogo__controles {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  grid-area: 1 / 2;
+}
+
+.jl-catalogo__posicion {
+  margin-right: .5rem;
+  color: var(--catalogo-texto);
+  font-size: .9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jl-catalogo__controles button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--catalogo-amarillo);
+  border-radius: 50%;
+  color: var(--catalogo-tinta);
+  background: var(--catalogo-amarillo);
+  cursor: pointer;
+}
+
+.jl-catalogo__controles button:hover { color: white; background: var(--catalogo-tinta); border-color: var(--catalogo-tinta); }
+.jl-catalogo__controles button[aria-disabled="true"] {
+  background: transparent;
+  color: #818b83;
+  border-color: #c2c8bf;
+  cursor: default;
 }
 
 .jl-catalogo fieldset {
@@ -51,7 +75,7 @@
 }
 
 .jl-catalogo legend {
-  margin-bottom: .55rem;
+  margin-bottom: 0;
   padding: 0;
   font-size: .85rem;
   font-weight: 600;
@@ -116,16 +140,17 @@
 }
 
 .jl-catalogo__opciones input:focus-visible + span,
-.jl-catalogo :is(a, select, summary):focus-visible {
+.jl-catalogo :is(a, select, summary, button, [tabindex]):focus-visible {
   outline: 3px solid #1761a0;
   outline-offset: 3px;
 }
 
 .jl-catalogo [hidden] { display: none; }
 
+.jl-comparar { grid-area: 2 / 1 / 3 / -1; min-width: 0; }
 .jl-comparar summary {
   position: absolute;
-  top: calc(1.3rem + .55rem);
+  top: clamp(0px, 2.25vw - 22px, 13px);
   right: 0;
   gap: .5rem;
   list-style: none;
@@ -180,27 +205,47 @@
 .jl-comparar td a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: .2em; }
 
 .jl-catalogo__cursos {
+  --por-vista: 3;
+  --espacio: clamp(1rem, 1.7vw, 1.5rem);
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(1rem, 1.7vw, 1.5rem);
+  grid-template-columns: repeat(var(--por-vista), minmax(0, 1fr));
+  gap: var(--espacio);
 }
+
+/* Hasta que se activen los controles, todos los talleres quedan en la cuadrícula. */
+.jl-catalogo--carrusel .jl-catalogo__cursos {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--por-vista) - 1) * var(--espacio)) / var(--por-vista));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: .25rem 1rem;
+  margin-block: -.25rem -1rem;
+}
+.jl-catalogo--carrusel .jl-catalogo__cursos::-webkit-scrollbar { display: none; }
+.jl-catalogo--unico .jl-catalogo__cursos { --por-vista: 1; }
+.jl-catalogo__cursos[tabindex] .jl-curso__foto { cursor: grab; user-select: none; }
+.jl-catalogo__cursos.jl-catalogo__cursos--arrastrando { scroll-snap-type: none; cursor: grabbing; }
 
 .jl-curso {
   display: flex;
   flex-direction: column;
-  grid-column: span 2;
+  scroll-snap-align: start;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--catalogo-linea);
-  border-radius: 1rem;
-  background: #fff;
+  border-radius: 1.15rem;
+  background: white;
+  box-shadow: 0 5px 10px -7px #19211e30;
 }
 
 .jl-curso__foto {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.87;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #e0e3dc;
 }
@@ -220,61 +265,85 @@
 .jl-curso h3 {
   margin: 0;
   color: var(--catalogo-tinta);
-  font: 600 clamp(1.38rem, 1.85vw, 1.9rem)/1.12 Poppins, system-ui, sans-serif;
+  font: 600 clamp(1.35rem, 1.82vw, 1.72rem)/1.15 Poppins, system-ui, sans-serif;
   letter-spacing: -.045em;
 }
 
 .jl-curso__contenido > p { margin: .7rem 0 1.25rem; color: var(--catalogo-texto); font-size: .93rem; line-height: 1.58; }
 
-.jl-curso__datos { display: grid; align-self: stretch; margin: auto 0 0; font-size: .86rem; line-height: 1.5; }
-.jl-curso__datos > div { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: .75rem; padding: .44rem 0; border-top: 1px solid var(--catalogo-linea); }
-.jl-curso__datos dt, .jl-curso__frecuencia { color: var(--catalogo-texto); }
-.jl-curso__datos dd { margin: 0; text-align: right; font-weight: 600; }
-.jl-curso__frecuencia { display: block; font-size: .77rem; font-weight: 400; }
+.jl-curso__datos {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: .95rem .65rem;
+  align-self: stretch;
+  margin: auto 0 0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.jl-curso__datos dt, .jl-curso__frecuencia { color: var(--catalogo-texto); font-size: .8rem; }
+.jl-curso__datos dd { margin: 0; font-weight: 600; }
+.jl-curso__frecuencia { display: block; font-size: .75rem; font-weight: 400; }
+.jl-curso__datos > div:last-child {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--catalogo-linea);
+}
+.jl-curso__datos > div:last-child dt { font-size: .9rem; }
+.jl-curso__datos > div:last-child dd {
+  font-size: clamp(1.5rem, 2.1vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  font-weight: 800;
+  background: linear-gradient(transparent 73%, #ffdf75 73%);
+}
 
 .jl-curso__acciones {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   align-self: stretch;
-  gap: .1rem .8rem;
-  margin-top: .8rem;
+  gap: .25rem;
+  margin-top: 1.2rem;
 }
-.jl-curso__consulta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: .8rem;
-  color: #33493b;
-  text-underline-offset: .23em;
-}
+.jl-curso__acciones a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 600; }
+.jl-curso__consulta { font-size: .8rem; color: #29533b; text-underline-offset: .23em; }
+.jl-curso__consulta:hover { text-decoration-thickness: 2px; }
 .jl-curso__enlace {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  min-height: 44px;
-  border-radius: .25rem;
+  gap: .5rem;
+  padding: .65rem 1rem;
+  border-radius: 2rem;
+  background: var(--catalogo-amarillo);
   color: var(--catalogo-tinta);
-  font-size: .94rem;
-  font-weight: 600;
+  font-size: .88rem;
   text-decoration: none;
 }
+.jl-curso__enlace::after { content: "→"; font: 1.15em/1 system-ui, sans-serif; }
+.jl-curso__enlace:hover { background: #ffdd68; }
 
-.jl-curso__enlace::after {
-  content: '';
-  display: inline-block;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 50%;
-  background-color: var(--catalogo-amarillo);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2319211e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
+/* Alinea los datos y precios aunque cambien las líneas de texto de un taller a otro. */
+@supports (grid-template-rows: subgrid) {
+  .jl-catalogo__cursos[tabindex] { grid-template-rows: repeat(5, auto); row-gap: 0; }
+  :where(.jl-catalogo__cursos[tabindex]) :is(.jl-curso, .jl-curso__contenido) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: 1 / -1;
+    row-gap: 0;
+  }
+  .jl-catalogo__cursos[tabindex] .jl-curso__contenido { grid-row-start: 2; }
+  .jl-catalogo__cursos[tabindex] .jl-curso__datos { margin-top: 0; grid-template-rows: 1fr auto; }
 }
 
-.jl-curso__enlace:hover { text-decoration: underline; text-underline-offset: .22em; }
-.jl-curso__enlace:hover::after { background-color: #ffdd68; }
+@container (max-width: 16.5rem) {
+  .jl-curso__enlace { padding-inline: .75rem; }
+  .jl-curso__consulta { font-size: .76rem; }
+}
 
 .jl-orientacion {
   display: flex;
@@ -294,30 +363,12 @@
   text-underline-offset: .22em;
 }
 
-@media (min-width: 65rem) {
-  .jl-curso:nth-child(-n+2):not([hidden]),
-  .jl-catalogo__cursos:has([hidden]) .jl-curso:not([hidden]) {
-    display: grid;
-    grid-template-columns: 39% minmax(0, 1fr);
-    grid-column: span 3;
-  }
-
-  .jl-curso:nth-child(-n+2) .jl-curso__foto,
-  .jl-catalogo__cursos:has([hidden]) .jl-curso__foto {
-    min-height: 0;
-    height: 100%;
-    aspect-ratio: auto;
-  }
-}
-
-@media (min-width: 40rem) and (max-width: 64.999rem) {
-  .jl-catalogo__cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .jl-curso { grid-column: auto; }
+@media (max-width: 64.999rem) {
+  .jl-catalogo__cursos { --por-vista: 2; }
 }
 
 @media (min-width: 40rem) {
   .jl-catalogo--unico .jl-catalogo__cursos .jl-curso:not([hidden]) {
-    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 43% minmax(0, 1fr);
   }
@@ -329,17 +380,19 @@
   }
 }
 
-@media (max-width: 44rem) {
-  .jl-catalogo__cabecera { align-items: start; flex-direction: column; }
-  .jl-catalogo__cabecera p { max-width: 48ch; }
-  .jl-comparar summary { position: static; margin-top: .85rem; }
-}
-
 @media (max-width: 39.999rem) {
-  .jl-catalogo__cursos { grid-template-columns: minmax(0, 1fr); }
-  .jl-curso { grid-column: auto; }
-  .jl-curso__foto { aspect-ratio: 1.65; }
-  .jl-catalogo__opciones span { padding-inline: .7rem; }
+  .jl-catalogo__cursos { --por-vista: 1; }
+  .jl-catalogo__herramientas { gap: .9rem 0; }
+  .jl-catalogo__filtro { grid-column: 1 / -1; }
+  .jl-catalogo__opciones { display: flex; }
+  .jl-catalogo__opciones label { flex: auto; }
+  .jl-catalogo__opciones span { width: 100%; padding-inline: .4rem; font-size: clamp(.72rem, 3.27vw, .86rem); }
+  .jl-comparar summary { position: static; width: fit-content; font-size: .81rem; padding-inline: .8rem; }
+  .jl-comparar__objeto { display: none; }
+  .jl-catalogo__controles { grid-area: 2 / 2; align-self: start; z-index: 1; gap: .4rem; }
+  .jl-catalogo__controles button { width: 44px; height: 44px; }
+  .jl-catalogo__posicion { margin-right: .25rem; font-size: .8rem; }
+
   .jl-comparar__selectores { grid-template-columns: minmax(0, 1fr); }
   .jl-comparar table { display: block; font-size: .88rem; }
   .jl-comparar thead, .jl-comparar tbody { display: block; }
@@ -347,6 +400,11 @@
   .jl-comparar th, .jl-comparar td { padding: .55rem .45rem; }
   .jl-comparar thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .jl-comparar tbody th { grid-column: 1 / -1; }
+}
+
+@media (max-width: 23rem) {
+  .jl-comparar summary svg { display: none; }
+  .jl-catalogo__opciones span { padding-inline: .26rem; }
 }
 
 @media (forced-colors: active) {
