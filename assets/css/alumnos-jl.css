@@ -1,0 +1,66 @@
+.jl-alumnos { background: #f7f7f1; color: #19211e; }
+.jl-alumnos :focus-visible { outline: 3px solid #126854; outline-offset: 3px; }
+.jl-alumnos__ruta { margin: 0; padding: .55rem var(--respiro) .85rem; color: #556058; font-size: .85rem; }
+.jl-alumnos__ruta ol { display: flex; align-items: center; gap: .65rem; max-width: var(--ancho); margin: auto; padding: 0; list-style: none; }
+.jl-alumnos__ruta li + li::before { content: "/"; margin-right: .65rem; color: #768077; }
+.jl-alumnos__ruta a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .25em; }
+.jl-alumnos__portada { padding-inline: var(--respiro); }
+.jl-alumnos__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #19211e;
+  color: #f7f7f1;
+}
+.jl-alumnos__intro { align-self: center; padding: clamp(2rem, 5.5vw, 5.5rem); }
+.jl-alumnos__intro h1 {
+  margin: 0;
+  color: #f7f7f1;
+  font: 800 clamp(2.75rem, 5.7vw, 5.4rem)/1.01 Poppins, system-ui, sans-serif;
+  letter-spacing: -.038em; word-spacing: .035em;
+}
+.jl-alumnos__intro p { max-width: 38ch; margin-block: 1.25rem 1.65rem; color: #d1d8d1; font-size: clamp(1rem, 1.35vw, 1.14rem); line-height: 1.68; }
+.jl-alumnos__intro a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .72rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #ffcf32;
+  color: #19211e;
+  font-weight: 600;
+  text-decoration: none;
+}
+.jl-alumnos__intro a:hover { background: #ffdd66; }
+.jl-alumnos__intro a:focus-visible { outline-color: white; }
+.jl-alumnos__objeto { background: #657264 url('../img/talleres/robotica.webp') center 48% / cover no-repeat; }
+.jl-alumnos__carpeta { display: none; }
+
+.jl-alumnos__apoyo { padding: clamp(2.3rem, 5vw, 4.8rem) var(--respiro) clamp(3.5rem, 7vw, 6.5rem); }
+.jl-alumnos__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3.5vw, 3.25rem);
+  padding-block: clamp(1.6rem, 3vw, 2.65rem);
+  border-top: 1px solid #cdd4ca;
+}
+.jl-alumnos__fila:last-child { border-bottom: 1px solid #cdd4ca; }
+.jl-alumnos__fila h2 { font: 600 clamp(1.35rem, 2.2vw, 1.9rem)/1.15 Poppins, system-ui, sans-serif; letter-spacing: -.046em; text-wrap: balance; }
+.jl-alumnos__fila p { max-width: 42ch; color: #505b54; line-height: 1.65; }
+.jl-alumnos__fila a { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 600; text-underline-offset: .25em; }
+.jl-alumnos__fila a:hover, .jl-alumnos__ruta a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 45rem) {
+  .jl-alumnos__panel { grid-template-columns: 1fr; }
+  .jl-alumnos__intro { padding: clamp(1.6rem, 6vw, 2.8rem); }
+  .jl-alumnos__intro h1 { font-size: clamp(2.8rem, 10.3vw, 4.6rem); }
+  .jl-alumnos__objeto { min-height: clamp(11rem, 46vw, 17rem); background-position: center 46%; }
+  .jl-alumnos__fila { grid-template-columns: 1fr; gap: .5rem; }
+}
+@media (forced-colors: active) {
+  .jl-alumnos__intro a { border: 1px solid ButtonText; }
+}
