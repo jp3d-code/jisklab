@@ -4,9 +4,7 @@
 .jl-marca, .jl-cabecera a { text-decoration: none; }
 .jl-marca { display: inline-flex; align-items: center; justify-self: start; gap: .6rem; color: var(--jl-ink); }
 .jl-marca img { width: 44px; height: auto; }
-.jl-marca > span { display: grid; gap: .32rem; }
-.jl-marca strong { font-size: 1.22rem; line-height: .88; font-weight: 800; letter-spacing: -.02em; }
-.jl-marca span span { font-size: .61rem; line-height: 1; font-weight: 600; letter-spacing: .53em; }
+.jl-marca strong { font-size: 1.37rem; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
 .jl-cabecera__nav, .jl-cabecera__atajos { display: flex; align-items: center; }
 .jl-cabecera__nav { justify-content: center; gap: clamp(1.15rem, 2.8vw, 2.7rem); }
 .jl-cabecera__atajos { justify-self: end; gap: .45rem; }
@@ -134,7 +132,7 @@
   .jl-cabecera__atajos { grid-area: 1 / 2; }
   .jl-marca img { width: 37px; }
   .jl-menu__opciones { left: 0; }
-  .jl-portada__lugar { font-size: .72rem; }
+  .jl-portada__lugar { font-size: .72rem; letter-spacing: .065em; text-wrap: balance; }
   .jl-portada__detalle { gap: .4rem .6rem; font-size: .76rem; }
   .jl-portada__detalle li + li { gap: .6rem; }
   .jl-portada__acciones { gap: .5rem; }
@@ -142,6 +140,8 @@
   .jl-visor__video { font-size: .72rem; padding-inline: .75rem; }
 }
 @media (max-width: 24rem) {
+  .jl-marca strong { font-size: 1.2rem; }
+  .jl-portada__lugar { gap: .6rem; font-size: .67rem; letter-spacing: .04em; }
   .jl-portada__acciones a { padding-inline: .65rem; }
   .jl-portada__acciones a::after { display: none; }
   .jl-portada__detalle { font-size: .68rem; gap: .25rem .35rem; }
