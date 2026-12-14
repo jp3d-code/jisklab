@@ -13,6 +13,7 @@
       curso.hidden = edad !== 'todas' && curso.dataset.edad !== edad;
       if (!curso.hidden) visibles++;
     }
+    catalogo.classList.toggle('jl-catalogo--unico', visibles === 1);
     estado.textContent = visibles === 1 ? 'Se muestra un taller.' : `Se muestran ${visibles} talleres.`;
   }
 

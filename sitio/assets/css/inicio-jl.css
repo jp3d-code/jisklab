@@ -10,6 +10,70 @@ a { color: inherit; }
 .saltar:focus { transform: none; }
 .jl-ancho { max-width: var(--ancho); margin-inline: auto; }
 
+.jl-lab { padding: clamp(3rem, 6.5vw, 6rem) var(--respiro); background: var(--jl-ink); color: white; }
+.jl-lab__interior {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "foto intro" "foto practica";
+  align-items: center;
+  gap: 1.65rem clamp(2rem,6vw,6rem);
+}
+.jl-lab__intro { grid-area: intro; }
+.jl-lab__nombre { margin-bottom: 1rem; font-size: .83rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--jl-sun); }
+.jl-lab h2 { font-size: clamp(2rem,3.45vw,3.55rem); font-weight: 800; letter-spacing: -.032em; line-height: 1.1; text-wrap: balance; }
+.jl-lab__intro p:last-child, .jl-lab details p { margin-top: 1rem; color: #d3ded5; line-height: 1.65; }
+.jl-robot { grid-area: foto; margin: 0; }
+.jl-robot__imagen { position: relative; }
+.jl-robot img { display: block; width: 100%; height: auto; border-radius: 1.1rem; }
+.jl-robot figcaption { font-size: .8rem; margin-top: .65rem; color: #c1ccc3; }
+.jl-robot__puntos button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  border: 1px solid white;
+  background: #1118;
+  cursor: pointer;
+}
+.jl-robot__puntos button::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  font: 600 20px/1 system-ui, sans-serif;
+  color: var(--jl-ink);
+  width: 25px;
+  height: 25px;
+  border-radius: inherit;
+  background: white;
+  box-shadow: 0 1px 4px #0004;
+}
+.jl-robot__puntos button[aria-controls="sensor"] { left: 27%; top: 56%; }
+.jl-robot__puntos button[aria-controls="placa"] { left: 46%; top: 31%; }
+.jl-robot__puntos button[aria-controls="ruedas"] { left: 78%; top: 56%; }
+.jl-robot__puntos button:is([aria-pressed="true"], :hover)::after { background: var(--jl-sun); }
+.jl-robot__puntos button[aria-pressed="true"] { border: 3px solid var(--jl-sun); }
+.jl-robot__puntos button[aria-pressed="true"]::after { content: "✓"; font-size: 16px; }
+.jl-lab__practica { grid-area: practica; }
+.jl-lab h3 { font-size: clamp(1.14rem,1.5vw,1.32rem); font-weight: 600; margin-bottom: .75rem; }
+.jl-lab details { border-top: 1px solid #526157; }
+.jl-lab summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; padding-block: .8rem; min-height: 48px; cursor: pointer; font-size: .96rem; }
+.jl-lab summary::-webkit-details-marker { display: none; }
+.jl-lab summary::after { content: "+"; font: 400 1.25rem/1 system-ui; }
+.jl-lab details[open] summary { color: #ffda62; }
+.jl-lab details[open] summary::after { content: "−"; }
+.jl-lab details p { font-size: .92rem; margin: 0 1rem 1.05rem 0; }
+.jl-lab__practica a, .jl-visita__mapa { display: inline-flex; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 600; text-underline-offset: .25rem; }
+.jl-lab__practica a { margin-top: .7rem; color: var(--jl-sun); }
+.jl-lab :focus-visible { outline-color: #fff; }
+@media (max-width: 52rem) {
+  .jl-lab__interior { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "foto" "practica"; }
+  .jl-robot { width: min(100%,35rem); justify-self: center; }
+}
+
 .jl-fabricacion { padding: clamp(3.8rem, 7.3vw, 7rem) var(--respiro); background: #eef0e9; }
 .jl-fabricacion__interior { display: grid; grid-template-columns: .83fr 1.17fr; align-items: center; gap: clamp(2rem, 5.6vw, 5.5rem); }
 .jl-fabricacion h2, .jl-visita h2 { font: 600 clamp(2.25rem, 4.1vw, 4.25rem)/1.07 Poppins, system-ui, sans-serif; letter-spacing: -.045em; }
@@ -37,9 +101,16 @@ a { color: inherit; }
 .jl-visita { padding: clamp(3.25rem,5.5vw,5rem) var(--respiro); background: var(--jl-sun); }
 .jl-visita__interior { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.3rem 2rem; }
 .jl-visita p { margin-top: .8rem; line-height: 1.6; }
+.jl-visita__turnos { flex: 1 1 18rem; max-width: 26rem; }
+.jl-visita__turnos h3 { font-size: 1.16rem; font-weight: 600; }
+.jl-visita__turnos dl { margin: .7rem 0 1.1rem; }
+.jl-visita__turnos dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem .75rem; padding-block: .45rem; border-top: 1px solid #785f2166; }
+.jl-visita__turnos dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .jl-pie { padding: clamp(3rem,5.5vw,5rem) var(--respiro) 1.25rem; background: var(--jl-ink); color: #f7f8f2; }
 .jl-pie__mapa { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 2rem; }
 .jl-pie__mapa p { margin-top: 1rem; color: #cbd4c9; font-size: .95rem; line-height: 1.65; }
+.jl-pie__llamadas { display: flex; flex-wrap: wrap; gap: 0 1.15rem; margin-top: .25rem; }
+.jl-pie__llamadas a { display: inline-flex; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 600; text-underline-offset: .22em; }
 .jl-pie .jl-marca--pie { color: white; text-decoration: none; }
 .jl-marca--pie img { filter: invert(1); }
 .jl-pie h2 { font: 600 .94rem/1.45 Poppins, system-ui, sans-serif; color: #ffdf6a; margin: .25rem 0 .72rem; }

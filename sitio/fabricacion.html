@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fabricación digital y filamentos en Juliaca | FABLAB Juliaca</title>
   <meta name="description" content="Cotiza corte láser, impresión 3D y fresado CNC en Juliaca. Compara filamentos INKAFIL y Pedro Paulet por material, tolerancia y precio.">
-  <meta name="theme-color" content="#19211e">
+  <meta name="theme-color" content="#ffcf32">
   <link rel="canonical" href="https://jisklab.com/fabricacion.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
@@ -15,10 +15,10 @@
   <meta property="og:image" content="https://jisklab.com/assets/img/servicios-fabricacion.webp">
   <link rel="icon" type="image/webp" href="assets/img/fablab-simbolo.webp">
   <link rel="stylesheet" href="assets/css/fuentes.css?v=43282cc19c">
-  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=0cb030f771">
-  <link rel="stylesheet" href="assets/css/portada-jl.css?v=a7a068f76b">
-  <link rel="stylesheet" href="assets/css/fabricacion-jl.css?v=7e257a09fe">
-  <script defer src="assets/js/fabricacion-jl.js?v=a158949480"></script>
+  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=85e04f1d3e">
+  <link rel="stylesheet" href="assets/css/portada-jl.css?v=97df2d84cd">
+  <link rel="stylesheet" href="assets/css/fabricacion-jl.css?v=5adf6d1a90">
+  <script defer src="assets/js/fabricacion-jl.js?v=f384d4dd3b"></script>
 </head>
 <body>
 <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -32,7 +32,7 @@
       <details class="jl-menu">
         <summary>Talleres <span aria-hidden="true"></span></summary>
         <div class="jl-menu__opciones">
-          <a href="index.html#talleres">Comparar talleres</a>
+          <a href="index.html#talleres">Ver todos los talleres</a>
           <a href="robotica.html">Robótica</a>
           <a href="impresion-3d.html">Diseño e impresión 3D</a>
           <a href="realidad-aumentada.html">Realidad aumentada</a>
@@ -41,6 +41,7 @@
         </div>
       </details>
       <a href="fabricacion.html" aria-current="page">Fabricación</a>
+      <a href="index.html#laboratorio">Nosotros</a>
       <a href="contacto.html">Contacto</a>
     </nav>
     <div class="jl-cabecera__atajos">
@@ -59,16 +60,22 @@
       <div class="fab-hero__interior">
         <div>
           <h1>Fabricación <em>digital.</em></h1>
-          <p>Trae tu archivo, un boceto o la pieza que necesitas. En Juliaca damos forma a tu proyecto con corte láser, impresión 3D y fresado CNC.</p>
+          <p>En Juliaca fabricamos por encargo con láser, impresión 3D y fresado CNC. Si solo tienes una idea, también podemos diseñar la pieza.</p>
           <div class="fab-acciones">
             <a class="fab-boton fab-boton--amarillo" href="#cotizar">Cotizar un trabajo</a>
-            <a class="fab-hero__enlace" href="#filamentos">Ver filamentos</a>
+            <a class="fab-hero__enlace" href="#filamentos">Comparar filamentos</a>
           </div>
         </div>
-        <figure class="fab-hero__foto">
-          <img src="assets/img/servicios-fabricacion.webp" width="550" height="312" fetchpriority="high" alt="Fresa CNC tallando un relieve en un tablero de madera">
-          <figcaption>Fresado CNC en madera</figcaption>
-        </figure>
+        <div class="fab-hero__galeria">
+          <figure class="fab-hero__foto">
+            <img src="assets/img/servicios-fabricacion.webp" width="550" height="312" fetchpriority="high" alt="Fresa CNC tallando un relieve sobre un tablero de madera">
+            <figcaption>Fresado CNC</figcaption>
+          </figure>
+          <figure class="fab-hero__foto">
+            <img src="assets/img/talleres/impresion-3d.webp" width="349" height="403" alt="Jarrón con relieve en espiral sobre la base de una impresora 3D">
+            <figcaption>Impresión 3D</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </div>
@@ -80,19 +87,19 @@
         <article class="fab-servicio">
           <svg class="fab-servicio__icono" viewBox="0 0 36 36" aria-hidden="true"><path d="M8 4h20M11 4v7l7 6 7-6V4M18 17v7m-5-2-3 3m13-3 3 3M5 30h26"/></svg>
           <h3>Grabado y corte láser</h3>
-          <p>Para letreros, señalética y grabados personalizados sobre madera, MDF, acrílico o cuero.</p>
+          <p>Cortamos piezas de precisión y grabamos letreros, señales y recuerdos personalizados en madera, MDF, acrílico o cuero.</p>
           <a class="fab-texto" href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20quisiera%20cotizar%20grabado%20y%20corte%20l%C3%A1ser." data-servicio="Grabado y corte láser">Cotizar corte láser</a>
         </article>
         <article class="fab-servicio">
           <svg class="fab-servicio__icono" viewBox="0 0 36 36" aria-hidden="true"><path d="m18 4 13 7-13 7-13-7 13-7Zm-13 14 13 7 13-7M5 25l13 7 13-7"/></svg>
           <h3>Impresión 3D</h3>
-          <p>Para prototipos, repuestos y maquetas. Imprimimos tu modelo o diseñamos una pieza a partir de tu idea.</p>
+          <p>Imprimimos prototipos, repuestos y maquetas a medida. Puedes traer tu archivo 3D o pedirnos que lo modelemos.</p>
           <a class="fab-texto" href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20quisiera%20cotizar%20una%20impresi%C3%B3n%203D." data-servicio="Impresión 3D">Cotizar impresión 3D</a>
         </article>
         <article class="fab-servicio">
           <svg class="fab-servicio__icono" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5h24M12 5v7h12V5m-9 7v7h6v-7m-5 9 4-2m-4 6 4-2m-2 4v2M5 32h26"/></svg>
           <h3>Fresado CNC</h3>
-          <p>Para tallar relieves y dar volumen a tus diseños en madera y otros materiales blandos.</p>
+          <p>Si tu diseño necesita profundidad, podemos tallar formas y relieves en madera y otros materiales blandos.</p>
           <a class="fab-texto" href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20quisiera%20cotizar%20un%20fresado%20CNC." data-servicio="Fresado CNC">Cotizar fresado CNC</a>
         </article>
       </div>
@@ -102,34 +109,32 @@
   <section class="fab-seccion fab-bobinas" id="filamentos" aria-labelledby="titulo-filamentos">
     <div class="fab-ancho fab-bobinas__interior">
       <div class="fab-bobinas__visual">
-        <h2 id="titulo-filamentos">Filamentos para impresión 3D</h2>
+        <div>
+          <h2 id="titulo-filamentos">Filamentos para impresión 3D</h2>
+          <p>Ambas marcas peruanas ofrecen más de 20 colores. Consulta qué tonos hay disponibles al hacer tu pedido por WhatsApp.</p>
+        </div>
         <img src="assets/img/filamentos.webp" width="640" height="367" loading="lazy" alt="Bobinas de filamento en distintos colores">
       </div>
       <div class="fab-productos">
-        <article class="fab-producto">
-          <span class="fab-producto__material">PLA+</span>
-          <h3>INKAFIL</h3>
-          <p class="fab-precio">S/ 65 <span>por bobina</span></p>
-          <dl>
-            <div><dt>Diámetro</dt><dd>1,75 mm</dd></div>
-            <div><dt>Tolerancia</dt><dd>0,2 mm</dd></div>
-            <div><dt>Peso neto</dt><dd>1 kg</dd></div>
-            <div><dt>Colores</dt><dd>Más de 20</dd></div>
-          </dl>
-          <a class="fab-boton fab-boton--borde" href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20quisiera%20pedir%20una%20bobina%20INKAFIL%20PLA%2B.%20%C2%BFQu%C3%A9%20colores%20tienen%20disponibles%3F" target="_blank" rel="noopener">Pedir INKAFIL</a>
-        </article>
-        <article class="fab-producto">
-          <span class="fab-producto__material">PLA</span>
-          <h3>Pedro Paulet</h3>
-          <p class="fab-precio">S/ 75 <span>por bobina</span></p>
-          <dl>
-            <div><dt>Diámetro</dt><dd>1,75 mm</dd></div>
-            <div><dt>Tolerancia</dt><dd>0,02 mm</dd></div>
-            <div><dt>Peso neto</dt><dd>1 kg</dd></div>
-            <div><dt>Colores</dt><dd>Más de 20</dd></div>
-          </dl>
-          <a class="fab-boton fab-boton--borde" href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20quisiera%20pedir%20una%20bobina%20Pedro%20Paulet%20PLA.%20%C2%BFQu%C3%A9%20colores%20tienen%20disponibles%3F" target="_blank" rel="noopener">Pedir Pedro Paulet</a>
-        </article>
+        <table aria-label="Comparación de filamentos por bobina">
+          <thead>
+            <tr><th scope="col">Marca</th><th scope="col">INKAFIL</th><th scope="col">Pedro Paulet</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Material</th><td>PLA+</td><td>PLA</td></tr>
+            <tr><th scope="row">Tolerancia</th><td>0,2 mm</td><td>0,02 mm</td></tr>
+            <tr><th scope="row">Diámetro</th><td>1,75 mm</td><td>1,75 mm</td></tr>
+            <tr><th scope="row">Peso neto</th><td>1 kg</td><td>1 kg</td></tr>
+            <tr class="fab-precio"><th scope="row">Precio por bobina</th><td>S/ 65</td><td>S/ 75</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Pedido</th>
+              <td><a class="fab-boton fab-boton--amarillo" aria-label="Pedir INKAFIL PLA+ por WhatsApp" href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20quisiera%20pedir%20una%20bobina%20INKAFIL%20PLA%2B.%20%C2%BFQu%C3%A9%20colores%20tienen%20disponibles%3F" target="_blank" rel="noopener">Pedir <span>INKAFIL</span></a></td>
+              <td><a class="fab-boton fab-boton--amarillo" aria-label="Pedir Pedro Paulet PLA por WhatsApp" href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20quisiera%20pedir%20una%20bobina%20Pedro%20Paulet%20PLA.%20%C2%BFQu%C3%A9%20colores%20tienen%20disponibles%3F" target="_blank" rel="noopener">Pedir <span>Pedro Paulet</span></a></td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </div>
   </section>
@@ -138,7 +143,8 @@
     <div class="fab-ancho fab-cotizar__interior">
       <div>
         <h2 id="titulo-cotizar">Cotiza tu proyecto.</h2>
-        <p>Cuéntanos qué quieres fabricar. Puedes adjuntar tu diseño o una foto cuando se abra WhatsApp.</p>
+        <p>Indica las medidas aproximadas y el uso que le darás a la pieza. Te ayudaremos a elegir el material y te diremos cuánto costará.</p>
+        <p>Cuando se abra WhatsApp, podrás adjuntar un boceto, una foto o tu archivo de diseño.</p>
       </div>
       <div>
         <a class="fab-boton fab-boton--negro" id="fab-contacto-directo" href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20quisiera%20cotizar%20un%20trabajo%20de%20fabricaci%C3%B3n." target="_blank" rel="noopener">Consultar por WhatsApp</a>
@@ -147,9 +153,9 @@
             <label>Servicio
               <select id="fab-servicio">
                 <option>Necesito orientación</option>
-                <option>Grabado y corte láser</option>
-                <option>Impresión 3D</option>
-                <option>Fresado CNC</option>
+                <option data-ejemplo="Un letrero de MDF de 30 × 20 cm con el nombre de mi tienda.">Grabado y corte láser</option>
+                <option data-ejemplo="Una maqueta de 15 cm de alto. Tengo el archivo 3D.">Impresión 3D</option>
+                <option data-ejemplo="Un relieve para un tablero de madera de 40 × 30 cm.">Fresado CNC</option>
               </select>
             </label>
             <label>Cantidad de piezas
@@ -157,7 +163,7 @@
             </label>
           </div>
           <label>¿Qué necesitas?
-            <textarea id="fab-detalles" rows="3" maxlength="550" placeholder="Por ejemplo, un letrero de MDF de 30 × 20 cm." required></textarea>
+            <textarea id="fab-detalles" rows="3" maxlength="550" placeholder="Por ejemplo, una pieza de 5 cm para reparar una maqueta." required></textarea>
           </label>
           <input type="hidden" name="text">
           <button class="fab-boton fab-boton--negro" type="submit">Continuar en WhatsApp</button>
@@ -174,13 +180,17 @@
           <img src="assets/img/fablab-simbolo.webp" width="48" height="36" alt="">
           <span><strong>FABLAB</strong><span>JULIACA</span></span>
         </a>
-        <p>Urb. La Rinconada, 2da etapa, B-20<br>Juliaca, Puno, Perú</p>
+        <p>Urb. La Rinconada, 2da etapa, B&#8209;20<br>Juliaca, Puno, Perú</p>
+        <div class="jl-pie__llamadas">
+          <a href="tel:+51922163113">922 163 113</a>
+          <a href="tel:+51930558869">930 558 869</a>
+        </div>
       </div>
       <div><h2>Talleres</h2><nav aria-label="Talleres en el pie de página">
         <a href="robotica.html">Robótica</a><a href="impresion-3d.html">Diseño e impresión 3D</a><a href="realidad-aumentada.html">Realidad aumentada</a><a href="realidad-virtual.html">Realidad virtual</a><a href="drones.html">Drones</a>
       </nav></div>
       <div><h2>Laboratorio</h2><nav aria-label="Laboratorio en el pie de página">
-        <a href="fabricacion.html">Fabricación y filamentos</a><a href="contacto.html">Contacto y horarios</a><a href="alumnos.html">Área de alumnos</a>
+        <a href="index.html#laboratorio">Cómo aprendemos</a><a href="fabricacion.html">Fabricación y filamentos</a><a href="contacto.html">Contacto y horarios</a><a href="alumnos.html">Área de alumnos</a>
       </nav></div>
     </div>
     <div class="jl-pie__base"><p>© 2026 FABLAB Juliaca</p><nav aria-label="Redes sociales">

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Área de alumnos | FABLAB Juliaca</title>
-  <meta name="description" content="Accede al aula de FABLAB Juliaca para consultar tus clases y descargar los materiales de tu taller.">
-  <meta name="theme-color" content="#19211e">
+  <meta name="description" content="Accede al aula de FABLAB Juliaca para consultar tus clases y los materiales de tu taller.">
+  <meta name="theme-color" content="#ffcf32">
   <link rel="canonical" href="https://jisklab.com/alumnos.html">
   <link rel="icon" type="image/webp" href="assets/img/fablab-simbolo.webp">
   <link rel="stylesheet" href="assets/css/fuentes.css?v=43282cc19c">
-  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=0cb030f771">
-  <link rel="stylesheet" href="assets/css/portada-jl.css?v=a7a068f76b">
-  <link rel="stylesheet" href="assets/css/alumnos-jl.css?v=ed37e67ce0">
+  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=85e04f1d3e">
+  <link rel="stylesheet" href="assets/css/portada-jl.css?v=97df2d84cd">
+  <link rel="stylesheet" href="assets/css/alumnos-jl.css?v=1d71b54a75">
 </head>
 <body>
   <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -25,7 +25,7 @@
       <details class="jl-menu">
         <summary>Talleres <span aria-hidden="true"></span></summary>
         <div class="jl-menu__opciones">
-          <a href="index.html#talleres">Comparar talleres</a>
+          <a href="index.html#talleres">Ver todos los talleres</a>
           <a href="robotica.html">Robótica</a>
           <a href="impresion-3d.html">Diseño e impresión 3D</a>
           <a href="realidad-aumentada.html">Realidad aumentada</a>
@@ -34,6 +34,7 @@
         </div>
       </details>
       <a href="fabricacion.html">Fabricación</a>
+      <a href="index.html#laboratorio">Nosotros</a>
       <a href="contacto.html">Contacto</a>
     </nav>
     <div class="jl-cabecera__atajos">
@@ -53,32 +54,26 @@
     <section class="jl-alumnos__portada" aria-labelledby="titulo-alumnos">
       <div class="jl-ancho jl-alumnos__panel">
         <div class="jl-alumnos__intro">
-          <h1 id="titulo-alumnos">Área de<br>alumnos</h1>
-          <p>Entra con el usuario que te entregamos en FABLAB Juliaca para ver tus clases y descargar el material de tu taller.</p>
+          <h1 id="titulo-alumnos">Área de<br><em>alumnos.</em></h1>
+          <p>Consulta tus clases y los materiales de tu taller. Para entrar al aula, usa tu usuario de FABLAB Juliaca y tu contraseña.</p>
           <a href="https://jisklab.com/alumnos/">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.2c3.5-.9 6.5-.7 9 1 2.5-1.7 5.5-1.9 9-1v13.5c-3.6-.9-6.5-.7-9 1-2.5-1.7-5.4-1.9-9-1Z"/><path d="M12 6.2v13.5"/></svg>
             Entrar al aula
           </a>
         </div>
-        <div class="jl-alumnos__objeto" aria-hidden="true">
-          <div class="jl-alumnos__carpeta">
-            <span class="jl-alumnos__fondo"></span>
-            <span class="jl-alumnos__hoja"></span>
-            <span class="jl-alumnos__tapa"><img src="assets/img/fablab-simbolo.webp" width="144" height="108" alt=""></span>
-          </div>
-        </div>
+        <img class="jl-alumnos__foto" src="assets/img/talleres/robotica.webp" width="381" height="469" alt="Una alumna conecta los cables de su robot de ruedas">
       </div>
     </section>
     <div class="jl-alumnos__apoyo">
       <div class="jl-ancho">
         <section class="jl-alumnos__fila" aria-labelledby="ayuda-alumnos">
-          <h2 id="ayuda-alumnos">¿Perdiste tu usuario?</h2>
-          <p>Escríbenos para que el equipo del taller te ayude a recuperar el acceso.</p>
-          <a href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20soy%20estudiante%20y%20necesito%20ayuda%20para%20entrar%20al%20aula.">Pedir ayuda por WhatsApp</a>
+          <h2 id="ayuda-alumnos">¿No puedes entrar?</h2>
+          <p>Si olvidaste tu usuario o tienes problemas para ingresar, escríbenos sin compartir tu contraseña.</p>
+          <a href="https://wa.me/51904604959?text=Hola%20FABLAB%20Juliaca%2C%20soy%20estudiante%20y%20necesito%20ayuda%20para%20entrar%20al%20aula." target="_blank" rel="noopener">Pedir ayuda por WhatsApp</a>
         </section>
         <section class="jl-alumnos__fila" aria-labelledby="talleres-alumnos">
-          <h2 id="talleres-alumnos">¿Buscas inscribirte?</h2>
-          <p>Consulta las edades, las mensualidades y lo que vas a crear en cada taller.</p>
+          <h2 id="talleres-alumnos">¿Quieres inscribirte?</h2>
+          <p>Compara los proyectos, las edades y las mensualidades. Abrimos grupos nuevos cada mes.</p>
           <a href="index.html#talleres">Explorar los talleres</a>
         </section>
       </div>
@@ -92,13 +87,17 @@
           <img src="assets/img/fablab-simbolo.webp" width="48" height="36" alt="">
           <span><strong>FABLAB</strong><span>JULIACA</span></span>
         </a>
-        <p>Urb. La Rinconada, 2da etapa, B-20<br>Juliaca, Puno, Perú</p>
+        <p>Urb. La Rinconada, 2da etapa, B&#8209;20<br>Juliaca, Puno, Perú</p>
+        <div class="jl-pie__llamadas">
+          <a href="tel:+51922163113">922 163 113</a>
+          <a href="tel:+51930558869">930 558 869</a>
+        </div>
       </div>
       <div><h2>Talleres</h2><nav aria-label="Talleres en el pie de página">
         <a href="robotica.html">Robótica</a><a href="impresion-3d.html">Diseño e impresión 3D</a><a href="realidad-aumentada.html">Realidad aumentada</a><a href="realidad-virtual.html">Realidad virtual</a><a href="drones.html">Drones</a>
       </nav></div>
       <div><h2>Laboratorio</h2><nav aria-label="Laboratorio en el pie de página">
-        <a href="fabricacion.html">Fabricación y filamentos</a><a href="contacto.html">Contacto y horarios</a><a href="alumnos.html">Área de alumnos</a>
+        <a href="index.html#laboratorio">Cómo aprendemos</a><a href="fabricacion.html">Fabricación y filamentos</a><a href="contacto.html">Contacto y horarios</a><a href="alumnos.html">Área de alumnos</a>
       </nav></div>
     </div>
     <div class="jl-pie__base"><p>© 2026 FABLAB Juliaca</p><nav aria-label="Redes sociales">
