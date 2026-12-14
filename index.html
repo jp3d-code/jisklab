@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="assets/css/fuentes.css?v=43282cc19c">
   <link rel="stylesheet" href="assets/css/inicio-jl.css?v=84328ca415">
   <link rel="stylesheet" href="assets/css/portada-jl.css?v=db60bb2da3">
-  <link rel="stylesheet" href="assets/css/catalogo-jl.css?v=258486d236">
+  <link rel="stylesheet" href="assets/css/catalogo-jl.css?v=4973bfe744">
 </head>
 <body>
 <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -96,24 +96,20 @@
 </section>
 <section class="jl-catalogo" id="talleres" aria-labelledby="jl-titulo-talleres">
   <div class="jl-catalogo__interior">
-    <div class="jl-catalogo__cabecera">
-      <h2 id="jl-titulo-talleres">Elige tu taller</h2>
-      <p>Filtra por edad, compara los proyectos y revisa el temario de cada taller.</p>
-    </div>
+    <h2 id="jl-titulo-talleres">Elige tu taller</h2>
     <div class="jl-catalogo__herramientas">
       <fieldset class="jl-catalogo__filtro" hidden>
-        <legend>Edad del participante</legend>
+        <legend class="jl-catalogo__lector">Edad del participante</legend>
         <div class="jl-catalogo__opciones">
           <label><input type="radio" name="jl-edad" value="todas" checked><span>Todas</span></label>
           <label><input type="radio" name="jl-edad" value="7-13"><span>7 a 13 años</span></label>
           <label><input type="radio" name="jl-edad" value="14-mas"><span>Desde 14 años</span></label>
         </div>
       </fieldset>
-      <p class="jl-catalogo__lector" role="status" aria-atomic="true"></p>
       <details class="jl-comparar" hidden>
-        <summary>
+        <summary aria-label="Comparar talleres">
           <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h7v14H3zM14 5h7v14h-7zM3 10h7m4 0h7"/></svg>
-          Comparar talleres
+          <span>Comparar<span class="jl-comparar__objeto"> talleres</span></span>
         </summary>
         <div class="jl-comparar__panel">
           <fieldset>
@@ -127,12 +123,22 @@
           <p class="jl-catalogo__lector" aria-live="polite" aria-atomic="true"></p>
         </div>
       </details>
+      <div class="jl-catalogo__controles" role="group" aria-label="Recorrer los talleres" hidden>
+        <span class="jl-catalogo__posicion" aria-hidden="true"></span>
+        <button class="jl-catalogo__anterior" type="button" aria-label="Ver el taller anterior" aria-controls="jl-lista-talleres">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <button class="jl-catalogo__siguiente" type="button" aria-label="Ver el taller siguiente" aria-controls="jl-lista-talleres">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="jl-catalogo__lector" role="status" aria-atomic="true"></p>
     </div>
-    <div class="jl-catalogo__cursos">
+    <div class="jl-catalogo__cursos" id="jl-lista-talleres" role="group" aria-label="Talleres disponibles">
       <article class="jl-curso" data-edad="7-13" aria-labelledby="jl-robotica">
         <img class="jl-curso__foto" src="assets/img/talleres/robotica-640.webp"
           srcset="assets/img/talleres/robotica-640.webp 640w, assets/img/talleres/robotica-1024.webp 1024w, assets/img/talleres/robotica-1536.webp 1536w"
-          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1536" height="1024" alt="Un estudiante conecta los cables de un robot sobre el banco de trabajo." loading="lazy">
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, min(30vw, 392px)" width="1536" height="1024" alt="Un estudiante conecta los cables de un robot sobre el banco de trabajo." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-robotica">Robótica</h3>
           <p>Construye un robot que esquiva obstáculos y programa cómo responde a sus sensores.</p>
@@ -150,7 +156,7 @@
       <article class="jl-curso" data-edad="14-mas" aria-labelledby="jl-impresion-3d">
         <img class="jl-curso__foto" src="assets/img/talleres/impresion-3d-640.webp"
           srcset="assets/img/talleres/impresion-3d-640.webp 640w, assets/img/talleres/impresion-3d-1024.webp 1024w, assets/img/talleres/impresion-3d-1920.webp 1920w"
-          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1920" height="1280" alt="Una impresora 3D construye una pieza cilíndrica con filamento naranja." loading="lazy">
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, min(30vw, 392px)" width="1920" height="1280" alt="Una impresora 3D construye una pieza cilíndrica con filamento naranja." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-impresion-3d">Diseño e impresión 3D</h3>
           <p>Modela una pieza en la computadora, imprímela y dale el acabado final.</p>
@@ -168,7 +174,7 @@
       <article class="jl-curso" data-edad="14-mas" aria-labelledby="jl-realidad-aumentada">
         <img class="jl-curso__foto" src="assets/img/talleres/realidad-aumentada-640.webp"
           srcset="assets/img/talleres/realidad-aumentada-640.webp 640w, assets/img/talleres/realidad-aumentada-1024.webp 1024w, assets/img/talleres/realidad-aumentada-1920.webp 1920w"
-          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1920" height="1280" alt="Un celular muestra cómo quedaría un sofá virtual en una habitación." loading="lazy">
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, min(30vw, 392px)" width="1920" height="1280" alt="Un celular muestra cómo quedaría un sofá virtual en una habitación." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-realidad-aumentada">Realidad aumentada</h3>
           <p>Haz que un objeto 3D aparezca sobre tu cuaderno al apuntarle con el celular.</p>
@@ -186,7 +192,7 @@
       <article class="jl-curso" data-edad="14-mas" aria-labelledby="jl-realidad-virtual">
         <img class="jl-curso__foto" src="assets/img/talleres/realidad-virtual-640.webp"
           srcset="assets/img/talleres/realidad-virtual-640.webp 640w, assets/img/talleres/realidad-virtual-1024.webp 1024w, assets/img/talleres/realidad-virtual-1920.webp 1920w"
-          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1920" height="1280" alt="Una persona usa un visor de realidad virtual y dos mandos." loading="lazy">
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, min(30vw, 392px)" width="1920" height="1280" alt="Una persona usa un visor de realidad virtual y dos mandos." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-realidad-virtual">Realidad virtual</h3>
           <p>Crea un entorno digital y recórrelo con lentes de realidad virtual.</p>
@@ -204,10 +210,10 @@
       <article class="jl-curso" data-edad="14-mas" aria-labelledby="jl-drones">
         <img class="jl-curso__foto" src="assets/img/talleres/drones-640.webp"
           srcset="assets/img/talleres/drones-640.webp 640w, assets/img/talleres/drones-1024.webp 1024w, assets/img/talleres/drones-1920.webp 1920w"
-          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1920" height="1280" alt="Un dron blanco con cámara en pleno vuelo." loading="lazy">
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, min(30vw, 392px)" width="1920" height="1280" alt="Un dron blanco con cámara en pleno vuelo." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-drones">Drones</h3>
-          <p>Practica el despegue y el aterrizaje con un instructor y aprende a leer los datos de vuelo.</p>
+          <p>Practica despegues y aterrizajes con un instructor y lee los datos de vuelo.</p>
           <dl class="jl-curso__datos">
             <div><dt>Edad</dt><dd>Desde 14 años</dd></div>
             <div><dt>Duración</dt><dd>6 sesiones</dd></div>
@@ -349,7 +355,7 @@
     </nav></div>
   </div>
 </footer>
-<script src="assets/js/catalogo-jl.js?v=afab762cd8" defer></script>
+<script src="assets/js/catalogo-jl.js?v=7138b5432f" defer></script>
 <script src="assets/js/videos-jl.js?v=15e1aac13d" defer></script>
 <script src="assets/js/visor.js?v=2e596b3308" defer></script>
 <script src="assets/js/laboratorio.js?v=0407a04423" defer></script>
