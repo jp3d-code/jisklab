@@ -1,4 +1,4 @@
-"""Vista previa local del sitio de FABLAB Juliaca."""
+"""Vista previa local del sitio de JISKLAB."""
 
 import argparse
 import mimetypes

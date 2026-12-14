@@ -1,4 +1,4 @@
-# JiskLab · FABLAB Juliaca
+# JISKLAB
 
 Sitio web del laboratorio de fabricación digital y sus talleres en Juliaca, Perú. Las nueve páginas públicas, sus fotografías, fuentes y vídeos están en `sitio/` y se sirven como archivos estáticos.
 
@@ -38,7 +38,7 @@ Guarda una copia de los archivos que reemplazarás. Sube primero los recursos de
 
 ## Fotografías y créditos
 
-Las fotografías ilustran las actividades y proceden de [Pexels](https://www.pexels.com/license/). Los vídeos y la identidad gráfica proceden de FABLAB Juliaca. El ejemplo interactivo del robot amarillo utiliza una ilustración generada para este diseño.
+Las fotografías ilustran las actividades y proceden de [Pexels](https://www.pexels.com/license/). Los vídeos y la identidad gráfica proceden de JISKLAB. El ejemplo interactivo del robot amarillo utiliza una ilustración generada para este diseño.
 
 | Uso | Fotografía original |
 | --- | --- |
