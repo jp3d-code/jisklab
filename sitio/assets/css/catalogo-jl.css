@@ -269,7 +269,7 @@
   letter-spacing: -.045em;
 }
 
-.jl-curso__contenido > p { margin: .7rem 0 1.25rem; color: var(--catalogo-texto); font-size: .93rem; line-height: 1.58; }
+.jl-curso__resumen p { margin: .7rem 0 1.25rem; color: var(--catalogo-texto); font-size: .93rem; line-height: 1.58; }
 
 .jl-curso__datos {
   display: grid;
@@ -300,6 +300,12 @@
   font-weight: 800;
   background: linear-gradient(transparent 73%, #ffdf75 73%);
 }
+.jl-curso__datos > div:last-child .jl-curso__precio { font-size: clamp(1.2rem, 1.55vw, 1.38rem); font-weight: 600; }
+.jl-curso__precio a { text-decoration: none; padding-block: .55rem; }
+.jl-curso__precio a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.imagen-realidad-virtual-para-ninos { object-position: 66% 38%; }
+.imagen-realidad-virtual-ingenieria { object-position: 68% center; }
+.imagen-dron-para-ninos { object-position: 50% 34%; }
 
 .jl-curso__acciones {
   container-type: inline-size;
@@ -328,7 +334,7 @@
 
 /* Alinea los datos y precios aunque cambien las líneas de texto de un taller a otro. */
 @supports (grid-template-rows: subgrid) {
-  .jl-catalogo__cursos[tabindex] { grid-template-rows: repeat(5, auto); row-gap: 0; }
+  .jl-catalogo__cursos[tabindex] { grid-template-rows: repeat(4, auto); row-gap: 0; }
   :where(.jl-catalogo__cursos[tabindex]) :is(.jl-curso, .jl-curso__contenido) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -382,9 +388,12 @@
 
 @media (max-width: 39.999rem) {
   .jl-catalogo__cursos { --por-vista: 1; }
+}
+
+@media (max-width: 48rem) {
   .jl-catalogo__herramientas { gap: .9rem 0; }
   .jl-catalogo__filtro { grid-column: 1 / -1; }
-  .jl-catalogo__opciones { display: flex; }
+  .jl-catalogo__opciones { display: grid; grid-template-columns: auto auto auto auto; }
   .jl-catalogo__opciones label { flex: auto; }
   .jl-catalogo__opciones span { width: 100%; padding-inline: .4rem; font-size: clamp(.72rem, 3.27vw, .86rem); }
   .jl-comparar summary { position: static; width: fit-content; font-size: .81rem; padding-inline: .8rem; }
@@ -400,6 +409,11 @@
   .jl-comparar th, .jl-comparar td { padding: .55rem .45rem; }
   .jl-comparar thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .jl-comparar tbody th { grid-column: 1 / -1; }
+}
+
+@media (max-width: 28rem) {
+  .jl-catalogo__opciones { grid-template-columns: 1fr 1fr; gap: .4rem; }
+  .jl-catalogo__opciones span { font-size: .82rem; }
 }
 
 @media (max-width: 23rem) {

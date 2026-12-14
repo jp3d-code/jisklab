@@ -95,10 +95,12 @@
     irA(teclas[evento.key]);
   });
 
-  function filtrarPorEdad() {
-    const edad = filtro.querySelector('input:checked').value;
+  function aplicarFiltro() {
+    const opcion = filtro.querySelector('input:checked').value;
     for (const curso of cursos) {
-      curso.hidden = edad !== 'todas' && curso.dataset.edad !== edad;
+      const { edad, area } = curso.dataset;
+      const infantil = opcion === '7-13' && edad === '7-12';
+      curso.hidden = !(opcion === 'todas' || edad === opcion || area === opcion || infantil);
     }
     visibles = cursos.filter(curso => !curso.hidden);
     catalogo.classList.toggle('jl-catalogo--unico', visibles.length === 1);
@@ -107,12 +109,12 @@
   }
 
   catalogo.classList.add('jl-catalogo--carrusel');
-  filtro.addEventListener('change', filtrarPorEdad);
+  filtro.addEventListener('change', aplicarFiltro);
   window.addEventListener('pageshow', evento => {
     if (evento.persisted) medir();
-    else if (filtro.querySelector('input:checked').value !== 'todas') filtrarPorEdad();
+    else if (filtro.querySelector('input:checked').value !== 'todas') aplicarFiltro();
   });
-  filtrarPorEdad();
+  aplicarFiltro();
   filtro.hidden = false;
   if ('ResizeObserver' in window) new ResizeObserver(medir).observe(pista);
   else window.addEventListener('resize', medir);
@@ -125,10 +127,13 @@
 
   for (const curso of cursos) {
     const titulo = curso.querySelector('h3');
-    const datos = new Map([['Proyecto', curso.querySelector('.jl-curso__contenido > p').textContent]]);
+    const datos = new Map([['Proyecto', curso.querySelector('.jl-curso__resumen p').textContent]]);
     for (const fila of curso.querySelectorAll('.jl-curso__datos > div')) {
       const partes = [...fila.querySelector('dd').childNodes].map(nodo => nodo.textContent.trim()).filter(Boolean);
-      datos.set(fila.querySelector('dt').textContent.trim(), partes.join(' · '));
+      const etiqueta = fila.querySelector('dt').textContent.trim();
+      const valor = partes.join(' · ');
+      if (etiqueta === 'Mensualidad') datos.set('Precio', valor + ' al mes');
+      else datos.set(etiqueta, valor);
     }
     fichas.set(titulo.id, { nombre: titulo.textContent.trim(), datos, url: curso.querySelector('.jl-curso__enlace').href });
     for (const selector of selectores) selector.add(new Option(titulo.textContent.trim(), titulo.id));

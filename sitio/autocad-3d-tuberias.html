@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoCAD 3D para tuberías · JISKLAB</title>
+  <meta name="description" content="Modela redes de tuberías en 3D con válvulas y accesorios a partir de un plano isométrico. Curso de ingeniería de JISKLAB.">
+  <meta name="theme-color" content="#ffcf32">
+  <link rel="canonical" href="https://jisklab.com/autocad-3d-tuberias.html">
+  <link rel="icon" href="assets/img/jisklab-simbolo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JISKLAB">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="AutoCAD 3D para tuberías · JISKLAB">
+  <meta property="og:description" content="Modela redes de tuberías en 3D con válvulas y accesorios a partir de un plano isométrico. Curso de ingeniería de JISKLAB.">
+  <meta property="og:url" content="https://jisklab.com/autocad-3d-tuberias.html">
+  <meta property="og:image" content="https://jp3d-code.github.io/jisklab/assets/img/talleres/autocad-3d-tuberias-1920.webp">
+  <meta property="og:image:alt" content="Un ingeniero revisa un modelo de tuberías industriales en dos pantallas.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"AutoCAD 3D para tuberías","description":"Aprende a interpretar un isométrico y convertirlo en un sistema de tuberías en AutoCAD. Incorporarás válvulas y accesorios y prepararás los planos del recorrido.","inLanguage":"es-PE","url":"https://jisklab.com/autocad-3d-tuberias.html","image":"https://jp3d-code.github.io/jisklab/assets/img/talleres/autocad-3d-tuberias-1920.webp","provider":{"@type":"EducationalOrganization","name":"JISKLAB","url":"https://jisklab.com/","address":[{"@type":"PostalAddress","streetAddress":"Av. Porongoche #207","addressLocality":"Arequipa","addressRegion":"Arequipa","addressCountry":"PE"},{"@type":"PostalAddress","streetAddress":"Urb. La Rinconada, 2da etapa, B-20","addressLocality":"Juliaca","addressRegion":"Puno","addressCountry":"PE"}]}}</script>
+  <link rel="stylesheet" href="assets/css/fuentes.css?v=43282cc19c">
+  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=84328ca415">
+  <link rel="stylesheet" href="assets/css/portada-jl.css?v=0e5f9f0071">
+  <link rel="stylesheet" href="assets/css/talleres.css?v=cca098d626">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="jl-cabecera">
+  <div class="jl-cabecera__interior">
+    <a class="jl-marca" href="index.html" aria-label="JISKLAB, inicio">
+      <img src="assets/img/jisklab-simbolo.webp" alt="" width="48" height="36">
+      <strong>JISKLAB</strong>
+    </a>
+    <nav class="jl-cabecera__nav" aria-label="Navegación principal">
+      <details class="jl-menu">
+        <summary>Talleres <span aria-hidden="true"></span></summary>
+        <div class="jl-menu__opciones">
+          <a href="index.html#talleres">Ver todos los talleres</a>
+          <div class="jl-menu__grupo">
+            <strong>Talleres STEM</strong>
+            <a href="robotica.html">Robótica</a>
+            <a href="impresion-3d.html">Diseño e impresión 3D</a>
+            <a href="realidad-aumentada.html">Realidad aumentada</a>
+            <a href="realidad-virtual.html">Realidad virtual</a>
+            <a href="drones.html">Drones</a>
+          </div>
+          <div class="jl-menu__grupo">
+            <strong>De 7 a 12 años</strong>
+            <a href="dron-para-ninos.html">Dron para niños</a>
+            <a href="robotica-para-ninos.html">Robótica para niños</a>
+            <a href="realidad-virtual-para-ninos.html">Realidad virtual para niños</a>
+          </div>
+          <div class="jl-menu__grupo">
+            <strong>Ingeniería</strong>
+            <a href="autocad-3d-basico.html">AutoCAD 3D básico</a>
+            <a href="autocad-3d-tuberias.html" aria-current="page">AutoCAD 3D para tuberías</a>
+            <a href="inventor-3d.html">Inventor 3D</a>
+            <a href="realidad-virtual-ingenieria.html">Realidad virtual para ingeniería</a>
+          </div>
+        </div>
+      </details>
+      <a href="fabricacion.html">Fabricación</a>
+      <a href="index.html#laboratorio">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="jl-cabecera__atajos">
+    <a class="jl-cabecera__consulta" href="https://wa.me/51904604959?text=Hola%20JISKLAB%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">Escríbenos</a>
+    <a class="jl-cabecera__alumnos" href="alumnos.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v6"/></svg>
+      Alumnos
+    </a>
+    </div>
+  </div>
+</header>
+  <main class="jl-ficha" id="principal" tabindex="-1">
+    <section class="jl-ficha__cab" aria-labelledby="titulo-taller">
+      <div class="jl-ficha__ancho">
+        <nav class="jl-ficha__migas" aria-label="Ruta de navegación"><ol><li><a href="index.html#talleres">Talleres</a></li><li aria-current="page">AutoCAD 3D para tuberías</li></ol></nav>
+        <div class="jl-ficha__hero">
+          <div class="jl-ficha__presentacion">
+            <p class="jl-ficha__tipo">Curso de ingeniería</p>
+            <h1 id="titulo-taller">AutoCAD 3D para tuberías</h1>
+            <p class="jl-ficha__intro">Aprende a interpretar un isométrico y convertirlo en un sistema de tuberías en AutoCAD. Incorporarás válvulas y accesorios y prepararás los planos del recorrido.</p>
+            <dl class="jl-ficha__datos">
+              <div><dt>Edad</dt><dd>Consultar</dd></div>
+              <div><dt>Duración</dt><dd>Por confirmar</dd></div>
+              <div><dt>Precio</dt><dd>Consultar</dd></div>
+            </dl>
+            <div class="jl-ficha__acciones">
+              <a class="jl-ficha__primario" href="https://wa.me/51904604959?text=Hola%2C%20JISKLAB.%20%C2%BFHay%20vacantes%20para%20AutoCAD%203D%20para%20tuber%C3%ADas%3F%20Quisiera%20saber%20el%20precio%2C%20la%20duraci%C3%B3n%2C%20la%20edad%20recomendada%20y%20los%20horarios." target="_blank" rel="noopener" aria-label="Consultar vacantes de AutoCAD 3D para tuberías por WhatsApp"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.7a9 9 0 0 1-13.3 7.9L3 21l1.4-4.7A9 9 0 1 1 21 11.7Z"/><path d="M8.3 7.2c.2-.4.8-.4 1 0l1 2.2-.8 1a8 8 0 0 0 3.6 3.5l1.1-1 2.3 1c.6 2.1-1.6 2.8-3.1 2.1-2.9-1.2-5.3-3.4-6.3-6.3-.4-1 .1-2.1 1.2-2.5Z"/></svg>Consultar vacantes</a>
+              <div class="jl-ficha__atajos">
+                <a class="jl-ficha__enlace" href="#temario">Temario</a>
+                <a class="jl-ficha__enlace" href="#horarios">Sedes y horarios</a>
+              </div>
+            </div>
+          </div>
+          <figure class="jl-ficha__proyecto">
+            <img class="imagen-autocad-3d-tuberias" src="assets/img/talleres/autocad-3d-tuberias-640.webp"
+              srcset="assets/img/talleres/autocad-3d-tuberias-640.webp 640w, assets/img/talleres/autocad-3d-tuberias-1024.webp 1024w, assets/img/talleres/autocad-3d-tuberias-1920.webp 1920w"
+              sizes="(max-width: 48rem) 90vw, min(49vw, 655px)" width="1920" height="1281" alt="Un ingeniero revisa un modelo de tuberías industriales en dos pantallas." fetchpriority="high" decoding="async">
+            <figcaption><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h17a16 16 0 0 1 16 16v16H24V26a4 4 0 0 0-4-4H3ZM12 6v20M18 6v20M20 29h20M20 35h20"/></svg><small>Diseño de sistemas de tuberías</small><strong>Una red de tuberías en 3D</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <div class="jl-ficha__ancho jl-ficha__programa">
+      <div>
+        <section id="temario" aria-labelledby="titulo-temario">
+          <h2 id="titulo-temario">Lo que aprenderás</h2>
+          <div class="jl-ficha__guia">
+            <p>4 temas</p>
+            <button type="button" aria-controls="temas" hidden>Ver todo el temario</button>
+          </div>
+          <div class="jl-ficha__temas" id="temas">
+            <details open>
+              <summary>Isométricos de tuberías</summary>
+              <p>Lee el trazado de la red e identifica tramos, medidas y cambios de dirección.</p>
+            </details>
+            <details>
+              <summary>Modelado de tuberías</summary>
+              <p>Traslada el recorrido a AutoCAD y conecta los tramos en el espacio tridimensional.</p>
+            </details>
+            <details>
+              <summary>Válvulas y accesorios</summary>
+              <p>Ubica válvulas, codos y uniones en el modelo y comprueba la continuidad del trazado.</p>
+            </details>
+            <details>
+              <summary>Planos de tuberías</summary>
+              <p>Representa la red con las vistas y medidas necesarias para comunicar el recorrido.</p>
+            </details>
+          </div>
+        </section>
+        <section class="jl-ficha__resultados" aria-labelledby="titulo-resultados">
+          <h2 id="titulo-resultados">Al terminar podrás</h2>
+          <ul>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 10 4 4L17 4"/></svg><span>Interpretar el recorrido de una red en un isométrico.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 10 4 4L17 4"/></svg><span>Modelar tramos y accesorios en AutoCAD.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 10 4 4L17 4"/></svg><span>Preparar los planos de la red de tuberías.</span></li>
+          </ul>
+        </section>
+      </div>
+      <aside class="jl-ficha__sede" id="horarios" aria-labelledby="titulo-sede">
+        <h2 id="titulo-sede">Sedes y horarios</h2>
+        <div class="jl-ficha__direccion">
+          <h3>Arequipa</h3>
+          <p>Av. Porongoche #207</p>
+          <a class="jl-ficha__enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Porongoche%20%23207%2C%20Arequipa%2C%20Per%C3%BA" target="_blank" rel="noopener" aria-label="Abrir en Google Maps la sede de Arequipa">Abrir en Google Maps<span aria-hidden="true"> ↗</span></a>
+          <p class="jl-ficha__apertura"><a href="https://wa.me/51904604959?text=Hola%2C%20JISKLAB.%20%C2%BFHay%20vacantes%20para%20AutoCAD%203D%20para%20tuber%C3%ADas%20en%20la%20sede%20de%20Arequipa%3F%20Quisiera%20saber%20el%20precio%2C%20la%20duraci%C3%B3n%2C%20la%20edad%20recomendada%20y%20los%20horarios." target="_blank" rel="noopener" aria-label="Consultar horarios y vacantes en Arequipa por WhatsApp">Consultar horarios y vacantes</a></p>
+        </div>
+        <div class="jl-ficha__direccion">
+          <h3>Juliaca</h3>
+          <p>Urb. La Rinconada, 2da etapa, B-20 · Juliaca, Puno</p>
+          <a class="jl-ficha__enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Urb.%20La%20Rinconada%2C%202da%20etapa%2C%20B-20%2C%20Juliaca%2C%20Puno%2C%20Per%C3%BA" target="_blank" rel="noopener" aria-label="Abrir en Google Maps la sede de Juliaca">Abrir en Google Maps<span aria-hidden="true"> ↗</span></a>
+          <p class="jl-ficha__apertura"><a href="https://wa.me/51904604959?text=Hola%2C%20JISKLAB.%20%C2%BFHay%20vacantes%20para%20AutoCAD%203D%20para%20tuber%C3%ADas%20en%20la%20sede%20de%20Juliaca%3F%20Quisiera%20saber%20el%20precio%2C%20la%20duraci%C3%B3n%2C%20la%20edad%20recomendada%20y%20los%20horarios." target="_blank" rel="noopener" aria-label="Consultar horarios y vacantes en Juliaca por WhatsApp">Consultar horarios y vacantes</a></p>
+        </div>
+        <div class="jl-ficha__telefonos">
+          <h3>También puedes llamar</h3>
+          <a href="tel:+51922163113">922 163 113</a>
+          <a href="tel:+51930558869">930 558 869</a>
+        </div>
+      </aside>
+    </div>
+    <section class="jl-ficha__otros" aria-labelledby="otros-talleres">
+      <div class="jl-ficha__ancho">
+        <h2 id="otros-talleres">Otros talleres</h2>
+        <ul class="jl-ficha__relacionados">
+            <li><a href="autocad-3d-basico.html"><img class="imagen-autocad-3d-basico" src="assets/img/talleres/autocad-3d-basico-640.webp"
+              srcset="assets/img/talleres/autocad-3d-basico-640.webp 640w, assets/img/talleres/autocad-3d-basico-1024.webp 1024w"
+              sizes="(max-width: 58rem) 45vw, min(22vw, 300px)" width="1024" height="683" alt="" loading="lazy" decoding="async"><strong>AutoCAD 3D básico</strong><span>Ingeniería</span></a></li>
+            <li><a href="inventor-3d.html"><img class="imagen-inventor-3d" src="assets/img/talleres/inventor-3d-640.webp"
+              srcset="assets/img/talleres/inventor-3d-640.webp 640w, assets/img/talleres/inventor-3d-1024.webp 1024w"
+              sizes="(max-width: 58rem) 45vw, min(22vw, 300px)" width="1024" height="768" alt="" loading="lazy" decoding="async"><strong>Inventor 3D</strong><span>Ingeniería</span></a></li>
+            <li><a href="realidad-virtual-ingenieria.html"><img class="imagen-realidad-virtual-ingenieria" src="assets/img/talleres/realidad-virtual-ingenieria-640.webp"
+              srcset="assets/img/talleres/realidad-virtual-ingenieria-640.webp 640w, assets/img/talleres/realidad-virtual-ingenieria-1024.webp 1024w"
+              sizes="(max-width: 58rem) 45vw, min(22vw, 300px)" width="1024" height="576" alt="" loading="lazy" decoding="async"><strong>Realidad virtual para ingeniería</strong><span>Ingeniería</span></a></li>
+            <li><a href="impresion-3d.html"><img class="imagen-impresion-3d" src="assets/img/talleres/impresion-3d-640.webp"
+              srcset="assets/img/talleres/impresion-3d-640.webp 640w, assets/img/talleres/impresion-3d-1024.webp 1024w"
+              sizes="(max-width: 58rem) 45vw, min(22vw, 300px)" width="1024" height="683" alt="" loading="lazy" decoding="async"><strong>Diseño e impresión 3D</strong><span>14 años en adelante</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <script src="assets/js/talleres.js?v=3fdce669d1" defer></script>
+  </main>
+  <footer class="jl-pie">
+  <div class="jl-ancho">
+    <div class="jl-pie__mapa">
+      <div>
+        <a class="jl-marca jl-marca--pie" href="index.html" aria-label="JISKLAB, inicio">
+          <img src="assets/img/jisklab-simbolo.webp" width="48" height="36" alt="">
+          <strong>JISKLAB</strong>
+        </a>
+        <address class="jl-pie__sedes">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Porongoche%20%23207%2C%20Arequipa%2C%20Per%C3%BA" target="_blank" rel="noopener"><strong>Arequipa</strong>Av. Porongoche #207</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Urb.%20La%20Rinconada%2C%202da%20etapa%2C%20B-20%2C%20Juliaca%2C%20Puno%2C%20Per%C3%BA" target="_blank" rel="noopener"><strong>Juliaca</strong>Urb. La Rinconada, 2da etapa, B&#8209;20</a>
+        </address>
+        <div class="jl-pie__llamadas">
+          <a href="tel:+51922163113">922 163 113</a>
+          <a href="tel:+51930558869">930 558 869</a>
+        </div>
+      </div>
+      <div><h2>Talleres</h2><nav aria-label="Talleres en el pie de página">
+        <a href="robotica.html">Robótica</a><a href="impresion-3d.html">Diseño e impresión 3D</a><a href="realidad-aumentada.html">Realidad aumentada</a><a href="realidad-virtual.html">Realidad virtual</a><a href="drones.html">Drones</a>
+        <a href="index.html#talleres">Ver todos los talleres →</a>
+      </nav></div>
+      <div><h2>Laboratorio</h2><nav aria-label="Laboratorio en el pie de página">
+        <a href="index.html#laboratorio">Cómo aprendemos</a><a href="fabricacion.html">Fabricación y filamentos</a><a href="contacto.html">Contacto y horarios</a><a href="alumnos.html">Área de alumnos</a>
+      </nav></div>
+    </div>
+    <div class="jl-pie__base"><p>© 2026 JISKLAB</p><nav aria-label="Redes sociales">
+      <a href="https://www.instagram.com/fablabjuliaca" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/fablabjuliaca" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@fablabjuliaca" target="_blank" rel="noopener">TikTok</a>
+    </nav></div>
+  </div>
+</footer>
+<script src="assets/js/navegacion.js?v=b57a92d8e8" defer></script>
+</body>
+</html>

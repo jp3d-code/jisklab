@@ -13,6 +13,8 @@
     titulo: curso.querySelector("h3").textContent.trim(),
     url: curso.querySelector(".jl-curso__enlace").getAttribute("href"),
     imagen: curso.querySelector(".jl-curso__foto"),
+    tema: curso.dataset.resumen,
+    ingenieria: curso.dataset.area === "ingenieria",
     edad: curso.querySelector(".jl-curso__datos dd").textContent.trim(),
     duracion: curso.querySelector(".jl-curso__datos > div:nth-child(2) dd").firstChild.textContent.trim()
   }));
@@ -30,7 +32,7 @@
     ficha.href = taller.url;
     ficha.setAttribute("aria-label", "Ver taller de " + taller.titulo);
     ficha.querySelector("span").textContent = taller.titulo;
-    resumen.textContent = taller.edad + " · " + taller.duracion;
+    resumen.textContent = [taller.ingenieria ? "" : taller.edad, taller.tema || taller.duracion].filter(Boolean).join(" · ");
     contador.textContent = (actual + 1) + " / " + talleres.length;
   }
 
