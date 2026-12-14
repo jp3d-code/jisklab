@@ -36,4 +36,22 @@ python herramientas/actualizar_paginas.py
 
 Guarda una copia de los archivos que reemplazarás. Sube primero los recursos de `sitio/assets/` y después los HTML a la raíz del dominio, conservando las rutas y los archivos que ya usa el alojamiento. La carpeta `/alumnos/` sigue siendo la aplicación PHP existente. Su formulario carga `assets/css/panel.css`, que conserva los estilos del aula e incorpora el diseño de acceso. Si esa hoja ha cambiado en producción, incorpora el bloque marcado «Acceso de alumnos» a la versión vigente.
 
-Las fotos y los vídeos proceden del sitio de FABLAB Juliaca y de sus afiches. La ficha de robótica incluye una ilustración generada para este diseño. Las fuentes se sirven desde el propio sitio, cada una con su licencia SIL Open Font License. [Poppins](sitio/assets/fonts/OFL.txt) · [Press Start 2P](sitio/assets/fonts/OFL-Press-Start-2P.txt)
+## Fotografías y créditos
+
+Las fotografías ilustran las actividades y proceden de [Pexels](https://www.pexels.com/license/). Los vídeos y la identidad gráfica proceden de FABLAB Juliaca. El ejemplo interactivo del robot amarillo utiliza una ilustración generada para este diseño.
+
+| Uso | Fotografía original |
+| --- | --- |
+| Diseño e impresión 3D | [Jakub Zerdzicki](https://www.pexels.com/photo/close-up-of-3d-printer-in-action-with-orange-detail-31357903/) |
+| Realidad aumentada | [Tima Miroshnichenko](https://www.pexels.com/photo/person-holding-black-iphone-6474473/) |
+| Realidad virtual | [SHVETS production](https://www.pexels.com/photo/a-man-with-a-virtual-reality-headset-and-controllers-7562023/) |
+| Drones y contacto | [Callum Hilton](https://www.pexels.com/photo/small-white-drone-with-camera-in-flight-7803253/) |
+| Robótica | [Vanessa Loring](https://www.pexels.com/photo/a-person-doing-his-project-7869034/) |
+| Portada | [Vanessa Loring](https://www.pexels.com/photo/kids-sitting-at-the-table-7868826/) |
+| Fresado CNC | [cottonbro studio](https://www.pexels.com/photo/close-up-shot-of-cnc-machine-7480240/) |
+| Filamentos | [Jakub Zerdzicki](https://www.pexels.com/photo/colorful-3d-printing-threads-on-spools-19376296/) |
+| Alumnos | [Vanessa Loring](https://www.pexels.com/photo/a-boy-and-girl-doing-robotic-project-7869040/) |
+
+Las versiones WebP se sirven desde `sitio/assets/img/`. El número al final del nombre indica el ancho en píxeles. Al reemplazar una foto, actualiza `src`, `srcset` y el texto alternativo. El visor toma las imágenes del catálogo a partir de la segunda diapositiva y conserva su propio atributo `sizes` para elegir la resolución adecuada al espacio disponible.
+
+Las fuentes se sirven desde el propio sitio, cada una con su licencia SIL Open Font License. [Poppins](sitio/assets/fonts/OFL.txt) · [Press Start 2P](sitio/assets/fonts/OFL-Press-Start-2P.txt)

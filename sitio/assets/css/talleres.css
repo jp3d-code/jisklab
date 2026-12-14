@@ -195,9 +195,7 @@
   object-position: var(--encuadre, center);
 }
 
-.jl-ficha .imagen-robotica { --encuadre: 50% 63%; }
-.jl-ficha .imagen-impresion-3d { --encuadre: 45% 55%; }
-.jl-ficha .imagen-realidad-aumentada { --encuadre: 50% 62%; }
+.jl-ficha .imagen-impresion-3d { --encuadre: 37% 50%; }
 .jl-ficha__proyecto img { aspect-ratio: 1.4; }
 .jl-ficha__proyecto .imagen-robotica { aspect-ratio: 1.24; }
 

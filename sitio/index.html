@@ -23,9 +23,9 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"FABLAB Juliaca","description":"Talleres de robótica, impresión 3D, realidad aumentada, realidad virtual y drones para niños y jóvenes en Juliaca. También hacemos corte láser, CNC e impresión 3D por encargo.","url":"https://jisklab.com","logo":"https://jisklab.com/assets/logos/logo-completo-negro.png","telephone":["+51922163113","+51930558869"],"address":{"@type":"PostalAddress","streetAddress":"Urb. La Rinconada, 2da etapa, B-20","addressLocality":"Juliaca","addressRegion":"Puno","addressCountry":"PE"},"sameAs":["https://www.instagram.com/fablabjuliaca","https://www.facebook.com/fablabjuliaca","https://www.tiktok.com/@fablabjuliaca"]}</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=43282cc19c">
-  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=85e04f1d3e">
-  <link rel="stylesheet" href="assets/css/portada-jl.css?v=97df2d84cd">
-  <link rel="stylesheet" href="assets/css/catalogo-jl.css?v=1990f47bf8">
+  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=2e76a0cbfe">
+  <link rel="stylesheet" href="assets/css/portada-jl.css?v=0b4d48cd5a">
+  <link rel="stylesheet" href="assets/css/catalogo-jl.css?v=258486d236">
 </head>
 <body>
 <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -75,9 +75,11 @@
     </div>
     <section class="jl-visor" aria-label="Explorar los talleres">
       <div class="jl-visor__pantalla">
-        <img class="jl-visor__foto" src="assets/img/taller-robotica-portada.webp" alt="Un niño ajusta los componentes de un robot." width="720" height="700" fetchpriority="high">
+        <img class="jl-visor__foto" src="assets/img/taller-robotica-portada-1024.webp"
+          srcset="assets/img/taller-robotica-portada-640.webp 640w, assets/img/taller-robotica-portada-1024.webp 1024w, assets/img/taller-robotica-portada-1920.webp 1920w"
+          sizes="(max-width: 51rem) max(100vw, min(108vw, 600px), 408px), max(55vw, clamp(792px, 64.5vw, 984px))" width="1920" height="1280" alt="Dos estudiantes arman robots con ruedas en una mesa de trabajo." fetchpriority="high">
       </div>
-      <a class="jl-visor__video" href="assets/video/fablab-1.mp4" data-video="Conoce los talleres de FABLAB Juliaca" data-poster="assets/img/taller-robotica-portada.webp"><span aria-hidden="true">▶</span> Video del laboratorio</a>
+      <a class="jl-visor__video" href="assets/video/fablab-1.mp4" data-video="Conoce los talleres de FABLAB Juliaca" data-poster="assets/img/taller-robotica-portada-1024.webp"><span aria-hidden="true">▶</span> Video del laboratorio</a>
       <div class="jl-visor__mando">
         <div class="jl-visor__titulo" aria-live="polite" aria-atomic="true">
           <a class="jl-visor__ficha" href="robotica.html" aria-label="Ver taller de Robótica"><span>Robótica</span></a>
@@ -128,7 +130,9 @@
     </div>
     <div class="jl-catalogo__cursos">
       <article class="jl-curso" data-edad="7-13" aria-labelledby="jl-robotica">
-        <img class="jl-curso__foto" src="assets/img/talleres/robotica.webp" alt="" width="381" height="468" loading="lazy">
+        <img class="jl-curso__foto" src="assets/img/talleres/robotica-640.webp"
+          srcset="assets/img/talleres/robotica-640.webp 640w, assets/img/talleres/robotica-1024.webp 1024w, assets/img/talleres/robotica-1536.webp 1536w"
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1536" height="1024" alt="Un estudiante conecta los cables de un robot sobre el banco de trabajo." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-robotica">Robótica</h3>
           <p>Construye un robot que esquiva obstáculos y programa cómo responde a sus sensores.</p>
@@ -144,7 +148,9 @@
         </div>
       </article>
       <article class="jl-curso" data-edad="14-mas" aria-labelledby="jl-impresion-3d">
-        <img class="jl-curso__foto" src="assets/img/talleres/impresion-3d.webp" alt="" width="349" height="403" loading="lazy">
+        <img class="jl-curso__foto" src="assets/img/talleres/impresion-3d-640.webp"
+          srcset="assets/img/talleres/impresion-3d-640.webp 640w, assets/img/talleres/impresion-3d-1024.webp 1024w, assets/img/talleres/impresion-3d-1920.webp 1920w"
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1920" height="1280" alt="Una impresora 3D construye una pieza cilíndrica con filamento naranja." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-impresion-3d">Diseño e impresión 3D</h3>
           <p>Modela una pieza en la computadora, imprímela y dale el acabado final.</p>
@@ -160,7 +166,9 @@
         </div>
       </article>
       <article class="jl-curso" data-edad="14-mas" aria-labelledby="jl-realidad-aumentada">
-        <img class="jl-curso__foto" src="assets/img/talleres/realidad-aumentada.webp" alt="" width="378" height="570" loading="lazy">
+        <img class="jl-curso__foto" src="assets/img/talleres/realidad-aumentada-640.webp"
+          srcset="assets/img/talleres/realidad-aumentada-640.webp 640w, assets/img/talleres/realidad-aumentada-1024.webp 1024w, assets/img/talleres/realidad-aumentada-1920.webp 1920w"
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1920" height="1280" alt="Un celular muestra cómo quedaría un sofá virtual en una habitación." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-realidad-aumentada">Realidad aumentada</h3>
           <p>Haz que un objeto 3D aparezca sobre tu cuaderno al apuntarle con el celular.</p>
@@ -176,7 +184,9 @@
         </div>
       </article>
       <article class="jl-curso" data-edad="14-mas" aria-labelledby="jl-realidad-virtual">
-        <img class="jl-curso__foto" src="assets/img/talleres/realidad-virtual.webp" alt="" width="475" height="369" loading="lazy">
+        <img class="jl-curso__foto" src="assets/img/talleres/realidad-virtual-640.webp"
+          srcset="assets/img/talleres/realidad-virtual-640.webp 640w, assets/img/talleres/realidad-virtual-1024.webp 1024w, assets/img/talleres/realidad-virtual-1920.webp 1920w"
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1920" height="1280" alt="Una persona usa un visor de realidad virtual y dos mandos." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-realidad-virtual">Realidad virtual</h3>
           <p>Crea un entorno digital y recórrelo con lentes de realidad virtual.</p>
@@ -192,7 +202,9 @@
         </div>
       </article>
       <article class="jl-curso" data-edad="14-mas" aria-labelledby="jl-drones">
-        <img class="jl-curso__foto" src="assets/img/talleres/drones.webp" alt="" width="478" height="355" loading="lazy">
+        <img class="jl-curso__foto" src="assets/img/talleres/drones-640.webp"
+          srcset="assets/img/talleres/drones-640.webp 640w, assets/img/talleres/drones-1024.webp 1024w, assets/img/talleres/drones-1920.webp 1920w"
+          sizes="(max-width: 40rem) 90vw, (max-width: 65rem) 46vw, 620px" width="1920" height="1280" alt="Un dron blanco con cámara en pleno vuelo." loading="lazy">
         <div class="jl-curso__contenido">
           <h3 id="jl-drones">Drones</h3>
           <p>Practica el despegue y el aterrizaje con un instructor y aprende a leer los datos de vuelo.</p>
@@ -223,7 +235,7 @@
     </div>
     <figure class="jl-robot">
       <div class="jl-robot__imagen">
-        <img src="assets/img/robot-portada-640.webp" srcset="assets/img/robot-portada-640.webp 640w, assets/img/robot-portada.webp 1100w"
+        <img src="assets/img/robot-portada-640.webp" srcset="assets/img/robot-portada-640.webp 640w, assets/img/robot-portada.webp 1100w, assets/img/robot-portada-1536.webp 1536w"
           sizes="(max-width: 830px) 90vw, (max-width: 1350px) 45vw, 590px" width="1100" height="733"
           alt="Ejemplo de un robot de cuatro ruedas con un sensor de distancia al frente y una placa electrónica sobre el chasis." loading="lazy">
         <div class="jl-robot__puntos" hidden>
@@ -261,11 +273,15 @@
     </div>
     <div class="jl-medios">
       <a class="jl-medio" data-video="Servicios de fabricación" href="assets/video/fablab-3.mp4" aria-label="Ver video de los servicios de fabricación">
-        <div class="jl-medio__imagen"><img src="assets/img/servicios-fabricacion.webp" width="550" height="312" loading="lazy" alt=""><span class="jl-medio__play" aria-hidden="true">▶</span></div>
+        <div class="jl-medio__imagen"><img src="assets/img/cnc-madera-640.webp"
+          srcset="assets/img/cnc-madera-640.webp 640w, assets/img/cnc-madera-1024.webp 1024w"
+          sizes="(max-width: 51rem) 44vw, min(25vw, 330px)" width="1024" height="1536" loading="lazy" alt=""><span class="jl-medio__play" aria-hidden="true">▶</span></div>
         <span class="jl-medio__titulo">Servicios de fabricación</span>
       </a>
       <a class="jl-medio" data-video="Filamentos para impresión 3D" href="assets/video/fablab-2.mp4" aria-label="Ver video de los filamentos de impresión 3D">
-        <div class="jl-medio__imagen"><img src="assets/img/filamentos.webp" width="640" height="367" loading="lazy" alt=""><span class="jl-medio__play" aria-hidden="true">▶</span></div>
+        <div class="jl-medio__imagen"><img src="assets/img/filamentos-640.webp"
+          srcset="assets/img/filamentos-640.webp 640w, assets/img/filamentos-1024.webp 1024w, assets/img/filamentos-1536.webp 1536w"
+          sizes="(max-width: 51rem) 52vw, min(28vw, 335px)" width="1536" height="1024" loading="lazy" alt=""><span class="jl-medio__play" aria-hidden="true">▶</span></div>
         <span class="jl-medio__titulo">Filamentos para impresión 3D</span>
       </a>
     </div>
@@ -323,7 +339,7 @@
 </footer>
 <script src="assets/js/catalogo-jl.js?v=afab762cd8" defer></script>
 <script src="assets/js/videos-jl.js?v=15e1aac13d" defer></script>
-<script src="assets/js/visor.js?v=ff472c5ef2" defer></script>
+<script src="assets/js/visor.js?v=2e596b3308" defer></script>
 <script src="assets/js/laboratorio.js?v=0407a04423" defer></script>
 <script src="assets/js/navegacion.js?v=b57a92d8e8" defer></script>
 </body>
