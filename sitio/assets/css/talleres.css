@@ -372,7 +372,7 @@
 }
 
 .jl-ficha__sede h2 { font-size: clamp(1.55rem, 2.25vw, 2.1rem); }
-.jl-ficha__turnos { margin: 1.1rem 0; }
+.jl-ficha__turnos { margin: .3rem 0 .8rem; }
 
 .jl-ficha__turnos div {
   display: flex;
@@ -409,7 +409,9 @@
   border-top: 1px solid #47514a;
 }
 
-.jl-ficha__direccion strong { display: block; margin-bottom: .28rem; color: var(--ficha-papel); }
+.jl-ficha__direccion h3 { margin-bottom: .35rem; font-size: 1.2rem; font-weight: 600; }
+.jl-ficha__direccion .jl-ficha__enlace { gap: .35rem; }
+.jl-ficha__direccion .jl-ficha__apertura a { font-weight: 600; }
 .jl-ficha__sede :focus-visible { outline-color: var(--ficha-sol); }
 
 .jl-ficha__otros {

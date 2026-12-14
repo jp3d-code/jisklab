@@ -1,6 +1,9 @@
 # JISKLAB
 
-Sitio web del laboratorio de fabricación digital y sus talleres en Juliaca, Perú. Las nueve páginas públicas, sus fotografías, fuentes y vídeos están en `sitio/` y se sirven como archivos estáticos.
+Sitio web de JISKLAB, laboratorio de fabricación digital con sedes en Arequipa y Juliaca, Perú. Las nueve páginas públicas, sus fotografías, fuentes y vídeos están en `sitio/` y se sirven como archivos estáticos.
+
+- **Arequipa** · Av. Porongoche #207
+- **Juliaca** · Urb. La Rinconada, 2da etapa, B-20, Puno
 
 ## Vista previa
 
@@ -19,14 +22,14 @@ Abre [la vista previa local](http://127.0.0.1:8764/). Para elegir otro puerto, a
 | Inicio | `sitio/index.html` | Visor con fotos de los cinco talleres, catálogo filtrable por edad y comparador de dos talleres por proyecto, edad, duración y mensualidad. También incluye vídeos y accesos a fabricación y contacto. |
 | Talleres | `robotica.html`, `impresion-3d.html`, `realidad-aumentada.html`, `realidad-virtual.html`, `drones.html`, en `sitio/` | Proyectos, temarios, edades, mensualidades, horarios y consultas por taller. |
 | Fabricación | `sitio/fabricacion.html` | Servicios, cotización por WhatsApp y comparación de filamentos. |
-| Contacto | `sitio/contacto.html` | WhatsApp, teléfonos, horarios, dirección y Google Maps. |
+| Contacto | `sitio/contacto.html` | Direcciones, mapas y consultas por WhatsApp para cada sede. Horarios de Juliaca y teléfonos de contacto. |
 | Alumnos | `sitio/alumnos.html` | Entrada al aula y ayuda para recuperar el acceso. La sesión y los materiales se gestionan en el [portal PHP](https://jisklab.com/alumnos/). |
 
 ## Actualizaciones
 
 Edita los HTML en `sitio/`. Si cambian los precios o las edades, actualiza tanto la ficha del taller como su tarjeta en la portada. Las hojas de estilo y los scripts viven en `sitio/assets/`.
 
-La cabecera y el pie de `index.html` son los originales para todas las páginas. Después de editar el menú o los recursos CSS y JS, ejecuta lo siguiente para sincronizar las páginas y renovar las versiones de caché.
+La cabecera y el pie de `index.html` son los originales para todas las páginas. El bloque de sedes de la portada también se usa en Contacto. Después de editar esos bloques o los recursos CSS y JS, ejecuta lo siguiente para sincronizar las páginas y renovar las versiones de caché.
 
 ```sh
 python herramientas/actualizar_paginas.py

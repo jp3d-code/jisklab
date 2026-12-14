@@ -1,12 +1,14 @@
-"""Replica la navegación de la portada y actualiza las versiones de CSS y JS."""
+"""Replica la navegación y las sedes de la portada y versiona los CSS y JS."""
 from hashlib import sha256
 from html import escape
 from pathlib import Path
+from textwrap import dedent, indent
 import re
 
 SITIO = Path(__file__).resolve().parents[1] / "sitio"
 CABECERA = re.compile(r'<header class="jl-cabecera"\s*>.*?</header>', re.DOTALL)
 PIE = re.compile(r'<footer class="jl-pie"\s*>.*?</footer>', re.DOTALL)
+SEDES = re.compile(r'^([ ]*)<div class="jl-sedes">.*?^\1</div>', re.MULTILINE | re.DOTALL)
 RECURSO = re.compile(r'((?:src|href)=")(assets/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[\w.-]+)?(")')
 NAV_JS = '<script src="assets/js/navegacion.js" defer></script>'
 
@@ -21,6 +23,7 @@ def actualizar():
     portada = (SITIO / "index.html").read_text(encoding="utf-8")
     cabecera = CABECERA.search(portada).group().replace(' aria-current="page"', '')
     pie = PIE.search(portada).group()
+    sedes = dedent(SEDES.search(portada).group())
     for pagina in sorted(SITIO.glob("*.html")):
         original = pagina.read_text(encoding="utf-8")
         enlace = f'href="{escape(pagina.name)}"'
@@ -29,6 +32,10 @@ def actualizar():
         contenido, n_pie = PIE.subn(lambda _: pie, contenido, count=1)
         if (n_cabecera, n_pie) != (1, 1):
             raise ValueError(f"Falta la cabecera o el pie en {pagina.name}")
+        if pagina.name == "contacto.html":
+            contenido, n_sedes = SEDES.subn(lambda m: indent(sedes, m[1]), contenido)
+            if n_sedes != 1:
+                raise ValueError("Se esperaba un bloque de sedes en Contacto")
         if 'src="assets/js/navegacion.js' not in contenido:
             contenido = contenido.replace("</body>", NAV_JS + "\n</body>")
         versionado = RECURSO.sub(versionar, contenido)
