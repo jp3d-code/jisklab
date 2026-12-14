@@ -14,15 +14,30 @@
 .jl-menu { position: relative; }
 .jl-menu summary { cursor: pointer; list-style: none; gap: .5rem; }
 .jl-menu summary::-webkit-details-marker { display: none; }
+.jl-menu:not([open]) .jl-menu__opciones { display: none; }
 .jl-menu summary span { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
 .jl-menu[open] summary span { transform: translateY(2px) rotate(225deg); }
 .jl-menu__opciones {
   position: absolute; top: calc(100% + .3rem); left: -.85rem; z-index: 5;
-  width: max-content; min-width: 15rem; max-width: calc(100vw - 2rem); padding: .4rem;
+  width: min(21rem, calc(100vw - 2 * var(--respiro))); padding: .5rem;
+  max-height: calc(100vh - 8.5rem); max-height: calc(100dvh - 8.5rem);
+  overflow-y: auto; overscroll-behavior: contain;
   background: #fff; border: 1px solid var(--jl-line); border-radius: 1rem; box-shadow: 0 12px 35px #15251b22;
 }
 .jl-menu__opciones a { display: flex; min-height: 44px; padding: .45rem .85rem; border-radius: .65rem; }
-.jl-menu__opciones a:first-child { border-bottom: 1px solid var(--jl-line); border-radius: .6rem .6rem 0 0; }
+.jl-menu__opciones > a { grid-column: 1 / -1; border-bottom: 1px solid var(--jl-line); border-radius: .6rem .6rem 0 0; }
+.jl-menu__opciones > a::after { content: "→"; margin-left: .7rem; }
+.jl-menu__grupo strong { display: block; padding: 1rem .85rem .25rem; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: #6a5723; }
+.jl-menu__grupo + .jl-menu__grupo { border-top: 1px solid var(--jl-line); }
+@media (min-width: 47.001rem) {
+  .jl-menu { position: static; }
+  .jl-menu__opciones {
+    top: calc(100% - .45rem); left: 50%; transform: translateX(-50%);
+    display: grid; grid-template-columns: 1fr 1.09fr 1.17fr; gap: .35rem;
+    width: min(53rem, 94vw); padding: .7rem;
+  }
+  .jl-menu__grupo + .jl-menu__grupo { border-top: 0; border-left: 1px solid var(--jl-line); }
+}
 .jl-menu__opciones a:hover, .jl-menu__opciones a:focus-visible { background: #fff4cc; }
 .jl-cabecera__atajos a { justify-content: center; gap: .45rem; padding: .55rem 1rem; border-radius: 2rem; }
 .jl-cabecera__atajos .jl-cabecera__consulta { background: var(--jl-ink); color: #fff; }
