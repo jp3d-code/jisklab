@@ -4,7 +4,7 @@
   --catalogo-linea: #d7dcd3;
   --catalogo-papel: #f7f7f1;
   --catalogo-amarillo: #ffcf32;
-  padding: clamp(3.5rem, 7vw, 7rem) var(--respiro);
+  padding: clamp(3rem, 4.8vw, 5rem) var(--respiro);
   background: var(--catalogo-papel);
   color: var(--catalogo-tinta);
 }
@@ -19,13 +19,13 @@
   align-items: end;
   justify-content: space-between;
   gap: .9rem 3rem;
-  padding-bottom: clamp(1.6rem, 3.1vw, 2.6rem);
+  padding-bottom: clamp(1.35rem, 2.2vw, 1.9rem);
   border-bottom: 1px solid var(--catalogo-linea);
 }
 
 .jl-catalogo h2 {
   margin: 0;
-  font: 800 clamp(2.25rem, 4.85vw, 4.75rem)/1.06 Poppins, system-ui, sans-serif;
+  font: 800 clamp(2.25rem, 4.25vw, 4.1rem)/1.06 Poppins, system-ui, sans-serif;
   letter-spacing: -.036em;
   word-spacing: .025em;
 }
@@ -233,12 +233,28 @@
 .jl-curso__datos dd { margin: 0; text-align: right; font-weight: 600; }
 .jl-curso__frecuencia { display: block; font-size: .77rem; font-weight: 400; }
 
+.jl-curso__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: .1rem .8rem;
+  margin-top: .8rem;
+}
+.jl-curso__consulta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .8rem;
+  color: #33493b;
+  text-underline-offset: .23em;
+}
 .jl-curso__enlace {
   display: inline-flex;
   align-items: center;
   gap: .6rem;
   min-height: 44px;
-  margin-top: .6rem;
   border-radius: .25rem;
   color: var(--catalogo-tinta);
   font-size: .94rem;
@@ -261,6 +277,24 @@
 .jl-curso__enlace:hover { text-decoration: underline; text-underline-offset: .22em; }
 .jl-curso__enlace:hover::after { background-color: #ffdd68; }
 
+.jl-orientacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem .8rem;
+  margin-top: clamp(1.7rem, 3.5vw, 3rem);
+  text-align: center;
+}
+.jl-orientacion a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration-color: #a67500;
+  text-underline-offset: .22em;
+}
+
 @media (min-width: 65rem) {
   .jl-curso:nth-child(-n+2):not([hidden]),
   .jl-catalogo__cursos:has([hidden]) .jl-curso:not([hidden]) {
@@ -280,6 +314,20 @@
 @media (min-width: 40rem) and (max-width: 64.999rem) {
   .jl-catalogo__cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jl-curso { grid-column: auto; }
+}
+
+@media (min-width: 40rem) {
+  .jl-catalogo--unico .jl-catalogo__cursos .jl-curso:not([hidden]) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 43% minmax(0, 1fr);
+  }
+  .jl-catalogo--unico .jl-curso .jl-curso__foto {
+    height: 100%;
+    max-height: 26rem;
+    aspect-ratio: auto;
+    object-position: center 58%;
+  }
 }
 
 @media (max-width: 44rem) {

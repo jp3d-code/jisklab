@@ -5,7 +5,7 @@
 }
 .jl-contactar nav { color: #556058; font-size: .85rem; }
 .jl-contactar nav a { display: inline-flex; align-items: center; min-height: 44px; }
-.jl-contactar nav span { padding-inline: .36rem; color: #768077; }
+.jl-contactar nav [aria-hidden] { padding-inline: .36rem; color: #768077; }
 .jl-contactar a:not(.jl-boton) { text-underline-offset: .25em; }
 .jl-contactar a:not(.jl-boton):hover { text-decoration-thickness: 2px; }
 .jl-contactar :focus-visible { outline: 3px solid #126854; outline-offset: 3px; }
@@ -21,12 +21,21 @@
   font: 800 clamp(3rem, 6.7vw, 6.5rem)/1 Poppins, system-ui, sans-serif;
   letter-spacing: -.038em; word-spacing: .035em;
 }
-.jl-contactar__intro > div:first-child p {
+.jl-contactar__intro > div p {
   max-width: 40ch;
   margin-top: 1.25rem;
   color: #505b54;
   font-size: clamp(1rem, 1.45vw, 1.18rem);
   line-height: 1.7;
+}
+.jl-contactar__intro .jl-texto-enlace { margin-top: .8rem; }
+.jl-contactar .jl-texto-enlace { gap: .65rem; font-size: .95rem; }
+.jl-contactar .jl-texto-enlace::after {
+  content: "";
+  width: .73rem;
+  height: .73rem;
+  background: currentColor;
+  clip-path: polygon(12% 5%, 95% 5%, 95% 88%, 80% 88%, 80% 31%, 15% 96%, 4% 85%, 69% 20%, 12% 20%);
 }
 .jl-contactar__mensaje {
   --contacto-inset: clamp(1.35rem, 2.8vw, 2.5rem);
@@ -49,19 +58,9 @@
   text-wrap: balance;
 }
 .jl-contactar__mensaje .jl-boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
   margin-block: 1.1rem 1.4rem;
-  padding: .72rem 1.3rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
   background: #ffcf32;
   color: #19211e;
-  font-size: .95rem;
-  font-weight: 600;
-  text-decoration: none;
 }
 .jl-contactar__mensaje .jl-boton:hover { background: #ffdd66; }
 .jl-contactar__mensaje :focus-visible { outline-color: white; }
@@ -71,12 +70,28 @@
 .jl-contactar__visita { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
 .jl-contactar__visita section { padding: clamp(1.4rem, 3.3vw, 3rem); border: 1px solid #d6dbd2; border-radius: 20px; background: #fff; }
 .jl-contactar__visita section:last-child { border-color: #e7ece3; background: #e7ece3; }
+.jl-contactar__visita h2 { display: flex; align-items: center; gap: .8rem; }
+.jl-contactar__visita svg {
+  flex: none;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: .55rem;
+  border-radius: .85rem;
+  background: #ffcf32;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .jl-contactar__visita dl { max-width: 32rem; margin-block: 1.15rem; }
 .jl-contactar__visita dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .85rem; padding-block: .67rem; border-bottom: 1px solid #d6dbd2; }
 .jl-contactar__visita dd { margin: 0; font-weight: 600; }
 .jl-contactar__visita p { color: #505b54; font-size: .95rem; line-height: 1.6; }
 .jl-contactar__visita address { margin-block: 1.4rem .75rem; font-style: normal; line-height: 1.7; }
-.jl-contactar__visita .jl-texto-enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; }
+.jl-contactar__encargos, .jl-contactar__encargos div { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.5rem; }
+.jl-contactar__encargos { justify-content: space-between; margin-top: clamp(2rem, 5vw, 4rem); }
+.jl-contactar__encargos h2 { font-size: clamp(1.4rem, 2.1vw, 1.9rem); }
 @media (max-width: 45rem) {
   .jl-contactar__intro, .jl-contactar__visita { grid-template-columns: 1fr; }
   .jl-contactar h1 { font-size: clamp(3.2rem, 11vw, 4.8rem); }
