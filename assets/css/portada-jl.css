@@ -80,6 +80,9 @@
               linear-gradient(0deg, #0c1512ee, #0c15128c 17%, transparent 42%);
 }
 .jl-visor__foto { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: 50% 42%; }
+@media (min-width: 51.01rem) {
+  .jl-visor__foto[src*="taller-robotica-portada"], .jl-visor__foto[src*="impresion-3d"] { object-position: 40% center; }
+}
 .jl-visor__video {
   position: absolute; top: clamp(1.1rem, 2vw, 2rem); right: max(var(--respiro), (100vw - var(--ancho)) / 2); z-index: 1; display: inline-flex; align-items: center; gap: .5rem;
   min-height: 44px; padding: .55rem .95rem; border-radius: 3rem; background: #fffef5f7; color: #19211e;
@@ -92,6 +95,7 @@
 .jl-visor__titulo p { font-size: .88rem; color: white; }
 .jl-visor__ficha { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; color: white; font-size: clamp(1.1rem,2.2vw,1.95rem); font-weight: 600; letter-spacing: -.035em; text-decoration: none; line-height: 1.1; }
 .jl-visor__ficha::after { color: var(--jl-sun); }
+.jl-visor__ficha span { text-wrap: balance; }
 .jl-visor__ficha:hover span { text-decoration: underline; text-underline-offset: .18em; }
 .jl-visor__controles { display: flex; align-items: center; gap: .45rem; flex-shrink: 0; }
 .jl-visor__controles[hidden] { display: none; }

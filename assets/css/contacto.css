@@ -45,12 +45,14 @@
   background: #19211e;
   color: #f7f7f1;
 }
-.jl-contactar__mensaje::before {
-  content: "";
+.jl-contactar__foto {
   display: block;
+  width: calc(100% + 2 * var(--contacto-inset));
+  max-width: none;
   height: clamp(7.5rem, 13vw, 12rem);
   margin: 0 calc(0px - var(--contacto-inset)) var(--contacto-inset);
-  background: #465248 url('../img/talleres/drones.webp') center 51% / cover no-repeat;
+  object-fit: cover;
+  object-position: center 53%;
 }
 .jl-contactar h2 {
   font: 600 clamp(1.6rem, 2.65vw, 2.35rem)/1.12 Poppins, system-ui, sans-serif;

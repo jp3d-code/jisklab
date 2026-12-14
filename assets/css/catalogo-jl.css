@@ -205,9 +205,8 @@
   background: #e0e3dc;
 }
 
-.jl-curso:nth-child(1) .jl-curso__foto { object-position: 48% 100%; }
-.jl-curso:nth-child(3) .jl-curso__foto { object-position: center 62%; }
-.jl-curso:nth-child(4) .jl-curso__foto { object-position: center 38%; }
+.jl-curso[aria-labelledby="jl-impresion-3d"] .jl-curso__foto { object-position: 37% 50%; }
+.jl-curso[aria-labelledby="jl-realidad-virtual"] .jl-curso__foto { object-position: 65% 38%; }
 
 .jl-curso__contenido {
   display: flex;
