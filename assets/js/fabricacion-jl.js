@@ -36,7 +36,7 @@
       return;
     }
     mensaje.value = [
-      "Hola FABLAB Juliaca, quisiera cotizar un trabajo de fabricación.",
+      "Hola JISKLAB, quisiera cotizar un trabajo de fabricación.",
       "Servicio: " + servicio.value,
       "Cantidad de piezas: " + cantidad.value,
       "Mi proyecto: " + descripcion

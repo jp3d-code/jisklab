@@ -5,8 +5,8 @@
 .jl-marca { display: inline-flex; align-items: center; justify-self: start; gap: .6rem; color: var(--jl-ink); }
 .jl-marca img { width: 44px; height: auto; }
 .jl-marca > span { display: grid; gap: .32rem; }
-.jl-marca strong { font-size: 1.22rem; line-height: .88; font-weight: 800; letter-spacing: -.045em; }
-.jl-marca span span { font-size: .61rem; line-height: 1; font-weight: 600; letter-spacing: .32em; }
+.jl-marca strong { font-size: 1.22rem; line-height: .88; font-weight: 800; letter-spacing: -.02em; }
+.jl-marca span span { font-size: .61rem; line-height: 1; font-weight: 600; letter-spacing: .53em; }
 .jl-cabecera__nav, .jl-cabecera__atajos { display: flex; align-items: center; }
 .jl-cabecera__nav { justify-content: center; gap: clamp(1.15rem, 2.8vw, 2.7rem); }
 .jl-cabecera__atajos { justify-self: end; gap: .45rem; }
