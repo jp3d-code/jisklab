@@ -19,21 +19,23 @@ Abre [la vista previa local](http://127.0.0.1:8764/). Para elegir otro puerto, a
 
 | Sección | Archivo | Contenido |
 | --- | --- | --- |
-| Inicio | `sitio/index.html` | Carrusel con 12 talleres, flechas, deslizamiento táctil y filtros por edad o área. Permite comparar dos talleres por proyecto, edad, duración y precio. También incluye vídeos y accesos a fabricación y contacto. |
-| Talleres | `robotica.html`, `impresion-3d.html`, `realidad-aumentada.html`, `realidad-virtual.html`, `drones.html`, en `sitio/` | Proyectos, temarios, edades, mensualidades, horarios y consultas por taller. |
-| Talleres de 7 a 12 años | `dron-para-ninos.html`, `robotica-para-ninos.html`, `realidad-virtual-para-ninos.html` | Dron, robótica con bloques y creación de juegos en realidad virtual. |
-| Ingeniería | `autocad-3d-basico.html`, `autocad-3d-tuberias.html`, `inventor-3d.html`, `realidad-virtual-ingenieria.html` | Modelado y planos, tuberías, ensamblajes y simulación industrial. |
+| Inicio | `sitio/index.html` | Carrusel con 12 cursos, flechas, deslizamiento táctil y filtros por categoría. Compara dos cursos por proyecto, público, modalidad, duración y precio. |
+| Niños | `robotica.html`, `dron-para-ninos.html`, `robotica-para-ninos.html`, `realidad-virtual-para-ninos.html` | Robótica básica e intermedia, dron básico y animación RA/RV. Presencial, 8 sesiones de 2 h, S/ 180 al mes. |
+| Generales | `impresion-3d.html`, `realidad-aumentada.html`, `realidad-virtual.html`, `drones.html` | Impresión 3D, realidad aumentada y virtual con Blender y dron intermedio. Semipresencial, 8 sesiones de 3 h, S/ 250 al mes. |
+| Ingeniería | `autocad-3d-basico.html`, `autocad-3d-tuberias.html`, `inventor-3d.html`, `realidad-virtual-ingenieria.html` | AutoCAD, tuberías, estructuras con Inventor y realidad virtual. Virtual para Latinoamérica, 8 sesiones de 3 h, US$ 85 por los dos meses. |
 | Fabricación | `sitio/fabricacion.html` | Servicios, cotización por WhatsApp y comparación de filamentos. |
-| Contacto | `sitio/contacto.html` | Direcciones, mapas y consultas por WhatsApp para cada sede. Horarios de Juliaca y teléfonos de contacto. |
+| Contacto | `sitio/contacto.html` | Direcciones y mapas de ambas sedes, consultas de horarios y vacantes por WhatsApp al +51 936 981 010 o al +51 951 890 330. |
 | Alumnos | `sitio/alumnos.html` | Entrada al aula y ayuda para recuperar el acceso. La sesión y los materiales se gestionan en el [portal PHP](https://jisklab.com/alumnos/). |
 
 ## Actualizaciones
 
 Edita los HTML en `sitio/`. Si cambian los precios o las edades, actualiza tanto la ficha del taller como su tarjeta en la portada. Las hojas de estilo y los scripts viven en `sitio/assets/`.
 
-Los siete cursos de los folletos de JP3D conservan la duración y el precio pendientes de confirmación. El filtro de 7 a 13 años incluye los talleres de 7 a 12 y cada ficha indica su intervalo exacto. Los cuatro cursos de ingeniería tienen su propio filtro hasta que se indiquen edades. Al confirmar estos datos revisa también los campos `data-edad` y `data-resumen`, las tarjetas de talleres relacionados y los datos estructurados de cada ficha.
+Las categorías `ninos`, `generales` e `ingenieria` corresponden al atributo `data-area` y al parámetro `?categoria=` de los enlaces del pie. El visor usa `data-resumen`. Al cambiar el catálogo, revisa también los cursos relacionados y los datos estructurados de cada ficha.
 
-La cabecera y el pie de `index.html` son los originales para todas las páginas. El bloque de sedes de la portada también se usa en Contacto. Después de editar esos bloques o los recursos CSS y JS, ejecuta lo siguiente para sincronizar las páginas y renovar las versiones de caché.
+La preventa del 15 % termina al finalizar el 30 de diciembre de 2026 en Perú. El aviso del inicio permanece hasta el 5 de enero de 2027 inclusive. Las fechas de corte se gestionan en `sitio/assets/js/preventa.js`. Para otra campaña, revisa también las fechas y mensajes de WhatsApp de la cabecera, la etiqueta del comparador y los importes de `.jl-regular` y `.jl-oferta` en tarjetas y fichas. Sin JavaScript se muestra la tarifa regular.
+
+La cabecera y el pie de `index.html` son los originales para todas las páginas. El bloque de sedes de la portada también se usa en Contacto. Después de editar esos bloques, el CSS, los scripts o los vídeos, ejecuta lo siguiente para sincronizar las páginas y renovar las versiones de caché.
 
 ```sh
 python herramientas/actualizar_paginas.py

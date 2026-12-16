@@ -39,6 +39,7 @@
   .jl-menu__grupo + .jl-menu__grupo { border-top: 0; border-left: 1px solid var(--jl-line); }
 }
 .jl-menu__opciones a:hover, .jl-menu__opciones a:focus-visible { background: #fff4cc; }
+:is(.preventa-activa, .inicio-activo) .jl-menu__opciones { max-height: max(9rem, calc(100dvh - 13.5rem)); }
 .jl-cabecera__atajos a { justify-content: center; gap: .45rem; padding: .55rem 1rem; border-radius: 2rem; }
 .jl-cabecera__atajos .jl-cabecera__consulta { background: var(--jl-ink); color: #fff; }
 .jl-cabecera__alumnos { border: 1px solid #584610aa; }

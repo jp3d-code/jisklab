@@ -230,6 +230,7 @@
 .jl-catalogo__cursos.jl-catalogo__cursos--arrastrando { scroll-snap-type: none; cursor: grabbing; }
 
 .jl-curso {
+  position: relative;
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
@@ -239,6 +240,21 @@
   border-radius: 1.15rem;
   background: white;
   box-shadow: 0 5px 10px -7px #19211e30;
+}
+
+.jl-curso__modalidad {
+  position: absolute;
+  top: .9rem;
+  left: .9rem;
+  padding: .36rem .8rem;
+  border-radius: 2rem;
+  background: #fffdf7;
+  box-shadow: 0 1px 5px #19211e26;
+  font-size: .77rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--catalogo-tinta);
+  pointer-events: none;
 }
 
 .jl-curso__foto {
@@ -294,15 +310,21 @@
 }
 .jl-curso__datos > div:last-child dt { font-size: .9rem; }
 .jl-curso__datos > div:last-child dd {
+  text-align: right;
   font-size: clamp(1.5rem, 2.1vw, 1.9rem);
   line-height: 1.15;
   letter-spacing: -.035em;
   font-weight: 800;
   background: linear-gradient(transparent 73%, #ffdf75 73%);
 }
-.jl-curso__datos > div:last-child .jl-curso__precio { font-size: clamp(1.2rem, 1.55vw, 1.38rem); font-weight: 600; }
-.jl-curso__precio a { text-decoration: none; padding-block: .55rem; }
-.jl-curso__precio a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.preventa-activa .jl-curso__datos > div:last-child dd { background: none; }
+.jl-curso__datos .jl-oferta { background: linear-gradient(transparent 73%, #ffdf75 73%); }
+.jl-curso__datos .jl-regular { margin-bottom: .12rem; }
+@media (max-width: 23rem), (min-width: 40rem) and (max-width: 45rem), (min-width: 65rem) and (max-width: 70rem) {
+  .jl-curso__datos, .jl-curso__datos > div:last-child dt { font-size: .8rem; }
+  .jl-curso__datos > div:last-child dd { font-size: 1.27rem; }
+  .jl-curso__datos > div:last-child { gap: .25rem; }
+}
 .imagen-realidad-virtual-para-ninos { object-position: 66% 38%; }
 .imagen-realidad-virtual-ingenieria { object-position: 68% center; }
 .imagen-dron-para-ninos { object-position: 50% 34%; }

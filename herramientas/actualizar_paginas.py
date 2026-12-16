@@ -1,4 +1,4 @@
-"""Replica la navegación y las sedes de la portada y versiona los CSS y JS."""
+"""Replica la navegación y las sedes de la portada y versiona los CSS, JS y vídeos."""
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -9,13 +9,15 @@ SITIO = Path(__file__).resolve().parents[1] / "sitio"
 CABECERA = re.compile(r'<header class="jl-cabecera"\s*>.*?</header>', re.DOTALL)
 PIE = re.compile(r'<footer class="jl-pie"\s*>.*?</footer>', re.DOTALL)
 SEDES = re.compile(r'^([ ]*)<div class="jl-sedes">.*?^\1</div>', re.MULTILINE | re.DOTALL)
-RECURSO = re.compile(r'((?:src|href)=")(assets/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[\w.-]+)?(")')
+RECURSO = re.compile(r'((?:src|href)=")(assets/(?:css|js|video)/[\w.-]+\.(?:css|js|mp4))(?:\?v=[\w.-]+)?(")')
 NAV_JS = '<script src="assets/js/navegacion.js" defer></script>'
 
 
 def versionar(recurso):
     inicio, nombre, fin = recurso.groups()
-    version = sha256((SITIO / nombre).read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:10]
+    ruta = SITIO / nombre
+    datos = ruta.read_bytes() if ruta.suffix == ".mp4" else ruta.read_text(encoding="utf-8").encode("utf-8")
+    version = sha256(datos).hexdigest()[:10]
     return f"{inicio}{nombre}?v={version}{fin}"
 
 

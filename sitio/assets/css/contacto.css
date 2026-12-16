@@ -60,10 +60,11 @@
   text-wrap: balance;
 }
 .jl-contactar__mensaje .jl-boton {
-  margin-block: 1.1rem 1.4rem;
+  margin-block: 1.1rem .2rem;
   background: #ffcf32;
   color: #19211e;
 }
+.jl-contactar__mensaje .jl-texto-enlace { display: flex; width: fit-content; margin: 0 0 .85rem; }
 .jl-contactar__mensaje .jl-boton:hover { background: #ffdd66; }
 .jl-contactar__mensaje :focus-visible { outline-color: white; }
 .jl-contactar__mensaje p { margin: 0; color: #c2cdc4; font-size: .9rem; }
@@ -74,10 +75,6 @@
 .jl-contactar__visita .jl-sede:last-child { border-color: #e7ece3; background: #e7ece3; }
 .jl-contactar__visita svg { width: 2.6rem; height: 2.6rem; padding: .55rem; border-radius: .85rem; background: #ffcf32; }
 .jl-contactar__visita .jl-sede p { color: #505b54; }
-@media (max-width: 22rem) {
-  .jl-contactar__visita .jl-sede dl { grid-template-columns: 1fr; }
-  .jl-contactar__visita .jl-sede dd + dt { margin-top: .5rem; }
-}
 .jl-contactar__encargos, .jl-contactar__encargos div { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.5rem; }
 .jl-contactar__encargos { justify-content: space-between; margin-top: clamp(2rem, 5vw, 4rem); }
 .jl-contactar__encargos h2 { font-size: clamp(1.4rem, 2.1vw, 1.9rem); }

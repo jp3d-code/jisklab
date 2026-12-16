@@ -10,6 +10,58 @@ a { color: inherit; }
 .saltar:focus { transform: none; }
 .jl-ancho { max-width: var(--ancho); margin-inline: auto; }
 
+.jl-aviso, .jl-oferta, .jl-rebaja { display: none; }
+.preventa-activa .jl-preventa, .inicio-activo .jl-inicio {
+  display: flex;
+}
+.jl-aviso {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem 1.25rem;
+  padding: .4rem 1rem;
+  background: var(--jl-ink);
+  color: #fff;
+  font-size: .86rem;
+  line-height: 1.45;
+  text-align: center;
+}
+.jl-aviso strong, .jl-aviso a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--jl-sun);
+  font-weight: 600;
+}
+.jl-aviso a { min-height: 30px; text-underline-offset: .22em; }
+.jl-aviso a:focus-visible { outline-color: white; }
+.jl-aviso time, .jl-regular, .jl-oferta { white-space: nowrap; }
+.preventa-activa .jl-rebaja {
+  display: block;
+  margin-top: .16rem;
+  color: #24523b;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.preventa-activa .jl-regular {
+  display: block;
+  color: #626961;
+  font-size: .87rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-decoration: line-through;
+}
+.preventa-activa .jl-oferta { display: inline-block; }
+@media (max-width: 49rem) {
+  .jl-aviso { font-size: .8rem; gap: .15rem 1rem; padding-inline: .65rem; }
+  .jl-aviso > span { flex-basis: 100%; order: 2; }
+}
+@media (max-width: 27rem) {
+  .jl-aviso { font-size: .76rem; gap: 0; }
+  .jl-aviso > span { order: initial; }
+  .jl-aviso a { min-height: 28px; }
+}
+
 .jl-lab { padding: clamp(3rem, 6.5vw, 6rem) var(--respiro); background: var(--jl-ink); color: white; }
 .jl-lab__interior {
   display: grid;
@@ -107,15 +159,12 @@ a { color: inherit; }
 .jl-visita__mapa { gap: .4rem; }
 .jl-visita__mapa:hover { text-decoration-thickness: 2px; }
 .jl-sede h4 { margin: .95rem 0 .4rem; font-size: 1rem; font-weight: 600; }
-.jl-sede p, .jl-sede dl { max-width: 46ch; margin: 0 0 1.4rem; line-height: 1.65; text-wrap: pretty; }
-.jl-sede dl { display: grid; grid-template-columns: auto auto; column-gap: 1.6rem; }
-.jl-sede dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.jl-sede p { max-width: 46ch; margin: 0 0 1.4rem; line-height: 1.65; text-wrap: pretty; }
 .jl-sede .jl-boton { margin-top: auto; }
 @media (max-width: 45rem) {
   .jl-sedes { grid-template-columns: 1fr; }
 }
 @media (max-width: 24rem) {
-  .jl-sede dl { column-gap: .8rem; font-size: .94rem; }
   .jl-sede .jl-boton { padding-inline: .85rem; font-size: .88rem; }
 }
 .jl-pie { padding: clamp(3rem,5.5vw,5rem) var(--respiro) 1.25rem; background: var(--jl-ink); color: #f7f8f2; }
