@@ -119,7 +119,8 @@
   border-block: 1px solid var(--ficha-linea);
 }
 
-.jl-ficha__datos > div { padding-right: .65rem; }
+.jl-ficha__datos > div:not(:last-child) { padding-right: .65rem; }
+.jl-ficha__datos .jl-oferta { background: linear-gradient(transparent 73%, #ffdf75 73%); font-weight: 800; }
 
 .jl-ficha__datos > div + div {
   padding-left: clamp(.65rem, 1.4vw, 1.3rem);
@@ -376,21 +377,7 @@
 }
 
 .jl-ficha__sede h2 { font-size: clamp(1.55rem, 2.25vw, 2.1rem); }
-.jl-ficha__turnos { margin: .3rem 0 .8rem; }
-
-.jl-ficha__turnos div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .15rem .6rem;
-  padding-block: .66rem;
-  border-bottom: 1px solid #47514a;
-  line-height: 1.5;
-}
-
-.jl-ficha__turnos dt { font-weight: 600; }
-.jl-ficha__turnos dd { margin: 0; }
+.jl-ficha__direccion p + p { margin-top: .6rem; }
 .jl-ficha__apertura, .jl-ficha__direccion p { color: #d2d9d1; font-size: .95rem; line-height: 1.6; }
 .jl-ficha__apertura a { display: flex; width: fit-content; }
 .jl-ficha__sede a { color: var(--ficha-sol); }
@@ -480,8 +467,10 @@
 
 @media (max-width: 23rem) {
   .jl-ficha__guia { display: block; }
+}
+@media (max-width: 32rem), (min-width: 48.001rem) and (max-width: 66rem) {
   .jl-ficha__datos { grid-template-columns: minmax(0, 1fr); padding-block: .45rem; }
-  .jl-ficha__datos > div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; gap: .5rem; padding: .3rem 0; }
+  .jl-ficha__datos > div { display: grid; grid-template-columns: 42% 1fr; align-items: baseline; gap: .35rem; padding: .3rem 0; }
   .jl-ficha__datos > div + div { padding-left: 0; border: 0; }
   .jl-ficha__datos dd { margin: 0; }
 }
