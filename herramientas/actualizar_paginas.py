@@ -1,6 +1,7 @@
 """Replica la navegación y las sedes de la portada y versiona los CSS, JS y vídeos."""
 from hashlib import sha256
-from html import escape
+from html import escape, unescape
+import json
 from pathlib import Path
 from textwrap import dedent, indent
 import re
@@ -11,6 +12,41 @@ PIE = re.compile(r'<footer class="jl-pie"\s*>.*?</footer>', re.DOTALL)
 SEDES = re.compile(r'^([ ]*)<div class="jl-sedes">.*?^\1</div>', re.MULTILINE | re.DOTALL)
 RECURSO = re.compile(r'((?:src|href)=")(assets/(?:css|js|video)/[\w.-]+\.(?:css|js|mp4))(?:\?v=[\w.-]+)?(")')
 NAV_JS = '<script src="assets/js/navegacion.js" defer></script>'
+CHAT = ('  <link rel="stylesheet" href="assets/css/chat-jl.css">',
+        '<script src="assets/js/cursos-jl.js" defer></script>',
+        '<script src="assets/js/chat-jl.js" defer></script>')
+
+
+def preparar_chat(portada):
+    """El chat usa las mismas tarifas, edades y temarios que las fichas públicas."""
+    cursos = {}
+    tarjetas = re.findall(r'<article class="jl-curso" .*?</article>', portada, re.S)
+    if not tarjetas:
+        raise ValueError("Faltan los cursos para el chat")
+    for tarjeta in tarjetas:
+        def dato(patron):
+            texto = re.search(patron, tarjeta, re.S)
+            if not texto:
+                raise ValueError(f"Falta {patron} en una tarjeta")
+            return unescape(texto[1].strip())
+
+        pagina = dato(r'class="jl-curso__enlace" href="([\w-]+)\.html"')
+        ficha = (SITIO / (pagina + ".html")).read_text(encoding="utf-8")
+        programa = ficha.split('id="temas">', 1)[1].split('</section>', 1)[0]
+        cursos[pagina] = dict(
+            nombre=dato(r'<h3 [^>]+>([^<]+)</h3>'),
+            area=dato(r'data-area="(\w+)"'),
+            modalidad=dato(r'class="jl-curso__modalidad">([^<]+)'),
+            publico=dato(r'<dd>([^<]+)</dd>'),
+            duracion=dato(r'<dt>Duración</dt><dd>([^<]+)') + ' · ' + dato(r'class="jl-curso__frecuencia">([^<]+)'),
+            precio=dato(r'class="jl-regular">([^<]+)'),
+            oferta=dato(r'class="jl-oferta">([^<]+)'),
+            proyecto=dato(r'<h3 [^>]+>[^<]+</h3>\s*<p>([^<]+)'),
+            temas=[unescape(t) for t in re.findall(r'<summary>([^<]+)</summary>', programa)],
+        )
+    datos = json.dumps(cursos, ensure_ascii=False, indent=2)
+    ruta = SITIO / "assets/js/cursos-jl.js"
+    ruta.write_bytes(("// Generado por herramientas/actualizar_paginas.py\nconst cursosJisklab = " + datos + ";\n").encode())
 
 
 def versionar(recurso):
@@ -23,6 +59,7 @@ def versionar(recurso):
 
 def actualizar():
     portada = (SITIO / "index.html").read_text(encoding="utf-8")
+    preparar_chat(portada)
     cabecera = CABECERA.search(portada).group().replace(' aria-current="page"', '')
     pie = PIE.search(portada).group()
     sedes = dedent(SEDES.search(portada).group())
@@ -40,6 +77,11 @@ def actualizar():
                 raise ValueError("Se esperaba un bloque de sedes en Contacto")
         if 'src="assets/js/navegacion.js' not in contenido:
             contenido = contenido.replace("</body>", NAV_JS + "\n</body>")
+        for recurso in CHAT:
+            ruta = recurso.split('"assets/', 1)[1].split('"')[0]
+            if '"assets/' + ruta not in contenido:
+                cierre = '</head>' if ruta.endswith('.css') else '</body>'
+                contenido = contenido.replace(cierre, recurso + '\n' + cierre)
         versionado = RECURSO.sub(versionar, contenido)
         if versionado == original:
             continue

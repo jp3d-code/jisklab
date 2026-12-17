@@ -27,6 +27,14 @@ Abre [la vista previa local](http://127.0.0.1:8764/). Para elegir otro puerto, a
 | Contacto | `sitio/contacto.html` | Direcciones y mapas de ambas sedes, consultas de horarios y vacantes por WhatsApp al +51 936 981 010 o al +51 951 890 330. |
 | Alumnos | `sitio/alumnos.html` | Entrada al aula y ayuda para recuperar el acceso. La sesión y los materiales se gestionan en el [portal PHP](https://jisklab.com/alumnos/). |
 
+## Chat de JISKLAB
+
+El botón de ayuda abre un asistente local en las 16 páginas públicas. Reconoce preguntas frecuentes sobre cursos, precios, edades, horarios, direcciones, acceso al aula y fabricación. En cada ficha reconoce el curso seleccionado. Los horarios y las vacantes se confirman con el equipo por WhatsApp.
+
+Las respuestas usan reglas en `sitio/assets/js/chat-jl.js`. La conversación solo se mantiene en memoria durante la visita a la página. Al seguir un enlace a WhatsApp se abre un borrador con el tema y la sede, sin copiar el historial ni el texto libre. El visitante decide si envía el mensaje.
+
+Al editar temarios, fichas o tarjetas, ejecuta el comando de actualización de abajo. Regenera `sitio/assets/js/cursos-jl.js` con el catálogo y sus tarifas. Para cambios de sedes, teléfonos o filamentos, revisa también las respuestas de `chat-jl.js`.
+
 ## Actualizaciones
 
 Edita los HTML en `sitio/`. Si cambian los precios o las edades, actualiza tanto la ficha del taller como su tarjeta en la portada. Las hojas de estilo y los scripts viven en `sitio/assets/`.
