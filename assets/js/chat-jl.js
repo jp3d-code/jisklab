@@ -117,7 +117,7 @@
   function precios() {
     elegir();
     const resumen = Object.keys(areas).map(k => areas[k] + ' · ' + tarifa(datosArea(k)[0]));
-    const aviso = preventa() ? 'El 15 % de descuento aplica a todos los cursos hasta el 30 de diciembre.' : 'Estas son las tarifas por categoría.';
+    const aviso = preventa() ? 'El ' + document.querySelector('.jl-preventa b').textContent + ' de descuento aplica a todos los cursos hasta el 30 de diciembre.' : 'Estas son las tarifas por categoría.';
     mensaje(aviso + '\n\n' + resumen.join('\n\n'), categorias());
   }
 
@@ -327,17 +327,25 @@
   });
 
   // Deja libres los controles de los carruseles y los enlaces al pie al desplazarse.
-  const zonas = [...document.querySelectorAll('.jl-visor__mando, .jl-catalogo__controles, .jl-curso__acciones, .jl-pie__base nav, .fab-form button')];
+  const accesoWhatsApp = document.querySelector('.wa-float');
+  const zonas = [...document.querySelectorAll(
+    '.jl-visor__controles button, .jl-catalogo__controles, .jl-curso__acciones, .jl-curso__datos > div:last-child,' +
+    '.jl-pie__base nav, .fab-form button, .jl-comparar summary, .jl-catalogo__opciones, .jl-aviso a'
+  )];
   function colocar() {
     if (chat.open) return;
     const caja = abrir.getBoundingClientRect();
     const y = innerHeight - parseFloat(getComputedStyle(abrir).bottom);
+    const alto = accesoWhatsApp ? caja.bottom - accesoWhatsApp.getBoundingClientRect().top : caja.height;
     const rects = zonas.map(el => el.getBoundingClientRect()).filter(r => r.right > caja.left - 6 && r.left < caja.right + 6);
     let limite = y;
     for (const r of rects.sort((a,b) => b.top - a.top)) {
-      if (r.top < limite + 6 && r.bottom > limite - caja.height - 6) limite = r.top - 10;
+      if (r.top < limite + 6 && r.bottom > limite - alto - 6) limite = r.top - 10;
     }
-    abrir.style.transform = 'translateY(' + Math.min(0, Math.max(limite - y, -140)) + 'px)';
+    const espacio = Math.max(0, y - alto - 90);
+    const mover = Math.min(0, Math.max(limite - y, -espacio, -240));
+    abrir.style.transform = 'translateY(' + mover + 'px)';
+    if (accesoWhatsApp) accesoWhatsApp.style.transform = abrir.style.transform;
   }
   let pendiente = false;
   function programar() {
