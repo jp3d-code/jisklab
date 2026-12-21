@@ -1,4 +1,5 @@
 """Replica la navegación y las sedes de la portada y versiona los CSS, JS y vídeos."""
+from decimal import Decimal, ROUND_HALF_UP
 from hashlib import sha256
 from html import escape, unescape
 import json
@@ -8,6 +9,8 @@ import re
 
 SITIO = Path(__file__).resolve().parents[1] / "sitio"
 CABECERA = re.compile(r'<header class="jl-cabecera"\s*>.*?</header>', re.DOTALL)
+CAMPANA = re.compile(r'<aside class="jl-campana".*?</aside>', re.DOTALL)
+PRECIO = re.compile(r'(<span class="jl-regular">(S/|US\$) (\d+(?:\.\d+)?)</span> <span class="jl-oferta">)[^<]+')
 PIE = re.compile(r'<footer class="jl-pie"\s*>.*?</footer>', re.DOTALL)
 SEDES = re.compile(r'^([ ]*)<div class="jl-sedes">.*?^\1</div>', re.MULTILINE | re.DOTALL)
 RECURSO = re.compile(r'((?:src|href)=")(assets/(?:css|js|video)/[\w.-]+\.(?:css|js|mp4))(?:\?v=[\w.-]+)?(")')
@@ -57,17 +60,42 @@ def versionar(recurso):
     return f"{inicio}{nombre}?v={version}{fin}"
 
 
+def precios(texto, descuento):
+    """Deriva el precio promocional del regular para cada ficha y tarjeta."""
+    def calcular(coincidencia):
+        inicio, moneda, precio = coincidencia.groups()
+        importe = (Decimal(precio) * (100 - descuento) / 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        valor = str(importe).removesuffix(".00")
+        return f"{inicio}{moneda} {valor}"
+
+    texto, numero = PRECIO.subn(calcular, texto)
+    if numero != texto.count('class="jl-oferta"'):
+        raise ValueError("Hay una oferta sin tarifa regular reconocible")
+    return re.sub(r'Preventa −\d+ %', f'Preventa −{descuento} %', texto)
+
+
 def actualizar():
     portada = (SITIO / "index.html").read_text(encoding="utf-8")
-    preparar_chat(portada)
+    campana = CAMPANA.search(portada).group()
+    descuento = int(re.search(r"<b>(\d+) %</b>", campana)[1])
+    if not 0 < descuento < 100:
+        raise ValueError("Descuento de preventa inválido")
+    campana = re.sub(r'preventa%20del%20\d+%20%25', f'preventa%20del%20{descuento}%20%25', campana)
+    preparar_chat(precios(portada, descuento))
     cabecera = CABECERA.search(portada).group().replace(' aria-current="page"', '')
     pie = PIE.search(portada).group()
     sedes = dedent(SEDES.search(portada).group())
     for pagina in sorted(SITIO.glob("*.html")):
         original = pagina.read_text(encoding="utf-8")
         enlace = f'href="{escape(pagina.name)}"'
-        nav = cabecera.replace(enlace, enlace + ' aria-current="page"')
+        inicio, resto = cabecera.split('<nav ', 1)
+        nav = inicio + '<nav ' + resto.replace(enlace, enlace + ' aria-current="page"')
         contenido, n_cabecera = CABECERA.subn(lambda _: nav, original, count=1)
+        if CAMPANA.search(contenido):
+            contenido = CAMPANA.sub(lambda _: campana, contenido, count=1)
+        else:
+            contenido = contenido.replace("</header>", "</header>\n" + campana, 1)
+        contenido = precios(contenido, descuento)
         contenido, n_pie = PIE.subn(lambda _: pie, contenido, count=1)
         if (n_cabecera, n_pie) != (1, 1):
             raise ValueError(f"Falta la cabecera o el pie en {pagina.name}")

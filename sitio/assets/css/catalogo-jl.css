@@ -2,7 +2,7 @@
   --catalogo-tinta: #19211e;
   --catalogo-texto: #4c5650;
   --catalogo-linea: #d7dcd3;
-  --catalogo-papel: #f7f7f1;
+  --catalogo-papel: #f7f8f6;
   --catalogo-amarillo: #ffcf32;
   padding: clamp(3rem, 4.8vw, 5rem) var(--respiro);
   background: var(--catalogo-papel);
@@ -17,7 +17,8 @@
 
 .jl-catalogo h2 {
   margin: 0;
-  font: 800 clamp(2.25rem, 4.25vw, 4.1rem)/1.06 Poppins, system-ui, sans-serif;
+  text-align: center;
+  font: 800 clamp(1.85rem, 3.45vw, 3.25rem)/1.06 Poppins, system-ui, sans-serif;
   letter-spacing: -.036em;
   word-spacing: .025em;
 }
@@ -239,7 +240,7 @@
   border: 1px solid var(--catalogo-linea);
   border-radius: 1.15rem;
   background: white;
-  box-shadow: 0 5px 10px -7px #19211e30;
+  box-shadow: 0 6px 14px -8px #19211e35;
 }
 
 .jl-curso__modalidad {
@@ -434,6 +435,7 @@
 }
 
 @media (max-width: 28rem) {
+  .jl-catalogo h2 { font-size: clamp(1.45rem, 7.1vw, 1.85rem); }
   .jl-catalogo__opciones { grid-template-columns: 1fr 1fr; gap: .4rem; }
   .jl-catalogo__opciones span { font-size: .82rem; }
 }

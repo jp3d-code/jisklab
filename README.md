@@ -41,7 +41,7 @@ Edita los HTML en `sitio/`. Si cambian los precios o las edades, actualiza tanto
 
 Las categorías `ninos`, `generales` e `ingenieria` corresponden al atributo `data-area` y al parámetro `?categoria=` de los enlaces del pie. El visor usa `data-resumen`. Al cambiar el catálogo, revisa también los cursos relacionados y los datos estructurados de cada ficha.
 
-La preventa del 15 % termina al finalizar el 30 de diciembre de 2026 en Perú. El aviso del inicio permanece hasta el 5 de enero de 2027 inclusive. Las fechas de corte se gestionan en `sitio/assets/js/preventa.js`. Para otra campaña, revisa también las fechas y mensajes de WhatsApp de la cabecera, la etiqueta del comparador y los importes de `.jl-regular` y `.jl-oferta` en tarjetas y fichas. Sin JavaScript se muestra la tarifa regular.
+La preventa del 25 % termina al finalizar el 30 de diciembre de 2026 en Perú. El aviso del inicio permanece hasta el 5 de enero de 2027 inclusive. Las fechas de corte se gestionan en `sitio/assets/js/preventa.js`. Para cambiar el porcentaje, edita el valor en negrita de la franja de preventa de index.html. El comando de actualización calcula los precios de tarjetas y fichas, actualiza el enlace de WhatsApp y regenera los datos del chat. El comparador y el asistente leen el porcentaje de esa misma franja. En campañas nuevas, revisa también las fechas y los mensajes de WhatsApp. Sin JavaScript se muestra la tarifa regular.
 
 La cabecera y el pie de `index.html` son los originales para todas las páginas. El bloque de sedes de la portada también se usa en Contacto. Después de editar esos bloques, el CSS, los scripts o los vídeos, ejecuta lo siguiente para sincronizar las páginas y renovar las versiones de caché.
 
@@ -75,6 +75,6 @@ Las fotografías ilustran las actividades y proceden de [Pexels](https://www.pex
 | Inventor 3D | [William Warby](https://www.pexels.com/photo/close-up-of-chrome-gear-mechanism-with-cogs-19703747/) |
 | Realidad virtual para ingeniería | [Vitaly Gariev](https://www.pexels.com/photo/a-woman-using-a-vr-set-while-sitting-at-a-desk-in-an-office-20955069/) |
 
-Las versiones WebP se sirven desde `sitio/assets/img/`. El número al final del nombre indica el ancho en píxeles. Al reemplazar una foto, actualiza `src`, `srcset` y el texto alternativo. El visor toma las imágenes del catálogo a partir de la segunda diapositiva y conserva su propio atributo `sizes` para elegir la resolución adecuada al espacio disponible.
+Las versiones WebP se sirven desde `sitio/assets/img/`. El número al final del nombre indica el ancho en píxeles. Al reemplazar una foto, actualiza `src`, `srcset` y el texto alternativo. La galería muestra primero la portada y después los 12 cursos. Permite navegar con las flechas o deslizando sobre la foto. Toma las imágenes del catálogo a partir de la segunda diapositiva y conserva su propio atributo `sizes` para elegir la resolución adecuada al espacio disponible.
 
 Las fuentes se sirven desde el propio sitio, cada una con su licencia SIL Open Font License. [Poppins](sitio/assets/fonts/OFL.txt) · [Press Start 2P](sitio/assets/fonts/OFL-Press-Start-2P.txt)

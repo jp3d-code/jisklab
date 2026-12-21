@@ -24,29 +24,25 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"JISKLAB","description":"Cursos presenciales y semipresenciales en Arequipa y Juliaca y cursos virtuales de ingeniería para Latinoamérica. También hacemos corte láser, CNC e impresión 3D por encargo.","url":"https://jisklab.com","logo":"https://jp3d-code.github.io/jisklab/assets/logos/logo-completo-negro.png","telephone":["+51936981010","+51951890330"],"address":[{"@type":"PostalAddress","streetAddress":"Av. Porongoche #207","addressLocality":"Arequipa","addressRegion":"Arequipa","addressCountry":"PE"},{"@type":"PostalAddress","streetAddress":"Urb. La Rinconada, 2da etapa, B-20","addressLocality":"Juliaca","addressRegion":"Puno","addressCountry":"PE"}],"sameAs":["https://www.instagram.com/fablabjuliaca","https://www.facebook.com/fablabjuliaca","https://www.tiktok.com/@fablabjuliaca"]}</script>
   <script src="assets/js/preventa.js?v=8f92e4f22e"></script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=43282cc19c">
-  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=5d87049123">
-  <link rel="stylesheet" href="assets/css/portada-jl.css?v=1ee491d229">
-  <link rel="stylesheet" href="assets/css/catalogo-jl.css?v=32f3cc6bd7">
-  <link rel="stylesheet" href="assets/css/chat-jl.css?v=1a9f08fdb7">
+  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=a0e8c2f617">
+  <link rel="stylesheet" href="assets/css/portada-jl.css?v=2e8773e9b9">
+  <link rel="stylesheet" href="assets/css/catalogo-jl.css?v=e3a30b9255">
+  <link rel="stylesheet" href="assets/css/chat-jl.css?v=3e677cdca8">
 </head>
 <body>
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <header class="jl-cabecera">
-  <div class="jl-aviso jl-preventa">
-    <strong><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.3"/></svg>Preventa · 15 % de descuento</strong>
-    <span>Hasta el <time datetime="2026-12-30">30 de diciembre</time> · Inicio <time datetime="2027-01-05">5 de enero</time></span>
-    <a href="https://wa.me/51936981010?text=Hola%2C%20JISKLAB.%20Quisiera%20conocer%20los%20horarios%20de%20los%20cursos%20que%20inician%20el%205%20de%20enero%20y%20la%20preventa%20del%2015%20%25." target="_blank" rel="noopener">Horarios por WhatsApp <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="jl-aviso jl-inicio">
-    <strong>Inicio de cursos el <time datetime="2027-01-05">5 de enero</time></strong>
-    <a href="https://wa.me/51936981010?text=Hola%2C%20JISKLAB.%20Quisiera%20consultar%20los%20horarios%20de%20los%20cursos%20que%20inician%20el%205%20de%20enero." target="_blank" rel="noopener">Horarios por WhatsApp <span aria-hidden="true">↗</span></a>
-  </div>
   <div class="jl-cabecera__interior">
-    <a class="jl-marca" href="index.html" aria-current="page" aria-label="JISKLAB, inicio">
+    <a class="jl-marca" href="index.html" aria-label="JISKLAB, inicio">
       <img src="assets/img/jisklab-simbolo.webp" alt="" width="48" height="36">
       <strong>JISKLAB</strong>
     </a>
-    <nav class="jl-cabecera__nav" aria-label="Navegación principal">
+    <button hidden class="jl-cabecera__boton" aria-expanded="false" aria-controls="menu-principal" type="button">
+      <span>Menú</span>
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+    </button>
+    <nav class="jl-cabecera__nav" id="menu-principal" aria-label="Navegación principal">
+      <a href="index.html" aria-current="page">Inicio</a>
       <details class="jl-menu">
         <summary>Cursos <span aria-hidden="true"></span></summary>
         <div class="jl-menu__opciones">
@@ -77,53 +73,50 @@
       <a href="fabricacion.html">Fabricación</a>
       <a href="index.html#laboratorio">Nosotros</a>
       <a href="contacto.html">Contacto</a>
+      <a class="jl-cabecera__alumnos" href="alumnos.html">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v6"/></svg>
+        Alumnos
+      </a>
     </nav>
-    <div class="jl-cabecera__atajos">
-    <a class="jl-cabecera__consulta" href="https://wa.me/51936981010?text=Hola%20JISKLAB%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">Escríbenos</a>
-    <a class="jl-cabecera__alumnos" href="alumnos.html">
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v6"/></svg>
-      Alumnos
-    </a>
-    </div>
   </div>
 </header>
 <main id="principal" tabindex="-1">
-<section class="jl-portada" aria-labelledby="jl-titulo-portada">
-  <div class="jl-portada__interior">
-    <div class="jl-portada__texto">
-      <p class="jl-portada__lugar">Educación STEM en Arequipa y Juliaca</p>
-      <h1 id="jl-titulo-portada">Damos forma<br><em>a tus ideas.</em></h1>
-      <p class="jl-portada__intro">Construye tu primer robot, diseña en 3D o crea mundos virtuales. Aprende en Arequipa y Juliaca o elige un curso virtual de ingeniería desde Latinoamérica.</p>
-      <div class="jl-portada__acciones">
-        <a class="jl-portada__catalogo" href="#talleres">Explorar cursos</a>
-        <a class="jl-portada__accion" href="https://wa.me/51936981010?text=Hola%20JISKLAB%2C%20quisiera%20consultar%20las%20vacantes%20para%20los%20cursos." target="_blank" rel="noopener">Consultar vacantes</a>
-      </div>
-      <ul class="jl-portada__detalle" aria-label="Sobre los cursos"><li>Desde los 7 años</li><li>12 cursos</li><li>8 sesiones</li></ul>
+<section class="jl-portada jl-visor" aria-labelledby="jl-titulo-portada" aria-roledescription="carrusel">
+  <img class="jl-visor__foto" src="assets/img/taller-robotica-portada-1024.webp"
+    srcset="assets/img/taller-robotica-portada-640.webp 640w, assets/img/taller-robotica-portada-1024.webp 1024w, assets/img/taller-robotica-portada-1920.webp 1920w"
+    sizes="max(100vw, 768px)" width="1920" height="1280" alt="Dos estudiantes arman robots con ruedas en una mesa de trabajo." fetchpriority="high">
+  <div class="jl-portada__texto">
+    <div aria-live="polite" aria-atomic="true">
+      <h1 id="jl-titulo-portada"><span>Damos forma <em>a tus ideas.</em></span></h1>
+      <p class="jl-portada__intro">Aprende robótica, diseño 3D e ingeniería en Arequipa, Juliaca o en línea.</p>
     </div>
-    <section class="jl-visor" aria-label="Explorar los cursos">
-      <div class="jl-visor__pantalla">
-        <img class="jl-visor__foto" src="assets/img/taller-robotica-portada-1024.webp"
-          srcset="assets/img/taller-robotica-portada-640.webp 640w, assets/img/taller-robotica-portada-1024.webp 1024w, assets/img/taller-robotica-portada-1920.webp 1920w"
-          sizes="(max-width: 51rem) max(100vw, min(108vw, 600px), 408px), max(55vw, clamp(792px, 64.5vw, 984px))" width="1920" height="1280" alt="Dos estudiantes arman robots con ruedas en una mesa de trabajo." fetchpriority="high">
-      </div>
-      <a class="jl-visor__video" href="assets/video/jisklab-1.mp4?v=9ad45bc8b7" data-video="Conoce los talleres de JISKLAB" data-poster="assets/img/taller-robotica-portada-1024.webp"><span aria-hidden="true">▶</span> Video del laboratorio</a>
-      <div class="jl-visor__mando">
-        <div class="jl-visor__titulo" aria-live="polite" aria-atomic="true">
-          <a class="jl-visor__ficha" href="robotica.html" aria-label="Ver curso de Robótica básica"><span>Robótica básica</span></a>
-          <p>Presencial · 8 sesiones · 16 h</p>
-        </div>
-        <div class="jl-visor__controles" hidden>
-          <button type="button" data-paso="-1" aria-label="Curso anterior"><span aria-hidden="true"></span></button>
-          <output aria-label="Posición en la galería" aria-live="off">1 / 12</output>
-          <button type="button" data-paso="1" aria-label="Curso siguiente"><span aria-hidden="true"></span></button>
-        </div>
-      </div>
-    </section>
+    <div class="jl-portada__acciones">
+      <a class="jl-portada__catalogo" href="#talleres">Ver cursos</a>
+      <a class="jl-visor__video" href="assets/video/jisklab-1.mp4?v=9ad45bc8b7" data-video="Conoce los talleres de JISKLAB" data-poster="assets/img/taller-robotica-portada-1024.webp">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.8a.8.8 0 0 1 1.2-.7l10.1 6.2a.8.8 0 0 1 0 1.4L4.2 14.9a.8.8 0 0 1-1.2-.7z"/></svg>Ver video
+      </a>
+    </div>
+  </div>
+  <div class="jl-visor__controles" hidden>
+    <button type="button" data-paso="-1" aria-label="Curso anterior"><span aria-hidden="true"></span></button>
+    <output aria-label="Posición en la galería" aria-live="off">Inicio</output>
+    <button type="button" data-paso="1" aria-label="Curso siguiente"><span aria-hidden="true"></span></button>
   </div>
 </section>
+<aside class="jl-campana" aria-label="Inscripciones">
+  <div class="jl-aviso jl-preventa">
+    <strong><b>25 %</b> <span>de descuento<br>en preventa</span></strong>
+    <span>Hasta el <time datetime="2026-12-30">30 de diciembre</time><br>Inicio de clases el <time datetime="2027-01-05">5 de enero</time></span>
+    <a href="https://wa.me/51936981010?text=Hola%2C%20JISKLAB.%20Me%20interesa%20la%20preventa%20del%2025%20%25.%20%C2%BFQu%C3%A9%20horarios%20y%20vacantes%20hay%20para%20el%205%20de%20enero%3F" target="_blank" rel="noopener">Consultar horarios <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="jl-aviso jl-inicio">
+    <strong>Inicio de cursos el <time datetime="2027-01-05">5 de enero</time></strong>
+    <a href="https://wa.me/51936981010?text=Hola%2C%20JISKLAB.%20Quisiera%20consultar%20los%20horarios%20de%20los%20cursos%20que%20inician%20el%205%20de%20enero." target="_blank" rel="noopener">Horarios por WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
+</aside>
 <section class="jl-catalogo" id="talleres" aria-labelledby="jl-titulo-talleres">
   <div class="jl-catalogo__interior">
-    <h2 id="jl-titulo-talleres">Elige tu curso</h2>
+    <h2 id="jl-titulo-talleres">Cursos y talleres</h2>
     <div class="jl-catalogo__herramientas">
       <fieldset class="jl-catalogo__filtro" hidden>
         <legend class="jl-catalogo__lector">Filtrar por categoría</legend>
@@ -176,7 +169,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Edad</dt><dd>7 a 13 años</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 2 h <span class="jl-curso__frecuencia">16 h en total</span></dd></div>
-            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">S/ 180</span> <span class="jl-oferta">S/ 153</span></dd></div>
+            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">S/ 180</span> <span class="jl-oferta">S/ 135</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="robotica.html" aria-label="Ver el curso de Robótica básica">Ver curso</a>
@@ -197,7 +190,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Edad</dt><dd>7 a 12 años</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 2 h <span class="jl-curso__frecuencia">16 h en total</span></dd></div>
-            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">S/ 180</span> <span class="jl-oferta">S/ 153</span></dd></div>
+            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">S/ 180</span> <span class="jl-oferta">S/ 135</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="dron-para-ninos.html" aria-label="Ver el curso de Dron básico para niños">Ver curso</a>
@@ -218,7 +211,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Edad</dt><dd>7 a 12 años</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 2 h <span class="jl-curso__frecuencia">16 h en total</span></dd></div>
-            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">S/ 180</span> <span class="jl-oferta">S/ 153</span></dd></div>
+            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">S/ 180</span> <span class="jl-oferta">S/ 135</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="robotica-para-ninos.html" aria-label="Ver el curso de Robótica intermedia">Ver curso</a>
@@ -239,7 +232,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Edad</dt><dd>7 a 12 años</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 2 h <span class="jl-curso__frecuencia">16 h en total</span></dd></div>
-            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">S/ 180</span> <span class="jl-oferta">S/ 153</span></dd></div>
+            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">S/ 180</span> <span class="jl-oferta">S/ 135</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="realidad-virtual-para-ninos.html" aria-label="Ver el curso de Animación RA/RV para niños">Ver curso</a>
@@ -260,7 +253,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Dirigido a</dt><dd>Público general</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 3 h <span class="jl-curso__frecuencia">24 h en total</span></dd></div>
-            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">S/ 250</span> <span class="jl-oferta">S/ 212.50</span></dd></div>
+            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">S/ 250</span> <span class="jl-oferta">S/ 187.50</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="impresion-3d.html" aria-label="Ver el curso de Diseño e impresión 3D básico">Ver curso</a>
@@ -281,7 +274,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Dirigido a</dt><dd>Público general</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 3 h <span class="jl-curso__frecuencia">24 h en total</span></dd></div>
-            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">S/ 250</span> <span class="jl-oferta">S/ 212.50</span></dd></div>
+            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">S/ 250</span> <span class="jl-oferta">S/ 187.50</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="realidad-aumentada.html" aria-label="Ver el curso de Realidad aumentada con Blender">Ver curso</a>
@@ -302,7 +295,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Dirigido a</dt><dd>Público general</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 3 h <span class="jl-curso__frecuencia">24 h en total</span></dd></div>
-            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">S/ 250</span> <span class="jl-oferta">S/ 212.50</span></dd></div>
+            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">S/ 250</span> <span class="jl-oferta">S/ 187.50</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="realidad-virtual.html" aria-label="Ver el curso de Realidad virtual con Blender">Ver curso</a>
@@ -323,7 +316,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Dirigido a</dt><dd>Público general</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 3 h <span class="jl-curso__frecuencia">24 h en total</span></dd></div>
-            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">S/ 250</span> <span class="jl-oferta">S/ 212.50</span></dd></div>
+            <div><dt>Mensualidad<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">S/ 250</span> <span class="jl-oferta">S/ 187.50</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="drones.html" aria-label="Ver el curso de Dron intermedio para público general">Ver curso</a>
@@ -344,7 +337,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Alcance</dt><dd>Latinoamérica</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 3 h <span class="jl-curso__frecuencia">24 h en total</span></dd></div>
-            <div><dt>Curso de 2 meses<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">US$ 85</span> <span class="jl-oferta">US$ 72.25</span></dd></div>
+            <div><dt>Curso de 2 meses<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">US$ 85</span> <span class="jl-oferta">US$ 63.75</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="autocad-3d-basico.html" aria-label="Ver el curso de AutoCAD 3D básico">Ver curso</a>
@@ -365,7 +358,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Alcance</dt><dd>Latinoamérica</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 3 h <span class="jl-curso__frecuencia">24 h en total</span></dd></div>
-            <div><dt>Curso de 2 meses<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">US$ 85</span> <span class="jl-oferta">US$ 72.25</span></dd></div>
+            <div><dt>Curso de 2 meses<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">US$ 85</span> <span class="jl-oferta">US$ 63.75</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="autocad-3d-tuberias.html" aria-label="Ver el curso de AutoCAD 3D para tuberías">Ver curso</a>
@@ -386,7 +379,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Alcance</dt><dd>Latinoamérica</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 3 h <span class="jl-curso__frecuencia">24 h en total</span></dd></div>
-            <div><dt>Curso de 2 meses<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">US$ 85</span> <span class="jl-oferta">US$ 72.25</span></dd></div>
+            <div><dt>Curso de 2 meses<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">US$ 85</span> <span class="jl-oferta">US$ 63.75</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="inventor-3d.html" aria-label="Ver el curso de Inventor 3D para estructuras">Ver curso</a>
@@ -407,7 +400,7 @@
           <dl class="jl-curso__datos">
             <div><dt>Alcance</dt><dd>Latinoamérica</dd></div>
             <div><dt>Duración</dt><dd>8 sesiones de 3 h <span class="jl-curso__frecuencia">24 h en total</span></dd></div>
-            <div><dt>Curso de 2 meses<span class="jl-rebaja">Preventa −15 %</span></dt><dd><span class="jl-regular">US$ 85</span> <span class="jl-oferta">US$ 72.25</span></dd></div>
+            <div><dt>Curso de 2 meses<span class="jl-rebaja">Preventa −25 %</span></dt><dd><span class="jl-regular">US$ 85</span> <span class="jl-oferta">US$ 63.75</span></dd></div>
           </dl>
           <div class="jl-curso__acciones">
             <a class="jl-curso__enlace" href="realidad-virtual-ingenieria.html" aria-label="Ver el curso de Realidad virtual para ingeniería">Ver curso</a>
@@ -512,6 +505,9 @@
 </section>
 </main>
 <footer class="jl-pie">
+  <a class="wa-float" href="https://wa.me/51936981010?text=Hola%2C%20JISKLAB.%20Quisiera%20informaci%C3%B3n." aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp" target="_blank" rel="noopener noreferrer">
+    <svg width="30" height="30" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg>
+  </a>
   <div class="jl-ancho">
     <div class="jl-pie__mapa">
       <div>
@@ -545,12 +541,12 @@
     </nav></div>
   </div>
 </footer>
-<script src="assets/js/catalogo-jl.js?v=4b6a1db476" defer></script>
+<script src="assets/js/catalogo-jl.js?v=8d7d59f097" defer></script>
 <script src="assets/js/videos-jl.js?v=15e1aac13d" defer></script>
-<script src="assets/js/visor.js?v=37362abbbc" defer></script>
+<script src="assets/js/visor.js?v=88a626cacc" defer></script>
 <script src="assets/js/laboratorio.js?v=0407a04423" defer></script>
-<script src="assets/js/navegacion.js?v=b57a92d8e8" defer></script>
-<script src="assets/js/cursos-jl.js?v=e7dea214aa" defer></script>
-<script src="assets/js/chat-jl.js?v=b04efb62e4" defer></script>
+<script src="assets/js/navegacion.js?v=7783a5be67" defer></script>
+<script src="assets/js/cursos-jl.js?v=d6f592bec6" defer></script>
+<script src="assets/js/chat-jl.js?v=e26f174e75" defer></script>
 </body>
 </html>

@@ -12,9 +12,11 @@
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: .6rem;
-  padding: .8rem 1.12rem;
-  min-height: 54px;
+  right: max(.8rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  justify-content: center;
+  width: 54px;
+  height: 54px;
   border: 1px solid #19211e33;
   border-radius: 2rem;
   background: var(--jl-sun);
@@ -38,7 +40,6 @@
 .jl-chat[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
 .jl-chat::backdrop { background: #0b191339; }
 html:has(.jl-chat[open]) { overflow: hidden; }
-body:has(.jl-chat[open]) .jl-chat__abrir { visibility: hidden; }
 .jl-chat button { border: 0; color: inherit; background: none; cursor: pointer; }
 .jl-chat svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .jl-chat__cabecera {
@@ -124,10 +125,35 @@ body:has(.jl-chat[open]) .jl-chat__abrir { visibility: hidden; }
   outline: none;
 }
 .jl-chat form button { background: var(--jl-sun); }
-@media (max-width: 52rem) {
-  .jl-chat__abrir { bottom: max(.9rem, env(safe-area-inset-bottom)); right: .9rem; padding: 0; width: 52px; min-height: 52px; justify-content: center; }
-  .jl-chat__abrir span { display: none; }
+.wa-float {
+  position: fixed;
+  z-index: 4;
+  right: max(.8rem, env(safe-area-inset-right));
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 64px);
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #19211e20;
+  border-radius: 50%;
+  background: #0ca757;
+  color: white;
+  box-shadow: 0 3px 18px #0d20152e, 0 1px 3px #0d201524;
 }
+.wa-float:hover { background: #078543; }
+body:has(.jl-chat[open], .jl-cabecera__boton[aria-expanded="true"]) :is(.wa-float, .jl-chat__abrir) { visibility: hidden; }
+.jl-chat__abrir span {
+  position: absolute;
+  right: calc(100% + .5rem);
+  white-space: nowrap;
+  font-size: .8rem;
+  padding: .42rem .85rem;
+  background: var(--jl-ink);
+  color: white;
+  border-radius: 2rem;
+  visibility: hidden;
+}
+.jl-chat__abrir:is(:hover, :focus-visible) span { visibility: visible; }
 @media (max-width: 31rem) {
   .jl-chat {
     right: .5rem;
@@ -146,4 +172,4 @@ body:has(.jl-chat[open]) .jl-chat__abrir { visibility: hidden; }
   .jl-chat__base { padding-bottom: .32rem; }
   .jl-chat__asesor { min-height: 32px; }
 }
-@media print { .jl-chat__abrir, .jl-chat[open] { display: none; } }
+@media print { .wa-float, .jl-chat__abrir, .jl-chat[open] { display: none; } }

@@ -196,7 +196,7 @@
       const fila = cuerpo.insertRow();
       const cabecera = document.createElement('th');
       cabecera.scope = 'row';
-      cabecera.textContent = etiqueta === 'Preventa' ? 'Preventa (−15 %)' : etiqueta;
+      cabecera.textContent = etiqueta === 'Preventa' ? 'Preventa (−' + document.querySelector('.jl-preventa b').textContent + ')' : etiqueta;
       fila.append(cabecera);
       for (const ficha of seleccion) {
         const celda = fila.insertCell();

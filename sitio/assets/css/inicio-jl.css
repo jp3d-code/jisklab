@@ -14,28 +14,50 @@ a { color: inherit; }
 .preventa-activa .jl-preventa, .inicio-activo .jl-inicio {
   display: flex;
 }
+.jl-campana { background: #101c18; color: white; }
 .jl-aviso {
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: .3rem 1.25rem;
-  padding: .4rem 1rem;
-  background: var(--jl-ink);
-  color: #fff;
-  font-size: .86rem;
-  line-height: 1.45;
-  text-align: center;
+  gap: clamp(1.5rem, 4vw, 4.6rem);
+  padding: .95rem var(--respiro);
+  font-size: .9rem;
+  line-height: 1.55;
 }
-.jl-aviso strong, .jl-aviso a {
+.jl-aviso strong { display: flex; align-items: center; gap: .8rem; font-size: 1rem; line-height: 1.25; font-weight: 600; }
+.jl-aviso b { color: var(--jl-sun); font-size: clamp(2.2rem, 3.7vw, 3.6rem); font-weight: 800; letter-spacing: -.05em; word-spacing: -.15em; }
+.jl-aviso time { font-weight: 600; }
+.jl-aviso > span { border-left: 1px solid #ffffff4a; padding-left: clamp(1.5rem, 4vw, 4.6rem); }
+.jl-aviso a {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
-  color: var(--jl-sun);
+  justify-content: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .6rem 1.2rem;
+  background: var(--jl-sun);
+  border-radius: 2rem;
+  color: var(--jl-ink);
+  font-size: .88rem;
   font-weight: 600;
+  text-decoration: none;
 }
-.jl-aviso a { min-height: 30px; text-underline-offset: .22em; }
+.jl-aviso a:hover { background: #ffdf75; }
 .jl-aviso a:focus-visible { outline-color: white; }
 .jl-aviso time, .jl-regular, .jl-oferta { white-space: nowrap; }
+.jl-portada + .jl-campana .jl-aviso { padding-block: 1.4rem; border-top: 1px solid #ffffff30; }
+@media (max-width: 56rem) {
+  .jl-aviso { gap: 1.2rem; padding-inline: 1rem; font-size: .8rem; }
+  .jl-aviso strong { font-size: .88rem; gap: .5rem; }
+  .jl-aviso > span { padding-left: 1.2rem; }
+  .jl-aviso a { padding-inline: .95rem; font-size: .8rem; }
+}
+@media (max-width: 44rem) {
+  .jl-aviso { flex-direction: column; text-align: center; gap: .6rem; }
+  .jl-aviso strong { font-size: 1rem; text-align: left; }
+  .jl-aviso b { font-size: 2.7rem; }
+  .jl-aviso > span { padding: 0; border: none; font-size: .88rem; }
+  .jl-aviso a { margin-top: .3rem; }
+}
 .preventa-activa .jl-rebaja {
   display: block;
   margin-top: .16rem;
@@ -52,16 +74,6 @@ a { color: inherit; }
   text-decoration: line-through;
 }
 .preventa-activa .jl-oferta { display: inline-block; }
-@media (max-width: 49rem) {
-  .jl-aviso { font-size: .8rem; gap: .15rem 1rem; padding-inline: .65rem; }
-  .jl-aviso > span { flex-basis: 100%; order: 2; }
-}
-@media (max-width: 27rem) {
-  .jl-aviso { font-size: .76rem; gap: 0; }
-  .jl-aviso > span { order: initial; }
-  .jl-aviso a { min-height: 28px; }
-}
-
 .jl-lab { padding: clamp(3rem, 6.5vw, 6rem) var(--respiro); background: var(--jl-ink); color: white; }
 .jl-lab__interior {
   display: grid;

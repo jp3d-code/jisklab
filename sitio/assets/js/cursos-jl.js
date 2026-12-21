@@ -7,7 +7,7 @@ const cursosJisklab = {
     "publico": "7 a 13 años",
     "duracion": "8 sesiones de 2 h · 16 h en total",
     "precio": "S/ 180",
-    "oferta": "S/ 153",
+    "oferta": "S/ 135",
     "proyecto": "Arma un robot Zumo, Soccer, seguidor de línea u Otto y prográmalo con bloques.",
     "temas": [
       "Armado y electrónica básica",
@@ -23,7 +23,7 @@ const cursosJisklab = {
     "publico": "7 a 12 años",
     "duracion": "8 sesiones de 2 h · 16 h en total",
     "precio": "S/ 180",
-    "oferta": "S/ 153",
+    "oferta": "S/ 135",
     "proyecto": "Pilota un dron paso a paso, completa misiones y toma fotos desde el aire.",
     "temas": [
       "Cómo funciona un dron",
@@ -39,7 +39,7 @@ const cursosJisklab = {
     "publico": "7 a 12 años",
     "duracion": "8 sesiones de 2 h · 16 h en total",
     "precio": "S/ 180",
-    "oferta": "S/ 153",
+    "oferta": "S/ 135",
     "proyecto": "Ajusta los sensores de tu robot y pon a prueba tu estrategia en retos por equipos.",
     "temas": [
       "Programación avanzada",
@@ -55,7 +55,7 @@ const cursosJisklab = {
     "publico": "7 a 12 años",
     "duracion": "8 sesiones de 2 h · 16 h en total",
     "precio": "S/ 180",
-    "oferta": "S/ 153",
+    "oferta": "S/ 135",
     "proyecto": "Crea un personaje 3D, dale movimiento y míralo en realidad aumentada y virtual.",
     "temas": [
       "¿Qué son la RA y la RV?",
@@ -71,7 +71,7 @@ const cursosJisklab = {
     "publico": "Público general",
     "duracion": "8 sesiones de 3 h · 24 h en total",
     "precio": "S/ 250",
-    "oferta": "S/ 212.50",
+    "oferta": "S/ 187.50",
     "proyecto": "Modela tu primera pieza, prepara el archivo e imprímela en el laboratorio.",
     "temas": [
       "Modelado 3D básico",
@@ -87,7 +87,7 @@ const cursosJisklab = {
     "publico": "Público general",
     "duracion": "8 sesiones de 3 h · 24 h en total",
     "precio": "S/ 250",
-    "oferta": "S/ 212.50",
+    "oferta": "S/ 187.50",
     "proyecto": "Modela un objeto en Blender y usa el celular para verlo a escala en tu entorno.",
     "temas": [
       "Fundamentos de Blender",
@@ -103,7 +103,7 @@ const cursosJisklab = {
     "publico": "Público general",
     "duracion": "8 sesiones de 3 h · 24 h en total",
     "precio": "S/ 250",
-    "oferta": "S/ 212.50",
+    "oferta": "S/ 187.50",
     "proyecto": "Construye una escena en Blender, ilumínala y recórrela en realidad virtual.",
     "temas": [
       "Fundamentos de Blender",
@@ -119,7 +119,7 @@ const cursosJisklab = {
     "publico": "Público general",
     "duracion": "8 sesiones de 3 h · 24 h en total",
     "precio": "S/ 250",
-    "oferta": "S/ 212.50",
+    "oferta": "S/ 187.50",
     "proyecto": "Practica maniobras avanzadas y planifica tomas de foto y video desde el aire.",
     "temas": [
       "Repaso de vuelo seguro",
@@ -135,7 +135,7 @@ const cursosJisklab = {
     "publico": "Latinoamérica",
     "duracion": "8 sesiones de 3 h · 24 h en total",
     "precio": "US$ 85",
-    "oferta": "US$ 72.25",
+    "oferta": "US$ 63.75",
     "proyecto": "Crea sólidos y superficies desde cero y presenta las vistas de tu pieza en un plano.",
     "temas": [
       "Interfaz y comandos 3D",
@@ -151,7 +151,7 @@ const cursosJisklab = {
     "publico": "Latinoamérica",
     "duracion": "8 sesiones de 3 h · 24 h en total",
     "precio": "US$ 85",
-    "oferta": "US$ 72.25",
+    "oferta": "US$ 63.75",
     "proyecto": "Interpreta un isométrico y modela una red de tuberías con válvulas y accesorios.",
     "temas": [
       "Isométricos de tuberías",
@@ -167,7 +167,7 @@ const cursosJisklab = {
     "publico": "Latinoamérica",
     "duracion": "8 sesiones de 3 h · 24 h en total",
     "precio": "US$ 85",
-    "oferta": "US$ 72.25",
+    "oferta": "US$ 63.75",
     "proyecto": "Modela las piezas de una estructura, ensámblalas en Inventor y genera sus planos.",
     "temas": [
       "Modelado de piezas",
@@ -183,7 +183,7 @@ const cursosJisklab = {
     "publico": "Latinoamérica",
     "duracion": "8 sesiones de 3 h · 24 h en total",
     "precio": "US$ 85",
-    "oferta": "US$ 72.25",
+    "oferta": "US$ 63.75",
     "proyecto": "Prepara un modelo 3D y recorre una instalación industrial en realidad virtual.",
     "temas": [
       "Fundamentos de realidad virtual",
