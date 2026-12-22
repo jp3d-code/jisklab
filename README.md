@@ -27,6 +27,8 @@ Abre [la vista previa local](http://127.0.0.1:8764/). Para elegir otro puerto, a
 | Contacto | `sitio/contacto.html` | Direcciones y mapas de ambas sedes, consultas de horarios y vacantes por WhatsApp al +51 936 981 010 o al +51 951 890 330. |
 | Alumnos | `sitio/alumnos.html` | Entrada al aula y ayuda para recuperar el acceso. La sesión y los materiales se gestionan en el [portal PHP](https://jisklab.com/alumnos/). |
 
+El menú principal ofrece Inicio, Cursos, Kits de robótica y Nosotros. Las dos últimas opciones llevan al robot interactivo y a la presentación del laboratorio en la portada. Fabricación, Contacto y el Área de alumnos se mantienen en el pie de todas las páginas.
+
 ## Chat de JISKLAB
 
 El botón de ayuda abre un asistente local en las 16 páginas públicas. Reconoce preguntas frecuentes sobre cursos, precios, edades, horarios, direcciones, acceso al aula y fabricación. En cada ficha reconoce el curso seleccionado. Los horarios y las vacantes se confirman con el equipo por WhatsApp.

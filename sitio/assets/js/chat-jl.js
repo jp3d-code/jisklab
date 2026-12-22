@@ -80,6 +80,10 @@
           if (item.url.startsWith('https:')) {
             control.target = '_blank';
             control.rel = 'noopener noreferrer';
+          } else {
+            control.addEventListener('click', event => {
+              if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) chat.close();
+            });
           }
         } else {
           control.type = 'button';
@@ -244,6 +248,11 @@
     if (lugar) ciudad = lugar;
     if (/aula|alumn[oa]s?|contrasena|clave|login|iniciar sesion|portal|mi cuenta/.test(t)) return alumnos();
     if (/direccion|ubicacion|ubicad|donde estan|locales|donde queda|mapa|como lleg|visitar|^sedes?$/.test(t)) return sedes(lugar);
+    if (/\bkits?\b/.test(t)) {
+      elegir();
+      return mensaje('En Robótica básica puedes armar un Zumo, un Soccer, un seguidor de línea o un Otto. Para consultar precios y disponibilidad de los kits, habla con el equipo.',
+        [enlace('Ver kits de robótica', 'index.html#kits'), enlace('Consultar por WhatsApp', whatsapp('Quisiera consultar por los kits de robótica.'))]);
+    }
     if (/filament|bobina|inkafil|paulet|\bpla\b/.test(t)) return fabricar('Filamentos');
     if (/laser|grabad/.test(t)) return fabricar('Grabado y corte láser');
     if (/fresad|\bcnc\b/.test(t)) return fabricar('Fresado CNC');
@@ -330,7 +339,8 @@
   const accesoWhatsApp = document.querySelector('.wa-float');
   const zonas = [...document.querySelectorAll(
     '.jl-visor__controles button, .jl-catalogo__controles, .jl-curso__acciones, .jl-curso__datos > div:last-child,' +
-    '.jl-pie__base nav, .fab-form button, .jl-comparar summary, .jl-catalogo__opciones, .jl-aviso a'
+    '.jl-pie__base nav, .fab-form button, .jl-comparar summary, .jl-catalogo__opciones, .jl-aviso a,' +
+    '.jl-lab details, .jl-kits__enlaces a, .jl-robot__puntos button, .jl-nosotros__enlaces a'
   )];
   function colocar() {
     if (chat.open) return;
