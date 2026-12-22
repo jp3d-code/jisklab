@@ -24,8 +24,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"JISKLAB","description":"Cursos presenciales y semipresenciales en Arequipa y Juliaca y cursos virtuales de ingeniería para Latinoamérica. También hacemos corte láser, CNC e impresión 3D por encargo.","url":"https://jisklab.com","logo":"https://jp3d-code.github.io/jisklab/assets/logos/logo-completo-negro.png","telephone":["+51936981010","+51951890330"],"address":[{"@type":"PostalAddress","streetAddress":"Av. Porongoche #207","addressLocality":"Arequipa","addressRegion":"Arequipa","addressCountry":"PE"},{"@type":"PostalAddress","streetAddress":"Urb. La Rinconada, 2da etapa, B-20","addressLocality":"Juliaca","addressRegion":"Puno","addressCountry":"PE"}],"sameAs":["https://www.instagram.com/fablabjuliaca","https://www.facebook.com/fablabjuliaca","https://www.tiktok.com/@fablabjuliaca"]}</script>
   <script src="assets/js/preventa.js?v=8f92e4f22e"></script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=43282cc19c">
-  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=a0e8c2f617">
-  <link rel="stylesheet" href="assets/css/portada-jl.css?v=2e8773e9b9">
+  <link rel="stylesheet" href="assets/css/inicio-jl.css?v=ba5e28c9d6">
+  <link rel="stylesheet" href="assets/css/portada-jl.css?v=901c86def0">
   <link rel="stylesheet" href="assets/css/catalogo-jl.css?v=e3a30b9255">
   <link rel="stylesheet" href="assets/css/chat-jl.css?v=3e677cdca8">
 </head>
@@ -70,13 +70,8 @@
           </div>
         </div>
       </details>
-      <a href="fabricacion.html">Fabricación</a>
+      <a href="index.html#kits">Kits de robótica</a>
       <a href="index.html#laboratorio">Nosotros</a>
-      <a href="contacto.html">Contacto</a>
-      <a class="jl-cabecera__alumnos" href="alumnos.html">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v6"/></svg>
-        Alumnos
-      </a>
     </nav>
   </div>
 </header>
@@ -415,12 +410,12 @@
     </div>
   </div>
 </section>
-<section class="jl-lab" id="laboratorio" aria-labelledby="titulo-laboratorio">
+<section class="jl-lab" id="kits" aria-labelledby="titulo-kits">
   <div class="jl-ancho jl-lab__interior">
     <div class="jl-lab__intro">
-      <p class="jl-lab__nombre">JISKLAB</p>
-      <h2 id="titulo-laboratorio">Así aprendemos en el laboratorio</h2>
-      <p>En nuestras sedes de Arequipa y Juliaca, los alumnos diseñan, construyen y ponen a prueba sus ideas. En Robótica básica, por ejemplo, cada niño arma y programa un robot que se lleva a casa.</p>
+      <p class="jl-lab__nombre">Arma y programa tu robot</p>
+      <h2 id="titulo-kits">Kits de robótica</h2>
+      <p>En Robótica básica puedes armar un Zumo, un Soccer, un seguidor de línea o un Otto. Conecta los motores, programa los movimientos y llévate tu robot a casa.</p>
     </div>
     <figure class="jl-robot">
       <div class="jl-robot__imagen">
@@ -449,8 +444,28 @@
         <summary>Las ruedas cambian el rumbo</summary>
         <p>Los motores hacen que las ruedas de un lado giren más rápido que las del otro. El alumno prueba el giro y ajusta su programa.</p>
       </details>
-      <a href="robotica.html#temario">Ver el temario de Robótica básica</a>
+      <div class="jl-kits__enlaces">
+        <a href="robotica.html#temario">Ver el temario</a>
+        <a href="https://wa.me/51936981010?text=Hola%2C%20JISKLAB.%20Quisiera%20consultar%20por%20los%20kits%20de%20rob%C3%B3tica." target="_blank" rel="noopener">Consultar por los kits <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
+  </div>
+</section>
+<section class="jl-nosotros" id="laboratorio" aria-labelledby="titulo-laboratorio">
+  <div class="jl-ancho jl-nosotros__interior">
+    <div>
+      <h2 id="titulo-laboratorio">Nosotros</h2>
+      <p>Somos JISKLAB, un laboratorio de fabricación digital con sedes en Arequipa y Juliaca. Aquí aprendemos construyendo, desde el primer robot hasta un prototipo impreso en 3D.</p>
+      <p>También ofrecemos cursos virtuales de ingeniería para estudiantes y profesionales de Latinoamérica.</p>
+      <div class="jl-nosotros__enlaces">
+        <a class="jl-boton jl-boton--amarillo" href="#contacto">Conoce nuestras sedes</a>
+        <a class="jl-texto-enlace" href="alumnos.html">Área de alumnos</a>
+      </div>
+    </div>
+    <img src="assets/img/alumnos-robotica-1024.webp"
+      srcset="assets/img/alumnos-robotica-640.webp 640w, assets/img/alumnos-robotica-1024.webp 1024w, assets/img/alumnos-robotica-1920.webp 1920w"
+      sizes="(max-width: 52rem) 90vw, min(45vw, 590px)" width="1920" height="1280"
+      alt="Dos estudiantes conectan los componentes de un robot con ruedas." loading="lazy">
   </div>
 </section>
 <section class="jl-fabricacion" id="fabricacion" aria-labelledby="titulo-fabricacion">
@@ -531,7 +546,7 @@
         <a href="index.html#talleres">Ver todos los cursos →</a>
       </nav></div>
       <div><h2>Laboratorio</h2><nav aria-label="Laboratorio en el pie de página">
-        <a href="index.html#laboratorio">Cómo aprendemos</a><a href="fabricacion.html">Fabricación y filamentos</a><a href="contacto.html">Contacto y horarios</a><a href="alumnos.html">Área de alumnos</a>
+        <a href="index.html#kits">Kits de robótica</a><a href="index.html#laboratorio">Nosotros</a><a href="fabricacion.html">Fabricación y filamentos</a><a href="contacto.html">Contacto y horarios</a><a href="alumnos.html">Área de alumnos</a>
       </nav></div>
     </div>
     <div class="jl-pie__base"><p>© 2026 JISKLAB</p><nav aria-label="Redes sociales">
@@ -545,8 +560,8 @@
 <script src="assets/js/videos-jl.js?v=15e1aac13d" defer></script>
 <script src="assets/js/visor.js?v=88a626cacc" defer></script>
 <script src="assets/js/laboratorio.js?v=0407a04423" defer></script>
-<script src="assets/js/navegacion.js?v=7783a5be67" defer></script>
+<script src="assets/js/navegacion.js?v=2cccb2d552" defer></script>
 <script src="assets/js/cursos-jl.js?v=d6f592bec6" defer></script>
-<script src="assets/js/chat-jl.js?v=e26f174e75" defer></script>
+<script src="assets/js/chat-jl.js?v=b82db06b11" defer></script>
 </body>
 </html>

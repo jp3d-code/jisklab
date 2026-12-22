@@ -32,11 +32,10 @@ html { scroll-padding-top: 80px; }
   font-weight: 600;
 }
 .jl-cabecera__boton { display: none; }
-.jl-cabecera__alumnos { gap: .38rem; }
 .jl-cabecera__nav > a:hover, .jl-menu summary:hover,
-.jl-cabecera__nav a[aria-current="page"], .jl-menu:has(a[aria-current="page"]) summary { color: #07583f; }
+.jl-cabecera__nav a[aria-current], .jl-menu:is(:has(a[aria-current="page"]), [aria-current="location"]) summary { color: #07583f; }
 .jl-cabecera__nav > a[aria-current], .jl-cabecera__nav > a:hover,
-.jl-menu:has(a[aria-current="page"]) summary, .jl-menu summary:hover {
+.jl-menu:is(:has(a[aria-current="page"]), [aria-current="location"]) summary, .jl-menu summary:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: .5em;

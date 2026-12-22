@@ -84,7 +84,7 @@ a { color: inherit; }
 }
 .jl-lab__intro { grid-area: intro; }
 .jl-lab__nombre { margin-bottom: 1rem; font-size: .83rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--jl-sun); }
-.jl-lab h2 { font-size: clamp(2rem,3.45vw,3.55rem); font-weight: 800; letter-spacing: -.032em; line-height: 1.1; text-wrap: balance; }
+.jl-lab h2, .jl-nosotros h2 { font-size: clamp(2rem,3.45vw,3.55rem); font-weight: 800; letter-spacing: -.032em; line-height: 1.1; text-wrap: balance; }
 .jl-lab__intro p:last-child, .jl-lab details p { margin-top: 1rem; color: #d3ded5; line-height: 1.65; }
 .jl-robot { grid-area: foto; margin: 0; }
 .jl-robot__imagen { position: relative; }
@@ -131,13 +131,23 @@ a { color: inherit; }
 .jl-lab details[open] summary::after { content: "−"; }
 .jl-lab details p { font-size: .92rem; margin: 0 1rem 1.05rem 0; }
 .jl-lab__practica a, .jl-visita__mapa { display: inline-flex; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 600; text-underline-offset: .25rem; }
-.jl-lab__practica a { margin-top: .7rem; color: var(--jl-sun); }
+.jl-kits__enlaces, .jl-nosotros__enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
+.jl-kits__enlaces { margin-top: .7rem; }
+.jl-kits__enlaces a { color: var(--jl-sun); gap: .4rem; }
 .jl-lab :focus-visible { outline-color: #fff; }
 @media (max-width: 52rem) {
   .jl-lab__interior { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "foto" "practica"; }
   .jl-robot { width: min(100%,35rem); justify-self: center; }
 }
 
+.jl-nosotros { padding: clamp(3rem, 6.5vw, 6rem) var(--respiro); }
+.jl-nosotros__interior { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+.jl-nosotros p { margin-top: 1rem; color: var(--jl-muted); line-height: 1.7; max-width: 52ch; }
+.jl-nosotros__enlaces { margin-top: 1.55rem; }
+.jl-nosotros img { display: block; width: 100%; height: auto; border-radius: 1.1rem; }
+@media (max-width: 52rem) {
+  .jl-nosotros__interior { grid-template-columns: minmax(0, 1fr); }
+}
 .jl-fabricacion { padding: clamp(3.8rem, 7.3vw, 7rem) var(--respiro); background: #eef0e9; }
 .jl-fabricacion__interior { display: grid; grid-template-columns: .83fr 1.17fr; align-items: center; gap: clamp(2rem, 5.6vw, 5.5rem); }
 .jl-fabricacion h2, .jl-visita h2 { font: 600 clamp(2.25rem, 4.1vw, 4.25rem)/1.07 Poppins, system-ui, sans-serif; letter-spacing: -.045em; }
