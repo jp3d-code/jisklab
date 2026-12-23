@@ -195,8 +195,17 @@
       [enlace('Entrar al aula', 'https://jisklab.com/alumnos/'), enlace('Pedir ayuda', whatsapp('Necesito ayuda para entrar al aula.'))]);
   }
 
+  function mostrarKits(modelos = kitsJisklab, preguntaDescuento = false) {
+    elegir();
+    const lista = modelos.map(kit => kit.nombre + ' · ' + kit.precio);
+    const consulta = modelos.length === 1 ? 'el ' + modelos[0].nombre : 'los kits de robótica';
+    mensaje(lista.join('\n') + (preguntaDescuento && preventa() ? '\n\nEl descuento de preventa es exclusivo para cursos.' : ''),
+      [enlace('Ver kits de robótica', 'index.html#kits'),
+       enlace('Consultar por WhatsApp', whatsapp('Quisiera consultar la disponibilidad de ' + consulta + '.'))]);
+  }
+
   function bienvenida() {
-    const atajos = [boton('Explorar cursos', catalogo), boton('Precios', precios), boton('Sedes', () => sedes()), boton('Horarios', horarios), boton('Fabricación', () => fabricar())];
+    const atajos = [boton('Explorar cursos', catalogo), boton('Precios', precios), boton('Kits de robótica', () => mostrarKits()), boton('Sedes', () => sedes()), boton('Horarios', horarios), boton('Fabricación', () => fabricar())];
     if (actual) {
       const curso = actual;
       mensaje('¡Hola! ¿Qué quieres saber sobre ' + curso.nombre + '?', [boton('Precio y duración', () => detalle(curso)), boton('Temario', () => temario(curso)), boton('Horarios', () => { elegir(curso); horarios(); }), boton('Otros cursos', catalogo)]);
@@ -248,10 +257,13 @@
     if (lugar) ciudad = lugar;
     if (/aula|alumn[oa]s?|contrasena|clave|login|iniciar sesion|portal|mi cuenta/.test(t)) return alumnos();
     if (/direccion|ubicacion|ubicad|donde estan|locales|donde queda|mapa|como lleg|visitar|^sedes?$/.test(t)) return sedes(lugar);
-    if (/\bkits?\b/.test(t)) {
-      elegir();
-      return mensaje('En Robótica básica puedes armar un Zumo, un Soccer, un seguidor de línea o un Otto. Para consultar precios y disponibilidad de los kits, habla con el equipo.',
-        [enlace('Ver kits de robótica', 'index.html#kits'), enlace('Consultar por WhatsApp', whatsapp('Quisiera consultar por los kits de robótica.'))]);
+    const modelos = kitsJisklab.filter(kit => {
+      const nombre = normalizar(kit.nombre).replace(/^robot /, '');
+      return t.includes(nombre) || (nombre === 'minizumo' && /\bmini\s*(zumo|sumo)\b/.test(t))
+        || (nombre === 'seguidor de linea' && /\bseguidor(?: de)? lineas?\b/.test(t));
+    });
+    if (/\bkits?\b/.test(t) || (modelos.length && !/\b(curso|taller|clases)\b/.test(t))) {
+      return mostrarKits(modelos.length ? modelos : kitsJisklab, /descuento|oferta|promo|preventa/.test(t));
     }
     if (/filament|bobina|inkafil|paulet|\bpla\b/.test(t)) return fabricar('Filamentos');
     if (/laser|grabad/.test(t)) return fabricar('Grabado y corte láser');
@@ -340,7 +352,7 @@
   const zonas = [...document.querySelectorAll(
     '.jl-visor__controles button, .jl-catalogo__controles, .jl-curso__acciones, .jl-curso__datos > div:last-child,' +
     '.jl-pie__base nav, .fab-form button, .jl-comparar summary, .jl-catalogo__opciones, .jl-aviso a,' +
-    '.jl-lab details, .jl-kits__enlaces a, .jl-robot__puntos button, .jl-nosotros__enlaces a'
+    '.jl-kit__compra, .jl-lab details, .jl-lab__enlaces a, .jl-robot__puntos button, .jl-nosotros__enlaces a'
   )];
   function colocar() {
     if (chat.open) return;

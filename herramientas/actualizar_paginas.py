@@ -47,9 +47,21 @@ def preparar_chat(portada):
             proyecto=dato(r'<h3 [^>]+>[^<]+</h3>\s*<p>([^<]+)'),
             temas=[unescape(t) for t in re.findall(r'<summary>([^<]+)</summary>', programa)],
         )
+    # Los kits tienen precios propios, independientes de la preventa de cursos.
+    kits = []
+    for kit in re.findall(r'<article class="jl-kit" .*?</article>', portada, re.S):
+        nombre = re.search(r'<h3 [^>]+>([^<]+)</h3>', kit)
+        precio = re.search(r'class="jl-kit__precio">(S/ [\d.]+)</strong>', kit)
+        if not nombre or not precio:
+            raise ValueError("Revisa el nombre y precio de cada kit")
+        kits.append(dict(nombre=unescape(nombre[1]), precio=precio[1]))
+    if not kits:
+        raise ValueError("Falta el catálogo de kits")
     datos = json.dumps(cursos, ensure_ascii=False, indent=2)
+    modelos = json.dumps(kits, ensure_ascii=False, indent=2)
     ruta = SITIO / "assets/js/cursos-jl.js"
-    ruta.write_bytes(("// Generado por herramientas/actualizar_paginas.py\nconst cursosJisklab = " + datos + ";\n").encode())
+    ruta.write_bytes(("// Generado por herramientas/actualizar_paginas.py\n"
+                      f"const cursosJisklab = {datos};\nconst kitsJisklab = {modelos};\n").encode())
 
 
 def versionar(recurso):

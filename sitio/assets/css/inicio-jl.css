@@ -74,6 +74,61 @@ a { color: inherit; }
   text-decoration: line-through;
 }
 .preventa-activa .jl-oferta { display: inline-block; }
+/* Catálogo de kits. Se mantiene el fondo y la proporción de los dibujos originales. */
+.jl-kits { padding: clamp(2.6rem, 4.8vw, 4.5rem) var(--respiro) 0; background: var(--jl-ink); color: white; }
+.jl-kits h2 { text-align: center; margin-bottom: clamp(1.8rem, 3vw, 2.75rem); }
+.jl-kits__lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.7vw, 1.6rem);
+}
+.jl-kit {
+  --margen: clamp(1rem, 1.75vw, 1.55rem);
+  display: flex;
+  flex-direction: column;
+  background: white;
+  color: var(--jl-ink);
+  border-radius: 1.15rem;
+  overflow: hidden;
+}
+.jl-kit__imagen {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.22;
+  background: #2e3440;
+  cursor: zoom-in;
+}
+.jl-kit__imagen img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.jl-kit__imagen svg {
+  position: absolute;
+  top: .8rem;
+  right: .8rem;
+  box-sizing: content-box;
+  padding: .5rem;
+  border-radius: 50%;
+  color: white;
+  background: #0c151c99;
+}
+.jl-kit__imagen:is(:hover, :focus-visible) svg { color: var(--jl-ink); background: var(--jl-sun); }
+.jl-kit__imagen:focus-visible { outline: 3px solid var(--jl-sun); outline-offset: -4px; }
+.jl-kit h3 { padding: 1.15rem var(--margen); font-size: clamp(1.18rem,1.75vw,1.55rem); line-height: 1.22; letter-spacing: -.035em; font-weight: 600; }
+.jl-kit__compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: auto var(--margen) 0;
+  padding: 1.05rem 0 1.2rem;
+  border-top: 1px solid var(--jl-line);
+}
+.jl-kit__precio { font-size: clamp(1.3rem, 2.1vw, 1.85rem); font-weight: 800; letter-spacing: -.035em; white-space: nowrap; }
+.jl-kit__compra .jl-boton { gap: .45rem; font-size: .87rem; padding-inline: 1rem; }
+@media (max-width: 55rem) {
+  .jl-kits__lista { max-width: 27rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+  .jl-kit h3 { font-size: clamp(1.18rem, 5.6vw, 1.45rem); }
+  .jl-kit__precio { font-size: 1.55rem; }
+}
 .jl-lab { padding: clamp(3rem, 6.5vw, 6rem) var(--respiro); background: var(--jl-ink); color: white; }
 .jl-lab__interior {
   display: grid;
@@ -84,7 +139,7 @@ a { color: inherit; }
 }
 .jl-lab__intro { grid-area: intro; }
 .jl-lab__nombre { margin-bottom: 1rem; font-size: .83rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--jl-sun); }
-.jl-lab h2, .jl-nosotros h2 { font-size: clamp(2rem,3.45vw,3.55rem); font-weight: 800; letter-spacing: -.032em; line-height: 1.1; text-wrap: balance; }
+.jl-kits h2, .jl-lab h2, .jl-nosotros h2 { font-size: clamp(2rem,3.45vw,3.55rem); font-weight: 800; letter-spacing: -.032em; line-height: 1.1; text-wrap: balance; }
 .jl-lab__intro p:last-child, .jl-lab details p { margin-top: 1rem; color: #d3ded5; line-height: 1.65; }
 .jl-robot { grid-area: foto; margin: 0; }
 .jl-robot__imagen { position: relative; }
@@ -131,9 +186,9 @@ a { color: inherit; }
 .jl-lab details[open] summary::after { content: "−"; }
 .jl-lab details p { font-size: .92rem; margin: 0 1rem 1.05rem 0; }
 .jl-lab__practica a, .jl-visita__mapa { display: inline-flex; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 600; text-underline-offset: .25rem; }
-.jl-kits__enlaces, .jl-nosotros__enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
-.jl-kits__enlaces { margin-top: .7rem; }
-.jl-kits__enlaces a { color: var(--jl-sun); gap: .4rem; }
+.jl-lab__enlaces, .jl-nosotros__enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
+.jl-lab__enlaces { margin-top: .7rem; }
+.jl-lab__enlaces a { color: var(--jl-sun); gap: .4rem; }
 .jl-lab :focus-visible { outline-color: #fff; }
 @media (max-width: 52rem) {
   .jl-lab__interior { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "foto" "practica"; }

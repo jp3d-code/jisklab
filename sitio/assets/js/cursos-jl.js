@@ -193,3 +193,17 @@ const cursosJisklab = {
     ]
   }
 };
+const kitsJisklab = [
+  {
+    "nombre": "Robot Soccer",
+    "precio": "S/ 290"
+  },
+  {
+    "nombre": "Robot MiniZumo",
+    "precio": "S/ 290"
+  },
+  {
+    "nombre": "Robot seguidor de línea",
+    "precio": "S/ 390"
+  }
+];

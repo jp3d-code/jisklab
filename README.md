@@ -27,7 +27,11 @@ Abre [la vista previa local](http://127.0.0.1:8764/). Para elegir otro puerto, a
 | Contacto | `sitio/contacto.html` | Direcciones y mapas de ambas sedes, consultas de horarios y vacantes por WhatsApp al +51 936 981 010 o al +51 951 890 330. |
 | Alumnos | `sitio/alumnos.html` | Entrada al aula y ayuda para recuperar el acceso. La sesión y los materiales se gestionan en el [portal PHP](https://jisklab.com/alumnos/). |
 
-El menú principal ofrece Inicio, Cursos, Kits de robótica y Nosotros. Las dos últimas opciones llevan al robot interactivo y a la presentación del laboratorio en la portada. Fabricación, Contacto y el Área de alumnos se mantienen en el pie de todas las páginas.
+El menú principal ofrece Inicio, Cursos, Kits de robótica y Nosotros. Las dos últimas opciones llevan al catálogo de kits y a la presentación del laboratorio en la portada. Fabricación, Contacto y el Área de alumnos se mantienen en el pie de todas las páginas.
+
+## Kits de robótica
+
+Las tres imágenes originales de JISKLAB se guardan en `sitio/assets/img/kits/`. Las tarjetas de `index.html#kits` muestran Soccer, MiniZumo y seguidor de línea en ese orden. Para actualizar los precios, edita los importes de `.jl-kit__precio` en la portada y ejecuta el comando de actualización. El chat usará los mismos precios. La preventa es exclusiva de los cursos.
 
 ## Chat de JISKLAB
 
